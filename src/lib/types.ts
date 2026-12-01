@@ -18,3 +18,24 @@ export interface RawRow {
   lastUpdated: string | null;
   xrefs: string;
 }
+
+export type Grade = "sahih" | "hasan" | "daif" | "other" | "ungraded";
+
+/** A snapshot row cleaned for display. Text is unaltered apart from the cleanup in pipeline/clean.ts. */
+export interface Hadith {
+  /** sunnah.com arabicURN, the identity of the hadith. */
+  urn: number;
+  englishUrn: number;
+  collection: string;
+  hadithNumber: string;
+  /** `${collection}:${hadithNumber}` */
+  ref: string;
+  /** Cleaned English chapter title, '' when absent. */
+  chapter: string;
+  arabic: { isnad: string; matn: string };
+  english: string;
+  grade: Grade;
+  /** Original English grade label, trimmed; '' when empty. */
+  gradeLabel: string;
+  lastUpdated: string | null;
+}
