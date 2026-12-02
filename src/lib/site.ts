@@ -101,6 +101,38 @@ export function getPersonaView(id: PersonaId, src: SiteSource = defaultSource())
   };
 }
 
+/**
+ * Every practice a persona sees, once each, in reading order: the day from
+ * waking to sleep, then relationships, then situations.
+ */
+export function personaSequence(id: PersonaId, src: SiteSource = defaultSource()): PracticeView[] {
+  const v = getPersonaView(id, src);
+  const seen = new Set<string>();
+  return [...v.day, ...v.relationships, ...v.situations]
+    .flatMap((g) => g.practices)
+    .filter((p) => !seen.has(p.practice.slug) && seen.add(p.practice.slug));
+}
+
+export interface Neighbours {
+  previous?: PracticeView;
+  next?: PracticeView;
+  /** 1-based position in the persona's sequence. */
+  position: number;
+  total: number;
+}
+
+/** The practices before and after one in the persona's sequence. Undefined when it is not in the sequence. */
+export function practiceNeighbours(
+  persona: PersonaId,
+  slug: string,
+  src: SiteSource = defaultSource(),
+): Neighbours | undefined {
+  const seq = personaSequence(persona, src);
+  const i = seq.findIndex((p) => p.practice.slug === slug);
+  if (i < 0) return undefined;
+  return { previous: seq[i - 1], next: seq[i + 1], position: i + 1, total: seq.length };
+}
+
 /** Undefined when the practice is hidden, unknown, or not tagged for the persona. */
 export function getPracticeView(
   persona: PersonaId,
