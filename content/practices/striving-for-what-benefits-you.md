@@ -8,5 +8,6 @@ situations: [sad]
 hadith:
   - urn: 369830
     ref: "muslim:2664"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

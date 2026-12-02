@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 725491
     ref: "tirmidhi:2380"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
