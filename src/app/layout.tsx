@@ -64,9 +64,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Logo className="brand-mark" />
               Sunnah Coach
             </Link>
-            <Link className="site-header-link" href="/about">
-              About
-            </Link>
           </div>
         </header>
         {children}
