@@ -36,6 +36,7 @@ describe("fetchHadithByUrns", () => {
     expect(calls[0].url).toBe("https://api.sunnah.com/v1/hadiths/urns?urns=10,20");
     expect(calls[0].url).not.toContain(KEY);
     expect((calls[0].init?.headers as Record<string, string>)["X-API-Key"]).toBe(KEY);
+    expect(calls[0].init?.redirect).toBe("error");
     expect([...byUrn.keys()]).toEqual([10]);
     expect(missing).toEqual([20]);
   });

@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import type { Practice } from "@/lib/content";
 import type { Hadith } from "@/lib/types";
 import type { ApiHadith } from "../../pipeline/api";
-import { checkDrift, driftReport } from "../../pipeline/drift";
+import { checkDrift, driftReport, quote } from "../../pipeline/drift";
 
 /*
  * Fixtures:
@@ -76,13 +76,13 @@ describe("checkDrift", () => {
     const api = apiMap(only(720380, (h) => (en(h).grades = [{ graded_by: "Darussalam", grade: "Da'if" }])));
     const items = checkDrift({ practices, current, api, missing: [] });
     expect(items).toHaveLength(1);
-    expect(items[0].problem).toBe('grade changed: ours "Hasan" (hasan), API "Da\'if" (daif)');
+    expect(items[0].problem).toBe("grade changed: ours `Hasan` (hasan), API `Da'if` (daif)");
   });
 
   test("a renumbered hadith is drift", () => {
     const api = apiMap(only(904950, (h) => (h.hadithNumber = "496")));
     const items = checkDrift({ practices, current, api, missing: [] });
-    expect(items.map((d) => d.problem)).toEqual(["reference changed: ours abudawud:495, API abudawud:496"]);
+    expect(items.map((d) => d.problem)).toEqual(["reference changed: ours `abudawud:495`, API `abudawud:496`"]);
   });
 
   test("a hadith the API no longer returns is drift", () => {
@@ -115,6 +115,17 @@ describe("checkDrift", () => {
     const api = apiMap(only(904950, (h) => (h.hadithNumber = "496")));
     const report = driftReport(checkDrift({ practices, current, api, missing: [] }));
     expect(report).toContain("1 difference(s)");
-    expect(report).toContain("- URN 904950 (abudawud:495; p-904950): reference changed");
+    expect(report).toContain("- URN 904950 (`abudawud:495`; p-904950): reference changed");
+  });
+
+  test("API strings cannot inject Markdown, mentions or long text into the issue", () => {
+    const api = apiMap(only(720380, (h) => (en(h).grades = [{ graded_by: null, grade: "`x` [link](https://evil.example) @someone\n# Heading" + "a".repeat(200) }])));
+    const report = driftReport(checkDrift({ practices, current, api, missing: [] }));
+    const grade = report.split("API ")[1];
+    expect(grade.startsWith("`")).toBe(true);
+    expect(grade.slice(1).split("`")[0]).not.toContain("\n");
+    expect(report).not.toMatch(/@someone/);
+    expect(report.length).toBeLessThan(400);
+    expect(quote("a`b@c")).toBe("`a b@​c`");
   });
 });

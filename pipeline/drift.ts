@@ -75,12 +75,22 @@ function gradeTexts(label: string): string[] {
   return [l];
 }
 
+/**
+ * Quotes text that came from the API (or the snapshot) for the Markdown issue
+ * body: inline code, no backticks or line breaks, '@' broken up so it can't
+ * mention anyone, and capped in length.
+ */
+export function quote(text: string): string {
+  const s = text.replace(/[`\r\n]+/g, " ").replace(/@/g, "@​").trim();
+  return `\`${s.length > 80 ? `${s.slice(0, 80)}…` : s}\``;
+}
+
 /** Where two fingerprints first differ, as a short excerpt of each. */
 function firstDifference(a: string, b: string): string {
   let i = 0;
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
   const cut = (s: string) => `…${s.slice(Math.max(0, i - 20), i + 40)}…`;
-  return `ours ${cut(a)} vs API ${cut(b)}`;
+  return `ours ${quote(cut(a))} vs API ${quote(cut(b))}`;
 }
 
 /**
@@ -125,7 +135,7 @@ export function checkDrift(opts: {
     }
 
     const apiRef = `${theirs.collection}:${theirs.hadithNumber}`;
-    if (apiRef !== ours.ref) add(`reference changed: ours ${ours.ref}, API ${apiRef}`);
+    if (apiRef !== ours.ref) add(`reference changed: ours ${quote(ours.ref)}, API ${quote(apiRef)}`);
     if (en.urn !== ours.englishUrn) add(`English URN changed: ours ${ours.englishUrn}, API ${en.urn}`);
 
     const apiGrades = (en.grades ?? []).map((g) => (g.grade ?? "").trim());
@@ -133,7 +143,7 @@ export function checkDrift(opts: {
     if (JSON.stringify(apiGrades) !== JSON.stringify(ourGrades)) {
       const apiLabel = apiGrades.join(", ");
       const apiGrade = normalizeGrade(apiLabel, theirs.collection);
-      add(`grade changed: ours "${ours.gradeLabel}" (${ours.grade}), API "${apiLabel}" (${apiGrade})`);
+      add(`grade changed: ours ${quote(ours.gradeLabel)} (${ours.grade}), API ${quote(apiLabel)} (${apiGrade})`);
     }
 
     const pairs: [string, string, string, boolean][] = [
@@ -152,6 +162,6 @@ export function checkDrift(opts: {
 
 /** A Markdown report for the refresh issue. */
 export function driftReport(items: DriftItem[]): string {
-  const lines = items.map((d) => `- URN ${d.urn} (${d.ref}; ${d.practices.join(", ")}): ${d.problem}`);
+  const lines = items.map((d) => `- URN ${d.urn} (${quote(d.ref)}; ${d.practices.join(", ")}): ${d.problem}`);
   return `${items.length} difference(s) between data/hadith.json and the sunnah.com API:\n\n${lines.join("\n")}\n`;
 }
