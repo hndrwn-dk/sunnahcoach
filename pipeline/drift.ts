@@ -136,7 +136,7 @@ export function checkDrift(opts: {
 
     const apiRef = `${theirs.collection}:${theirs.hadithNumber}`;
     if (apiRef !== ours.ref) add(`reference changed: ours ${quote(ours.ref)}, API ${quote(apiRef)}`);
-    if (en.urn !== ours.englishUrn) add(`English URN changed: ours ${ours.englishUrn}, API ${en.urn}`);
+    if (en.urn !== ours.englishUrn) add(`English URN changed: ours ${quote(String(ours.englishUrn))}, API ${quote(String(en.urn))}`);
 
     const apiGrades = (en.grades ?? []).map((g) => (g.grade ?? "").trim());
     const ourGrades = gradeTexts(ours.gradeLabel);

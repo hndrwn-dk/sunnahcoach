@@ -81,6 +81,18 @@ describe("fetchHadithByUrns", () => {
     await expect(fetchHadithByUrns([10], { apiKey: KEY, fetchImpl: impl })).rejects.toThrow(/expected/);
   });
 
+  test.each([
+    ["a non-integer English URN", (h: ApiHadith) => ((h.hadith[0] as { urn: unknown }).urn = "1\n@someone [x](https://evil.example)"), /urn is not an integer/],
+    ["a body that is not a string", (h: ApiHadith) => ((h.hadith[0] as { body: unknown }).body = { html: "x" }), /body is not a string/],
+    ["a grade that is not a string", (h: ApiHadith) => ((h.hadith[0] as { grades: unknown }).grades = [{ grade: 5 }]), /grade is not a string/],
+    ["a missing hadith number", (h: ApiHadith) => ((h as { hadithNumber: unknown }).hadithNumber = undefined), /hadithNumber is not a string/],
+  ])("a response with %s fails", async (_name, edit, message) => {
+    const h = hadith(10, 1);
+    edit(h);
+    const { impl } = fakeFetch(() => json({ count: 1, missing: [], data: [h] }));
+    await expect(fetchHadithByUrns([10], { apiKey: KEY, fetchImpl: impl })).rejects.toThrow(message);
+  });
+
   test("no key fails before any request", async () => {
     const { impl, calls } = fakeFetch(() => json({}));
     await expect(fetchHadithByUrns([10], { apiKey: "", fetchImpl: impl })).rejects.toThrow("SUNNAH_API_KEY is not set.");

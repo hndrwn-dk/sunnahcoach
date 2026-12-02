@@ -79,6 +79,12 @@ describe("checkDrift", () => {
     expect(items[0].problem).toBe("grade changed: ours `Hasan` (hasan), API `Da'if` (daif)");
   });
 
+  test("a changed English URN is drift and both values are quoted", () => {
+    const api = apiMap(only(100130, (h) => (en(h).urn = 99)));
+    const items = checkDrift({ practices, current, api, missing: [] });
+    expect(items.map((d) => d.problem)).toEqual([`English URN changed: ours \`${current["100130"].englishUrn}\`, API \`99\``]);
+  });
+
   test("a renumbered hadith is drift", () => {
     const api = apiMap(only(904950, (h) => (h.hadithNumber = "496")));
     const items = checkDrift({ practices, current, api, missing: [] });
