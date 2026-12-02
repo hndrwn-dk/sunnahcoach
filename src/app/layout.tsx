@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Naskh_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { DraftBanner } from "@/components/DraftBanner";
 import { RegisterSW } from "@/components/RegisterSW";
@@ -7,9 +8,27 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { showDrafts } from "@/lib/site";
 import "./globals.css";
 
-const arabic = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
+// Hadith Arabic is set in the KFGQPC Uthmanic Script (Hafs) typeface, self-hosted.
+// It is a Qur'an font: it draws some punctuation (the Arabic comma ، , semicolon ؛ ,
+// question mark ؟ and others) as Qur'anic marks, so those code points are left out
+// of its unicode-range and fall through to Noto Naskh Arabic.
+const uthmanic = localFont({
+  src: "./fonts/kfgqpc-uthmanic-hafs.otf",
   variable: "--font-arabic",
+  display: "swap",
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0600-060B, U+060D-061A, U+061C-061E, U+0620-0669, U+066E-06D3, U+06D5-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF",
+    },
+  ],
+});
+
+// Fallback for characters the Uthmanic font does not cover (punctuation and the like).
+const naskh = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic-fallback",
   display: "swap",
 });
 
@@ -24,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={arabic.variable}>
+    <html lang="en" className={`${uthmanic.variable} ${naskh.variable}`}>
       <body>
         <DraftBanner />
         <header className="site-header">

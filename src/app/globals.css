@@ -181,7 +181,7 @@ button:active {
 }
 
 .arabic {
-  font-family: var(--font-arabic), serif;
+  font-family: var(--font-arabic), var(--font-arabic-fallback), serif;
   font-size: 1.375rem;
   line-height: 2;
   direction: rtl;
