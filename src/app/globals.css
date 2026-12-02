@@ -801,66 +801,9 @@ summary {
   margin: 0 0 var(--space-2);
 }
 
-.hadith details {
-  margin: 0 0 var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-}
-
-.hadith summary {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 44px;
-  padding: 0 0.75rem;
-  cursor: pointer;
-  list-style: none;
-  color: var(--text-secondary);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.hadith summary::-webkit-details-marker {
-  display: none;
-}
-
-.disclosure {
-  width: 1rem;
-  height: 1rem;
-  transition: transform 200ms var(--ease-out);
-}
-
-.hadith details[open] .disclosure {
-  transform: rotate(90deg);
-}
-
-.hadith details .arabic {
-  margin: 0;
-  padding: 0 0.875rem 0.75rem;
-  font-size: 1.1875rem;
-  color: var(--text-secondary);
-}
-
-/* Smooth open/close where the browser supports it; instant elsewhere. */
-@supports (interpolate-size: allow-keywords) {
-  .hadith details {
-    interpolate-size: allow-keywords;
-  }
-
-  .hadith details::details-content {
-    height: 0;
-    overflow: clip;
-    opacity: 0;
-    transition:
-      height 240ms var(--ease-out),
-      opacity 200ms ease,
-      content-visibility 240ms allow-discrete;
-  }
-
-  .hadith details[open]::details-content {
-    height: auto;
-    opacity: 1;
-  }
+/* The chain of narration, set apart from the words of the hadith by colour only. */
+.arabic .isnad {
+  color: var(--text-tertiary);
 }
 
 .english {
@@ -1056,8 +999,7 @@ html:not([data-settled]) .page > .section-nav {
     transform: none;
   }
 
-  .chevron,
-  .disclosure {
+  .chevron {
     transition: none;
   }
 
@@ -1570,13 +1512,9 @@ h1 {
 }
 
 .hadith > .arabic {
-  text-align: center;
+  text-align: right;
   font-size: 1.625rem;
   line-height: 2.2;
-}
-
-.hadith details {
-  background: var(--accent-soft);
 }
 
 .hadith-meta .source {
