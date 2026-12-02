@@ -7,14 +7,16 @@
   - Public visitors of a fully static site (no server code at request time, no accounts, no forms, no user input stored).
   - The sunnah.com snapshot (`HadithTable.sql.gz`) is third-party input parsed by the pipeline; its text is rendered on every page.
   - Contributors editing `content/practices/*.md` (Markdown body rendered with react-markdown, raw HTML skipped).
-  - GitHub Actions workflows (CI; scheduled reminder that opens issues with `issues: write`).
+  - GitHub Actions workflows (CI; scheduled `Hadith refresh check` that calls the sunnah.com API with the `SUNNAH_API_KEY` secret and opens issues with `issues: write`; runs only on schedule and manual dispatch, never on pull requests).
+  - The sunnah.com API (`https://api.sunnah.com`, `pipeline/api.ts`): third-party JSON read only in CI by `pnpm pipeline check-api`; its text is compared, never written to `data/`, but excerpts of it go into issue bodies.
 - **Extra attack surfaces to prioritise:**
   - Rendering of snapshot text and Markdown bodies (XSS): hadith text must stay text nodes, never `dangerouslySetInnerHTML`.
   - Snapshot parser (`pipeline/dump.ts`) on malformed or hostile dumps.
   - Service worker (`public/sw.js`) caching scope.
   - Draft content leaking to production (`SHOW_DRAFTS`), sitemap and robots.
-  - Secrets: a sunnah.com API key exists but must never be in the repo, the build output or client code.
-- **Sensitive data handled:** none from visitors. Secret: sunnah.com API key (not used in stage 1; if added, only as a CI secret).
+  - Secrets: the sunnah.com API key (`SUNNAH_API_KEY`) must never be in the repo, logs, error messages, issue bodies, the build output or client code. It is sent only in the `X-API-Key` header from `pipeline/api.ts`.
+  - The refresh workflow: secret scope (only the check step gets it), shell handling of API-derived text in issue bodies.
+- **Sensitive data handled:** none from visitors. Secret: sunnah.com API key, only as the GitHub Actions secret `SUNNAH_API_KEY` used by the scheduled refresh check.
 - **Private dependencies not in this repo:** none
 - **Exclude paths:** .next/, node_modules/, .data/, data/ (generated), .superpowers/, .omc/
 - **Test command:** pnpm test

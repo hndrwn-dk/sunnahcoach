@@ -1,13 +1,17 @@
+import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import type { Grade } from "../src/lib/types";
+import type { Grade, Hadith } from "../src/lib/types";
 import { loadPractices } from "../src/lib/content";
+import { fetchHadithByUrns } from "./api";
 import { buildDb, openDb } from "./db";
+import { checkDrift, driftReport } from "./drift";
 import { syncContent } from "./sync";
 
 const USAGE = `Usage:
   pnpm pipeline build-db <snapshot.sql.gz>
   pnpm pipeline find "<words>" [--collection x] [--limit n] [--all]
-  pnpm pipeline sync`;
+  pnpm pipeline sync
+  pnpm pipeline check-api [--report <file>]   (needs SUNNAH_API_KEY; exit 2 = drift found)`;
 
 async function main(argv: string[]): Promise<void> {
   const [command, ...rest] = argv;
@@ -57,6 +61,23 @@ async function main(argv: string[]): Promise<void> {
       } finally {
         db.close();
       }
+      return;
+    }
+    case "check-api": {
+      const { values } = parseArgs({ args: rest, options: { report: { type: "string" } } });
+      const practices = loadPractices();
+      const current = JSON.parse(readFileSync("data/hadith.json", "utf8")) as Record<string, Hadith>;
+      const urns = practices.flatMap((p) => p.hadith.map((h) => h.urn));
+      const { byUrn, missing } = await fetchHadithByUrns(urns, { apiKey: process.env.SUNNAH_API_KEY ?? "" });
+      const items = checkDrift({ practices, current, api: byUrn, missing });
+      if (items.length === 0) {
+        console.log(`No drift: ${byUrn.size} cited hadith match the sunnah.com API.`);
+        return;
+      }
+      const report = driftReport(items);
+      if (values.report) writeFileSync(values.report, report);
+      console.log(report);
+      process.exitCode = 2;
       return;
     }
     default:
