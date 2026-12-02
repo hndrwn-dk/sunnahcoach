@@ -5,6 +5,8 @@ import {
   canonicalPersona,
   getPersonaView,
   getPracticeView,
+  personaSequence,
+  practiceNeighbours,
   visiblePractices,
   type SiteSource,
 } from "@/lib/site";
@@ -152,5 +154,46 @@ describe("canonicalPersona", () => {
   test("prefers parent, then the first tagged persona in PERSONAS order", () => {
     expect(canonicalPersona(practice("a", { personas: ["child", "parent"] }))).toBe("parent");
     expect(canonicalPersona(practice("a", { personas: ["spouse", "child"] }))).toBe("child");
+  });
+});
+
+describe("personaSequence and practiceNeighbours", () => {
+  const src = () =>
+    source([
+      practice("rel", { times: [], relationships: ["family"] }),
+      practice("eat-1", { times: ["eat"] }),
+      practice("wake-1", { times: ["wake"], relationships: ["family"] }),
+      practice("parent-only", { personas: ["parent"], times: ["sleep"] }),
+      practice("hidden", { status: "draft", times: ["wake"] }),
+    ]);
+
+  test("lists each visible practice once: the day in order, then relationships, then situations", () => {
+    delete process.env.SHOW_DRAFTS;
+    expect(personaSequence("child", src()).map((v) => v.practice.slug)).toEqual(["wake-1", "eat-1", "rel"]);
+    expect(personaSequence("parent", src()).map((v) => v.practice.slug)).toEqual([
+      "wake-1",
+      "eat-1",
+      "parent-only",
+      "rel",
+    ]);
+  });
+
+  test("neighbours give the previous and next practice and the position", () => {
+    delete process.env.SHOW_DRAFTS;
+    const mid = practiceNeighbours("child", "eat-1", src())!;
+    expect(mid.previous?.practice.slug).toBe("wake-1");
+    expect(mid.next?.practice.slug).toBe("rel");
+    expect([mid.position, mid.total]).toEqual([2, 3]);
+
+    const first = practiceNeighbours("child", "wake-1", src())!;
+    expect(first.previous).toBeUndefined();
+    const last = practiceNeighbours("child", "rel", src())!;
+    expect(last.next).toBeUndefined();
+  });
+
+  test("neighbours are undefined for a hidden or unknown practice", () => {
+    delete process.env.SHOW_DRAFTS;
+    expect(practiceNeighbours("child", "hidden", src())).toBeUndefined();
+    expect(practiceNeighbours("child", "parent-only", src())).toBeUndefined();
   });
 });

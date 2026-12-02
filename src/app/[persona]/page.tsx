@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookIcon, PersonaIcon } from "@/components/Icon";
+import { NowBadge } from "@/components/NowBadge";
+import { PageTransition } from "@/components/PageTransition";
+import { PersonaSwitcher } from "@/components/PersonaSwitcher";
 import { PracticeList } from "@/components/PracticeList";
+import { SectionNav } from "@/components/SectionNav";
 import { getPersonaView, type PracticeView } from "@/lib/site";
-import { LABELS, PERSONAS, type PersonaId } from "@/lib/vocab";
+import { LABELS, PERSONAS, type PersonaId, type TimeId } from "@/lib/vocab";
 
 export const dynamicParams = false;
 
@@ -28,6 +32,31 @@ export async function generateMetadata({ params }: PageProps<"/[persona]">): Pro
   };
 }
 
+interface Group {
+  key: string;
+  practices: PracticeView[];
+}
+
+/** The day, drawn as a line from waking to sleep with one stop per part of the day. */
+function Day({ persona, groups }: { persona: PersonaId; groups: Group[] }) {
+  return (
+    <section id="day" className="section">
+      <h2>Your day</h2>
+      <ol className="timeline">
+        {groups.map((g) => (
+          <li key={g.key} className="stop">
+            <h3 className="group-label">
+              {LABELS[g.key as TimeId]}
+              <NowBadge time={g.key as TimeId} />
+            </h3>
+            <PracticeList persona={persona} items={g.practices} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Section({
   id,
   heading,
@@ -37,9 +66,8 @@ function Section({
   id: string;
   heading: string;
   persona: PersonaId;
-  groups: { key: string; practices: PracticeView[] }[];
+  groups: Group[];
 }) {
-  if (groups.length === 0) return null;
   return (
     <section id={id} className="section">
       <h2>{heading}</h2>
@@ -56,62 +84,52 @@ function Section({
 export default async function PersonaPage({ params }: PageProps<"/[persona]">) {
   const id = personaId((await params).persona);
   const view = getPersonaView(id);
-  const empty = view.day.length + view.relationships.length + view.situations.length === 0;
 
+  const day = view.day.map((g) => ({ key: g.time, practices: g.practices }));
+  const relationships = view.relationships.map((g) => ({ key: g.relationship, practices: g.practices }));
+  const situations = view.situations.map((g) => ({ key: g.situation, practices: g.practices }));
   const sections = [
-    { id: "day", heading: "Your day", groups: view.day.map((g) => ({ key: g.time, practices: g.practices })) },
-    {
-      id: "relationships",
-      heading: "Your relationships",
-      groups: view.relationships.map((g) => ({ key: g.relationship, practices: g.practices })),
-    },
-    {
-      id: "situations",
-      heading: "Situations",
-      groups: view.situations.map((g) => ({ key: g.situation, practices: g.practices })),
-    },
+    { id: "day", label: "Your day", groups: day },
+    { id: "relationships", label: "Relationships", groups: relationships },
+    { id: "situations", label: "Situations", groups: situations },
   ].filter((s) => s.groups.length > 0);
 
   return (
-    <main className="page">
-      <header className="hero">
-        <span className="hero-icon">
-          <PersonaIcon id={id} />
-        </span>
-        <h1>{view.persona.title}</h1>
-        <p className="lead">{view.persona.blurb}</p>
-        <Link className="pill" href="/">
-          Change
-        </Link>
-      </header>
-      {empty ? (
-        <div className="empty">
-          <span className="empty-icon">
-            <BookIcon />
+    <PageTransition>
+      <main className="page">
+        <PersonaSwitcher current={id} />
+        <header className="hero">
+          <span className="hero-icon">
+            <PersonaIcon id={id} />
           </span>
-          <h2>Being reviewed</h2>
-          <p>
-            Each practice is checked against its hadith by a qualified reviewer before it appears here. Please check
-            back soon.
-          </p>
-          <Link href="/about">How the content is reviewed</Link>
-        </div>
-      ) : (
-        <>
-          {sections.length > 1 && (
-            <nav className="jump" aria-label="Sections">
-              {sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`}>
-                  {s.heading}
-                </a>
-              ))}
-            </nav>
-          )}
-          {sections.map((s) => (
-            <Section key={s.id} id={s.id} heading={s.heading} persona={id} groups={s.groups} />
-          ))}
-        </>
-      )}
-    </main>
+          <div>
+            <h1>{view.persona.title}</h1>
+            <p className="lead">{view.persona.blurb}</p>
+          </div>
+        </header>
+        {sections.length === 0 ? (
+          <div className="empty">
+            <span className="empty-icon">
+              <BookIcon />
+            </span>
+            <h2>Being reviewed</h2>
+            <p>
+              Each practice is checked against its hadith by a qualified reviewer before it appears here. Please check
+              back soon.
+            </p>
+            <Link href="/about">How the content is reviewed</Link>
+          </div>
+        ) : (
+          <>
+            {sections.length > 1 && <SectionNav sections={sections.map(({ id, label }) => ({ id, label }))} />}
+            {day.length > 0 && <Day persona={id} groups={day} />}
+            {relationships.length > 0 && (
+              <Section id="relationships" heading="Your relationships" persona={id} groups={relationships} />
+            )}
+            {situations.length > 0 && <Section id="situations" heading="Situations" persona={id} groups={situations} />}
+          </>
+        )}
+      </main>
+    </PageTransition>
   );
 }
