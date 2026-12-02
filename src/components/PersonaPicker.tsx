@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { Persona } from "@/lib/content";
 import { readPersona, writePersona } from "@/lib/persona-store";
+import { ChevronRight, PersonaIcon } from "./Icon";
 
 const subscribe = () => () => {};
 
@@ -20,16 +21,23 @@ export function PersonaPicker({ personas }: { personas: Persona[] }) {
       {current && (
         <p className="continue">
           <Link className="button" href={`/${current.id}`}>
-            Continue as {current.title.replace(/^I'm /, "")}
+            Continue as {current.title.replace(/^I'm (a |an )?/, "")}
+            <ChevronRight className="button-icon" />
           </Link>
         </p>
       )}
-      <ul className="link-list">
+      <ul className="persona-grid">
         {personas.map((p) => (
           <li key={p.id}>
-            <Link href={`/${p.id}`} onClick={() => writePersona(p.id)}>
-              <span className="item-title">{p.title}</span>
-              <span className="item-text">{p.blurb}</span>
+            <Link className="persona-card" href={`/${p.id}`} onClick={() => writePersona(p.id)}>
+              <span className="persona-icon">
+                <PersonaIcon id={p.id} />
+              </span>
+              <span className="persona-text">
+                <span className="persona-title">{p.title}</span>
+                <span className="persona-blurb">{p.blurb}</span>
+              </span>
+              <ChevronRight className="chevron" />
             </Link>
           </li>
         ))}
