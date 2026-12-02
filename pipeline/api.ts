@@ -62,7 +62,8 @@ export async function fetchHadithByUrns(
     const url = `${baseUrl}/v1/hadiths/urns?urns=${chunk.join(",")}`;
     let res: Response;
     try {
-      res = await fetchImpl(url, { headers: { "X-API-Key": apiKey, Accept: "application/json" } });
+      // redirect: "error" so the key is never re-sent to another host.
+      res = await fetchImpl(url, { headers: { "X-API-Key": apiKey, Accept: "application/json" }, redirect: "error" });
     } catch (e) {
       throw new Error(`sunnah.com API request failed: ${(e as Error).name}`);
     }
