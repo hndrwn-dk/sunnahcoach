@@ -1,4 +1,116 @@
 {
+  "100130": {
+    "urn": 100130,
+    "englishUrn": 120,
+    "collection": "bukhari",
+    "hadithNumber": "13",
+    "ref": "bukhari:13",
+    "chapter": "To like for one's (Muslim's) brother what one likes for himself is a part of faith",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُسَدَّدٌ، قَالَ حَدَّثَنَا يَحْيَى، عَنْ شُعْبَةَ، عَنْ قَتَادَةَ، عَنْ أَنَسٍ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏ وَعَنْ حُسَيْنٍ الْمُعَلِّمِ، قَالَ حَدَّثَنَا قَتَادَةُ، عَنْ أَنَسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Anas:\n\nThe Prophet said, \"None of you will have faith till he wishes for his (Muslim) brother what he likes for himself.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "100550": {
+    "urn": 100550,
+    "englishUrn": 520,
+    "collection": "bukhari",
+    "hadithNumber": "55",
+    "ref": "bukhari:55",
+    "chapter": "What is said regarding the statement: \"The reward of deeds depends upon the intention and hoping to get rewards from Allah.\"",
+    "arabic": {
+      "isnad": "حَدَّثَنَا حَجَّاجُ بْنُ مِنْهَالٍ، قَالَ حَدَّثَنَا شُعْبَةُ، قَالَ أَخْبَرَنِي عَدِيُّ بْنُ ثَابِتٍ، قَالَ سَمِعْتُ عَبْدَ اللَّهِ بْنَ يَزِيدَ، عَنْ أَبِي مَسْعُودٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "إِذَا أَنْفَقَ الرَّجُلُ عَلَى أَهْلِهِ يَحْتَسِبُهَا فَهُوَ لَهُ صَدَقَةٌ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Mas'ud:\n\nThe Prophet said, \"If a man spends on his family (with the intention of having a reward from Allah) sincerely for Allah's sake then it is a (kind of) alms-giving in reward for him.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "101420": {
+    "urn": 101420,
+    "englishUrn": 1450,
+    "collection": "bukhari",
+    "hadithNumber": "142",
+    "ref": "bukhari:142",
+    "chapter": "What to say while going to the lavatory (water closet)",
+    "arabic": {
+      "isnad": "حَدَّثَنَا آدَمُ، قَالَ حَدَّثَنَا شُعْبَةُ، عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ، قَالَ سَمِعْتُ أَنَسًا، يَقُولُ كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا دَخَلَ الْخَلاَءَ قَالَ ‏\"‏",
+      "matn": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ ‏\" [postmatn]‏‏.‏ تَابَعَهُ ابْنُ عَرْعَرَةَ عَنْ شُعْبَةَ‏.‏ وَقَالَ غُنْدَرٌ عَنْ شُعْبَةَ إِذَا أَتَى الْخَلاَءَ‏.‏ وَقَالَ مُوسَى عَنْ حَمَّادٍ إِذَا دَخَلَ‏.‏ وَقَالَ سَعِيدُ بْنُ زَيْدٍ حَدَّثَنَا عَبْدُ الْعَزِيزِ إِذَا أَرَادَ أَنْ يَدْخُلَ[/postmatn]‏.‏"
+    },
+    "english": "Narrated Anas:\n\nWhenever the Prophet went to answer the call of nature, he used to say, \"Allah-umma inni a`udhu bika minal khubuthi wal khaba'ith i.e. O Allah, I seek Refuge with You from all offensive and wicked things (evil deeds and evil spirits).",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "102480": {
+    "urn": 102480,
+    "englishUrn": 2480,
+    "collection": "bukhari",
+    "hadithNumber": "247",
+    "ref": "bukhari:247",
+    "chapter": "The superiority of a person who sleeps with ablution.",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ مُقَاتِلٍ، قَالَ أَخْبَرَنَا عَبْدُ اللَّهِ، قَالَ أَخْبَرَنَا سُفْيَانُ، عَنْ مَنْصُورٍ، عَنْ سَعْدِ بْنِ عُبَيْدَةَ، عَنِ الْبَرَاءِ بْنِ عَازِبٍ، قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏",
+      "matn": "إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وُضُوءَكَ لِلصَّلاَةِ، ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الأَيْمَنِ، ثُمَّ قُلِ اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، اللَّهُمَّ آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ‏.‏ فَإِنْ مُتَّ مِنْ لَيْلَتِكَ فَأَنْتَ عَلَى الْفِطْرَةِ، وَاجْعَلْهُنَّ آخِرَ مَا تَتَكَلَّمُ بِهِ ‏\" [postmatn]‏‏.‏ قَالَ فَرَدَّدْتُهَا عَلَى النَّبِيِّ صلى الله عليه وسلم فَلَمَّا بَلَغْتُ ‏\"‏ اللَّهُمَّ آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ ‏\"‏‏.‏ قُلْتُ وَرَسُولِكَ‏.‏ قَالَ ‏\"‏ لاَ، وَنَبِيِّكَ الَّذِي أَرْسَلْتَ[/postmatn] ‏\"‏‏.‏"
+    },
+    "english": "Narrated Al-Bara 'bin `Azib:\n\nThe Prophet said to me, \"Whenever you go to bed perform ablution like that for the prayer, lie or your right side and say, \"Allahumma aslamtu wajhi ilaika, wa fauwadtu `Amri ilaika, wa alja'tu Zahri ilaika raghbatan wa rahbatan ilaika. La Malja'a wa la manja minka illa ilaika. Allahumma amantu bikitabika-l-ladhi anzalta wa bina-biyika-l ladhi arsalta\" (O Allah! I surrender to You and entrust all my affairs to You and depend upon You for Your Blessings both with hope and fear of You. There is no fleeing from You, and there is no place of protection and safety except with You O Allah! I believe in Your Book (the Qur'an) which You have revealed and in Your Prophet (Muhammad) whom You have sent). Then if you die on that very night, you will die with faith (i.e. or the religion of Islam). Let the aforesaid words be your last utterance (before sleep).\" I repeated it before the Prophet and when I reached \"Allahumma amantu bikitabika-l-ladhi anzalta (O Allah I believe in Your Book which You have revealed).\" I said, \"Wa-rasulika (and your Apostle).\" The Prophet said, \"No, (but say): 'Wanabiyika-l-ladhi arsalta (Your Prophet whom You have sent), instead.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "105260": {
+    "urn": 105260,
+    "englishUrn": 5080,
+    "collection": "bukhari",
+    "hadithNumber": "527",
+    "ref": "bukhari:527",
+    "chapter": "Superiority of offering As-Salat (the prayers) at the stated times",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو الْوَلِيدِ، هِشَامُ بْنُ عَبْدِ الْمَلِكِ قَالَ حَدَّثَنَا شُعْبَةُ، قَالَ الْوَلِيدُ بْنُ الْعَيْزَارِ أَخْبَرَنِي قَالَ سَمِعْتُ أَبَا عَمْرٍو الشَّيْبَانِيَّ، يَقُولُ حَدَّثَنَا صَاحِبُ، هَذِهِ الدَّارِ وَأَشَارَ إِلَى دَارِ عَبْدِ اللَّهِ قَالَ سَأَلْتُ النَّبِيَّ صلى الله عليه وسلم أَىُّ الْعَمَلِ أَحَبُّ إِلَى اللَّهِ قَالَ ‏\"‏",
+      "matn": "الصَّلاَةُ عَلَى وَقْتِهَا ‏\"‏‏.‏ قَالَ ثُمَّ أَىُّ قَالَ ‏\"‏ ثُمَّ بِرُّ الْوَالِدَيْنِ ‏\"‏‏.‏ قَالَ ثُمَّ أَىُّ قَالَ ‏\"‏ الْجِهَادُ فِي سَبِيلِ اللَّهِ ‏\"‏‏.‏ قَالَ حَدَّثَنِي بِهِنَّ وَلَوِ اسْتَزَدْتُهُ لَزَادَنِي‏.‏"
+    },
+    "english": "Narrated `Abdullah:\n\nI asked the Prophet \"Which deed is the dearest to Allah?\" He replied, \"To offer the prayers at their early stated fixed times.\" I asked, \"What is the next (in goodness)?\" He replied, \"To be good and dutiful to your parents\" I again asked, \"What is the next (in goodness)?\" He replied, 'To participate in Jihad (religious fighting) in Allah's cause.\" `Abdullah added, \"I asked only that much and if I had asked more, the Prophet would have told me more.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "122790": {
+    "urn": 122790,
+    "englishUrn": 22150,
+    "collection": "bukhari",
+    "hadithNumber": "2363",
+    "ref": "bukhari:2363",
+    "chapter": "The superiority of providing water",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنْ سُمَىٍّ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "بَيْنَا رَجُلٌ يَمْشِي فَاشْتَدَّ عَلَيْهِ الْعَطَشُ، فَنَزَلَ بِئْرًا فَشَرِبَ مِنْهَا، ثُمَّ خَرَجَ فَإِذَا هُوَ بِكَلْبٍ يَلْهَثُ، يَأْكُلُ الثَّرَى مِنَ الْعَطَشِ، فَقَالَ لَقَدْ بَلَغَ هَذَا مِثْلُ الَّذِي بَلَغَ بِي فَمَلأَ خُفَّهُ ثُمَّ أَمْسَكَهُ بِفِيهِ، ثُمَّ رَقِيَ، فَسَقَى الْكَلْبَ فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ ‏\"‏‏.‏ قَالُوا يَا رَسُولَ اللَّهِ، وَإِنَّ لَنَا فِي الْبَهَائِمِ أَجْرًا قَالَ ‏\"‏ فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ ‏\" [postmatn]‏‏.‏ تَابَعَهُ حَمَّادُ بْنُ سَلَمَةَ وَالرَّبِيعُ بْنُ مُسْلِمٍ عَنْ مُحَمَّدِ بْنِ زِيَادٍ[/postmatn]‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nAllah's Apostle said, \"While a man was walking he felt thirsty and went down a well and drank water from it. On coming out of it, he saw a dog panting and eating mud because of excessive thirst. The man said, 'This (dog) is suffering from the same problem as that of mine. So he (went down the well), filled his shoe with water, caught hold of it with his teeth and climbed up and watered the dog. Allah thanked him for his (good) deed and forgave him.\" The people asked, \"O Allah's Apostle! Is there a reward for us in serving (the) animals?\" He replied, \"Yes, there is a reward for serving any animate.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "125010": {
+    "urn": 125010,
+    "englishUrn": 24240,
+    "collection": "bukhari",
+    "hadithNumber": "2587",
+    "ref": "bukhari:2587",
+    "chapter": "The witnesses for the gifts",
+    "arabic": {
+      "isnad": "حَدَّثَنَا حَامِدُ بْنُ عُمَرَ، حَدَّثَنَا أَبُو عَوَانَةَ، عَنْ حُصَيْنٍ، عَنْ عَامِرٍ، قَالَ سَمِعْتُ النُّعْمَانَ بْنَ بَشِيرٍ ـ رضى الله عنهما ـ وَهُوَ عَلَى [place]الْمِنْبَرِ [/place]يَقُولُ أَعْطَانِي أَبِي عَطِيَّةً، فَقَالَتْ عَمْرَةُ بِنْتُ رَوَاحَةَ لاَ أَرْضَى حَتَّى تُشْهِدَ رَسُولَ اللَّهِ صلى الله عليه وسلم‏.‏ فَأَتَى رَسُولَ اللَّهِ صلى الله عليه وسلم فَقَالَ إِنِّي",
+      "matn": "أَعْطَيْتُ ابْنِي مِنْ عَمْرَةَ بِنْتِ رَوَاحَةَ عَطِيَّةً، فَأَمَرَتْنِي أَنْ أُشْهِدَكَ يَا رَسُولَ اللَّهِ‏.‏ قَالَ ‏\"‏ أَعْطَيْتَ سَائِرَ وَلَدِكَ مِثْلَ هَذَا ‏\"‏‏.‏ قَالَ لاَ‏.‏ قَالَ ‏\"‏ فَاتَّقُوا اللَّهَ، وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ ‏\"‏‏.‏ قَالَ فَرَجَعَ فَرَدَّ عَطِيَّتَهُ‏.‏"
+    },
+    "english": "Narrated 'Amir:\n\nI heard An-Nu`man bin Bashir on the pulpit saying, \"My father gave me a gift but `Amra bint Rawaha (my mother) said that she would not agree to it unless he made Allah's Apostle as a witness to it. So, my father went to Allah's Apostle and said, 'I have given a gift to my son from `Amra bint Rawaha, but she ordered me to make you as a witness to it, O Allah's Apostle!' Allah's Apostle asked, 'Have you given (the like of it) to everyone of your sons?' He replied in the negative. Allah's Apostle said, 'Be afraid of Allah, and be just to your children.' My father then returned and took back his gift.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
   "145770": {
     "urn": 145770,
     "englishUrn": 50310,
@@ -14,5 +126,581 @@
     "grade": "sahih",
     "gradeLabel": "Sahih",
     "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "146110": {
+    "urn": 146110,
+    "englishUrn": 50630,
+    "collection": "bukhari",
+    "hadithNumber": "5409",
+    "ref": "bukhari:5409",
+    "chapter": "The Prophet (saws) never criticized any food.",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ كَثِيرٍ، أَخْبَرَنَا سُفْيَانُ، عَنِ الأَعْمَشِ، عَنْ أَبِي حَازِمٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ",
+      "matn": "مَا عَابَ النَّبِيُّ صلى الله عليه وسلم طَعَامًا قَطُّ، إِنِ اشْتَهَاهُ أَكَلَهُ، وَإِنْ كَرِهَهُ تَرَكَهُ‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nThe Prophet never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "146610": {
+    "urn": 146610,
+    "englishUrn": 51110,
+    "collection": "bukhari",
+    "hadithNumber": "5458",
+    "ref": "bukhari:5458",
+    "chapter": "What one should say after finishing one's meal.",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو نُعَيْمٍ، حَدَّثَنَا سُفْيَانُ، عَنْ ثَوْرٍ، عَنْ خَالِدِ بْنِ مَعْدَانَ، عَنْ أَبِي أُمَامَةَ، أَنَّ النَّبِيَّ صلى الله عليه وسلم كَانَ إِذَا رَفَعَ مَائِدَتَهُ قَالَ ‏\"‏",
+      "matn": "الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Umama:\n\nWhenever the dining sheet of the Prophet was taken away (i.e., whenever he finished his meal), he used to say: \"Al-hamdu li l-lah kathiran taiyiban mubarakan fihi ghaira makfiy wala muWada` wala mustaghna'anhu Rabbuna.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "146700": {
+    "urn": 146700,
+    "englishUrn": 51200,
+    "collection": "bukhari",
+    "hadithNumber": "5467",
+    "ref": "bukhari:5467",
+    "chapter": "The naming of a newly born child, Al-'Al-'Aqiqa and its Tahnik",
+    "arabic": {
+      "isnad": "حَدَّثَنِي إِسْحَاقُ بْنُ نَصْرٍ، حَدَّثَنَا أَبُو أُسَامَةَ، قَالَ حَدَّثَنِي بُرَيْدٌ، عَنْ أَبِي بُرْدَةَ، عَنْ أَبِي مُوسَى ـ رضى الله عنه ـ قَالَ وُلِدَ لِي غُلاَمٌ، فَأَتَيْتُ بِهِ النَّبِيَّ صلى الله عليه وسلم",
+      "matn": "فَسَمَّاهُ إِبْرَاهِيمَ، فَحَنَّكَهُ بِتَمْرَةٍ، وَدَعَا لَهُ بِالْبَرَكَةِ وَدَفَعَهُ إِلَىَّ، وَكَانَ أَكْبَرَ وَلَدِ أَبِي مُوسَى‏.‏"
+    },
+    "english": "Narrated Abu Musa:\n\nA son was born to me and I took him to the Prophet who named him Ibrahim, did Tahnik for him with a date, invoked Allah to bless him and returned him to me. (The narrator added: That was Abu Musa's eldest son.)",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "148560": {
+    "urn": 148560,
+    "englishUrn": 53000,
+    "collection": "bukhari",
+    "hadithNumber": "5649",
+    "ref": "bukhari:5649",
+    "chapter": "It is compulsory to visit the sick",
+    "arabic": {
+      "isnad": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا أَبُو عَوَانَةَ، عَنْ مَنْصُورٍ، عَنْ أَبِي وَائِلٍ، عَنْ أَبِي مُوسَى الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "أَطْعِمُوا الْجَائِعَ، وَعُودُوا الْمَرِيضَ، وَفُكُّوا الْعَانِيَ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Muisa Al-Ash`ari:\n\nThe Prophet said, \"Feed the hungry, visit the sick, and set free the captives.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "148840": {
+    "urn": 148840,
+    "englishUrn": 53270,
+    "collection": "bukhari",
+    "hadithNumber": "5675",
+    "ref": "bukhari:5675",
+    "chapter": "The invocation for the patient",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُوسَى بْنُ إِسْمَاعِيلَ، حَدَّثَنَا أَبُو عَوَانَةَ، عَنْ مَنْصُورٍ، عَنْ إِبْرَاهِيمَ، عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ ـ رضى الله عنها أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا أَتَى مَرِيضًا ـ أَوْ أُتِيَ بِهِ ـ قَالَ ‏\"‏",
+      "matn": "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا ‏\" [postmatn]‏‏.‏ قَالَ عَمْرُو بْنُ أَبِي قَيْسٍ وَإِبْرَاهِيمُ بْنُ طَهْمَانَ عَنْ مَنْصُورٍ عَنْ إِبْرَاهِيمَ وَأَبِي الضُّحَى إِذَا أُتِيَ بِالْمَرِيضِ، وَقَالَ جَرِيرٌ عَنْ مَنْصُورٍ عَنْ أَبِي الضُّحَى وَحْدَهُ، وَقَالَ إِذَا أَتَى مَرِيضًا[/postmatn]‏.‏"
+    },
+    "english": "Narrated `Aisha:\n\nWhenever Allah's Apostle paid a visit to a patient, or a patient was brought to him, he used to invoke Allah, saying, \"Take away the disease, O the Lord of the people! Cure him as You are the One Who cures. There is no cure but Yours, a cure that leaves no disease.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "153480": {
+    "urn": 153480,
+    "englishUrn": 58690,
+    "collection": "bukhari",
+    "hadithNumber": "6245",
+    "ref": "bukhari:6245",
+    "chapter": "To greet and ask permission thrice",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عَلِيُّ بْنُ عَبْدِ اللَّهِ، حَدَّثَنَا سُفْيَانُ، حَدَّثَنَا يَزِيدُ بْنُ خُصَيْفَةَ، عَنْ بُسْرِ بْنِ سَعِيدٍ، عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ، قَالَ كُنْتُ فِي مَجْلِسٍ مِنْ مَجَالِسِ الأَنْصَارِ إِذْ جَاءَ أَبُو مُوسَى كَأَنَّهُ مَذْعُورٌ فَقَالَ اسْتَأْذَنْتُ عَلَى عُمَرَ ثَلاَثًا، فَلَمْ يُؤْذَنْ لِي فَرَجَعْتُ فَقَالَ مَا مَنَعَكَ قُلْتُ اسْتَأْذَنْتُ ثَلاَثًا، فَلَمْ يُؤْذَنْ لِي فَرَجَعْتُ، وَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "إِذَا اسْتَأْذَنَ أَحَدُكُمْ ثَلاَثًا فَلَمْ يُؤْذَنْ لَهُ، فَلْيَرْجِعْ ‏\" [postmatn]‏‏.‏ فَقَالَ وَاللَّهِ لَتُقِيمَنَّ عَلَيْهِ بِبَيِّنَةٍ‏.‏ أَمِنْكُمْ أَحَدٌ سَمِعَهُ مِنَ النَّبِيِّ صلى الله عليه وسلم فَقَالَ أُبَىُّ بْنُ كَعْبٍ وَاللَّهِ لاَ يَقُومُ مَعَكَ إِلاَّ أَصْغَرُ الْقَوْمِ، فَكُنْتُ أَصْغَرَ الْقَوْمِ، فَقُمْتُ مَعَهُ فَأَخْبَرْتُ عُمَرَ أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ذَلِكَ‏.‏ وَقَالَ ابْنُ الْمُبَارَكِ أَخْبَرَنِي ابْنُ عُيَيْنَةَ حَدَّثَنِي يَزِيدُ عَنْ بُسْرٍ سَمِعْتُ أَبَا سَعِيدٍ بِهَذَا[/postmatn]‏.‏"
+    },
+    "english": "Narrated Abu Sa`id Al-Khudri:\n\nWhile I was present in one of the gatherings of the Ansar, Abu Musa came as if he was scared, and said, \"I asked permission to enter upon `Umar three times, but I was not given the permission, so I returned.\" (When `Umar came to know about it) he said to Abu Musa, \"Why did you not enter?'. Abu Musa replied, \"I asked permission three times, and I was not given it, so I returned, for Allah's Apostle said, \"If anyone of you asks the permission to enter thrice, and the permission is not given, then he should return.' \" `Umar said, \"By Allah! We will ask Abu Musa to bring witnesses for it.\" (Abu Musa went to a gathering of the Ansar and said). \"Did anyone of you hear this from the Prophet ?\" Ubai bin Ka`b said, \"By Allah, none will go with you but the youngest of the people (as a witness).\" (Abu Sa`id) was the youngest of them, so I went with Abu Musa and informed `Umar that the Prophet had said so. (See Hadith No. 277, Vol. 3)",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "154100": {
+    "urn": 154100,
+    "englishUrn": 59260,
+    "collection": "bukhari",
+    "hadithNumber": "6306",
+    "ref": "bukhari:6306",
+    "chapter": "Afdal Al-Istighfar",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو مَعْمَرٍ، حَدَّثَنَا عَبْدُ الْوَارِثِ، حَدَّثَنَا الْحُسَيْنُ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ بُرَيْدَةَ، عَنْ بُشَيْرِ بْنِ كَعْبٍ الْعَدَوِيِّ، قَالَ حَدَّثَنِي شَدَّادُ بْنُ أَوْسٍ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم ‏\"‏",
+      "matn": "سَيِّدُ الاِسْتِغْفَارِ أَنْ تَقُولَ اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ ‏\"‏‏.‏ قَالَ ‏\"‏ وَمَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا، فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ، فَهُوَ مِنْ أَهْلِ الْجَنَّةِ، وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهْوَ مُوقِنٌ بِهَا، فَمَاتَ قَبْلَ أَنْ يُصْبِحَ، فَهْوَ مِنْ أَهْلِ الْجَنَّةِ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Shaddad bin Aus:\n\nThe Prophet said \"The most superior way of asking for forgiveness from Allah is:\n\nO Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You.\n\n(Allahumma anta Rabbi la ilaha illa anta, Khalaqtani wa ana `Abduka, wa ana `ala `ahdika wa wa`dika mastata`tu, A`udhu bika min Sharri ma sana`tu, abu'u Laka bini`matika `alaiya, wa abu'u laka bidhanbi faghfir lee fa innahu la yaghfiru adhdhunuba illa anta) \"\n\nThe Prophet added. \"If somebody recites it during the day with firm faith in it, and dies on the same day before the evening, he will be from the people of Paradise; and if somebody recites it at night with firm faith in it, and dies before the morning, he will be from the people of Paradise.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2025-03-08 20:23:26"
+  },
+  "154170": {
+    "urn": 154170,
+    "englishUrn": 59320,
+    "collection": "bukhari",
+    "hadithNumber": "6312",
+    "ref": "bukhari:6312",
+    "chapter": "What to say on going to bed",
+    "arabic": {
+      "isnad": "حَدَّثَنَا قَبِيصَةُ، حَدَّثَنَا سُفْيَانُ، عَنْ عَبْدِ الْمَلِكِ، عَنْ رِبْعِيِّ بْنِ حِرَاشٍ، عَنْ حُذَيْفَةَ، قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم",
+      "matn": "إِذَا أَوَى إِلَى فِرَاشِهِ قَالَ ‏\"‏ بِاسْمِكَ أَمُوتُ وَأَحْيَا ‏\"‏‏.‏ وَإِذَا قَامَ قَالَ ‏\"‏ الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ ‏\" ‏‏.‏ <br>تُنْشِرُهَا: تُخْرِجُهَا."
+    },
+    "english": "Narrated Hudhaifa:\n\nWhen the Prophet went to bed, he would say: \"Bismika amutu wa ahya.\" and when he got up he would say:\" Al-hamdu li l-lahil-ladhi ahyana ba'da ma amatana wa ilaihin-nushur.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "154750": {
+    "urn": 154750,
+    "englishUrn": 59880,
+    "collection": "bukhari",
+    "hadithNumber": "6369",
+    "ref": "bukhari:6369",
+    "chapter": "To seek refuge with Allah from cowardice and laziness",
+    "arabic": {
+      "isnad": "حَدَّثَنَا خَالِدُ بْنُ مَخْلَدٍ، حَدَّثَنَا سُلَيْمَانُ، قَالَ حَدَّثَنِي عَمْرُو بْنُ أَبِي عَمْرٍو، قَالَ سَمِعْتُ أَنَسًا، قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم يَقُولُ ‏\"‏",
+      "matn": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Anas bin Malik:\n\nThe Prophet used to say, \"O Allah! I seek refuge with You from worry and grief, from incapacity and laziness, from cowardice and miserliness, from being heavily in debt and from being overpowered by (other) men.\" (See Hadith No. 374)",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "170050": {
+    "urn": 170050,
+    "englishUrn": 27940,
+    "collection": "bukhari",
+    "hadithNumber": "2989",
+    "ref": "bukhari:2989",
+    "chapter": "Holding the riding animal of somebody else",
+    "arabic": {
+      "isnad": "حَدَّثَنِي إِسْحَاقُ، أَخْبَرَنَا عَبْدُ الرَّزَّاقِ، أَخْبَرَنَا مَعْمَرٌ، عَنْ هَمَّامٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "كُلُّ سُلاَمَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ، يَعْدِلُ بَيْنَ الاِثْنَيْنِ صَدَقَةٌ، وَيُعِينُ الرَّجُلَ عَلَى دَابَّتِهِ، فَيَحْمِلُ عَلَيْهَا، أَوْ يَرْفَعُ عَلَيْهَا مَتَاعَهُ صَدَقَةٌ، وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ، وَكُلُّ خَطْوَةٍ يَخْطُوهَا إِلَى الصَّلاَةِ صَدَقَةٌ، وَيُمِيطُ الأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nAllah's Apostle said, \"There is a (compulsory) Sadaqa (charity) to be given for every joint of the human body (as a sign of gratitude to Allah) everyday the sun rises. To judge justly between two persons is regarded as Sadaqa, and to help a man concerning his riding animal by helping him to ride it or by lifting his luggage on to it, is also regarded as Sadaqa, and (saying) a good word is also Sadaqa, and every step taken on one's way to offer the compulsory prayer (in the mosque) is also Sadaqa and to remove a harmful thing from the way is also Sadaqa.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "171520": {
+    "urn": 171520,
+    "englishUrn": 31540,
+    "collection": "bukhari",
+    "hadithNumber": "3371",
+    "ref": "bukhari:3371",
+    "chapter": "",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عُثْمَانُ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنِ الْمِنْهَالِ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم",
+      "matn": "يُعَوِّذُ الْحَسَنَ وَالْحُسَيْنَ وَيَقُولُ ‏\"‏ إِنَّ أَبَاكُمَا كَانَ يُعَوِّذُ بِهَا [name role=\"nabi\"]إِسْمَاعِيلَ [/name][name role=\"nabi\"]وَإِسْحَاقَ، [/name]أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Ibn `Abbas:\n\nThe Prophet used to seek Refuge with Allah for Al-Hasan and Al-Husain and say: \"Your forefather (i.e. Abraham) used to seek Refuge with Allah for Ishmael and Isaac by reciting the following: 'O Allah! I seek Refuge with Your Perfect Words from every devil and from poisonous pests and from every evil, harmful, envious eye.' \"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "172750": {
+    "urn": 172750,
+    "englishUrn": 56040,
+    "collection": "bukhari",
+    "hadithNumber": "5971",
+    "ref": "bukhari:5971",
+    "chapter": "Who is more entitled to the best companionship?",
+    "arabic": {
+      "isnad": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا جَرِيرٌ، عَنْ عُمَارَةَ بْنِ الْقَعْقَاعِ بْنِ شُبْرُمَةَ، عَنْ أَبِي زُرْعَةَ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ جَاءَ رَجُلٌ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ يَا رَسُولَ اللَّهِ مَنْ أَحَقُّ بِحُسْنِ صَحَابَتِي قَالَ ‏\"‏ أُمُّكَ ‏\"‏‏.‏ قَالَ",
+      "matn": "ثُمَّ مَنْ قَالَ ‏\"‏ أُمُّكَ ‏\"‏‏.‏ قَالَ ثُمَّ مَنْ قَالَ ‏\"‏ أُمُّكَ ‏\"‏‏.‏ قَالَ ثُمَّ مَنْ قَالَ ‏\"‏ ثُمَّ أَبُوكَ ‏\" [postmatn]‏‏.‏ وَقَالَ ابْنُ شُبْرُمَةَ وَيَحْيَى بْنُ أَيُّوبَ حَدَّثَنَا أَبُو زُرْعَةَ مِثْلَهُ[/postmatn]‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nA man came to Allah's Apostle and said, \"O Allah's Apostle! Who is more entitled to be treated with the best companionship by me?\" The Prophet said, \"Your mother.\" The man said. \"Who is next?\" The Prophet said, \"Your mother.\" The man further said, \"Who is next?\" The Prophet said, \"Your mother.\" The man asked for the fourth time, \"Who is next?\" The Prophet said, \"Your father. \"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "173010": {
+    "urn": 173010,
+    "englishUrn": 56280,
+    "collection": "bukhari",
+    "hadithNumber": "5997",
+    "ref": "bukhari:5997",
+    "chapter": "To be merciful to children and embrace them",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو الْيَمَانِ، أَخْبَرَنَا شُعَيْبٌ، عَنِ الزُّهْرِيِّ، حَدَّثَنَا أَبُو سَلَمَةَ بْنُ عَبْدِ الرَّحْمَنِ، أَنَّ أَبَا هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَبَّلَ رَسُولُ اللَّهِ صلى الله عليه وسلم الْحَسَنَ بْنَ عَلِيٍّ وَعِنْدَهُ الأَقْرَعُ بْنُ حَابِسٍ التَّمِيمِيُّ جَالِسًا‏.‏ فَقَالَ الأَقْرَعُ إِنَّ لِي عَشَرَةً مِنَ الْوَلَدِ مَا قَبَّلْتُ مِنْهُمْ أَحَدًا‏.‏ فَنَظَرَ إِلَيْهِ رَسُولُ اللَّهِ صلى الله عليه وسلم ثُمَّ قَالَ ‏\"‏",
+      "matn": "مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nAllah's Apostle kissed Al-Hasan bin `Ali while Al-Aqra' bin H`Abis at-Tamim was sitting beside him. Al-Aqra said, \"I have ten children and I have never kissed anyone of them,\" Allah's Apostle cast a look at him and said, \"Whoever is not merciful to others will not be treated mercifully.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "173020": {
+    "urn": 173020,
+    "englishUrn": 56290,
+    "collection": "bukhari",
+    "hadithNumber": "5998",
+    "ref": "bukhari:5998",
+    "chapter": "To be merciful to children and embrace them",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ يُوسُفَ، حَدَّثَنَا سُفْيَانُ، عَنْ هِشَامٍ، عَنْ عُرْوَةَ، عَنْ عَائِشَةَ ـ رضى الله عنها ـ قَالَتْ جَاءَ أَعْرَابِيٌّ إِلَى النَّبِيِّ صلى الله عليه وسلم فَقَالَ تُقَبِّلُونَ الصِّبْيَانَ فَمَا نُقَبِّلُهُمْ‏.‏ فَقَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏",
+      "matn": "أَوَ أَمْلِكُ لَكَ أَنْ نَزَعَ اللَّهُ مِنْ قَلْبِكَ الرَّحْمَةَ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated `Aisha:\n\nA bedouin came to the Prophet and said, \"You (people) kiss the boys! We don't kiss them.\" The Prophet said, \"I cannot put mercy in your heart after Allah has taken it away from it.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "173750": {
+    "urn": 173750,
+    "englishUrn": 56960,
+    "collection": "bukhari",
+    "hadithNumber": "6066",
+    "ref": "bukhari:6066",
+    "chapter": "\"O you who believe! Avoid much suspicion, indeed some suspicions are sins. And spy not, neither backbite one another...\"",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنْ أَبِي الزِّنَادِ، عَنِ الأَعْرَجِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ، وَلاَ تَحَسَّسُوا، وَلاَ تَجَسَّسُوا، وَلاَ تَنَاجَشُوا، وَلاَ تَحَاسَدُوا، وَلاَ تَبَاغَضُوا، وَلاَ تَدَابَرُوا، وَكُونُوا عِبَادَ اللَّهِ إِخْوَانًا ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nAllah's Apostle said, \"Beware of suspicion, for suspicion is the worst of false tales. and do not look for the others' faults, and do not do spying on one another, and do not practice Najsh, and do not be jealous of one another and do not hate one another, and do not desert (stop talking to) one another. And O, Allah's worshipers! Be brothers!\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "174040": {
+    "urn": 174040,
+    "englishUrn": 57200,
+    "collection": "bukhari",
+    "hadithNumber": "6094",
+    "ref": "bukhari:6094",
+    "chapter": "\"O you who believe! Be afraid of Allah, and be with those who are true\"",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عُثْمَانُ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنْ أَبِي وَائِلٍ، عَنْ عَبْدِ اللَّهِ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَإِنَّ الرَّجُلَ لَيَصْدُقُ حَتَّى يَكُونَ صِدِّيقًا، وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ، وَإِنَّ الرَّجُلَ لَيَكْذِبُ، حَتَّى يُكْتَبَ عِنْدَ اللَّهِ كَذَّابًا ‏\" ‏‏.‏"
+    },
+    "english": "Narrated `Abdullah:\n\nThe Prophet said, \"Truthfulness leads to righteousness, and righteousness leads to Paradise. And a man keeps on telling the truth until he becomes a truthful person. Falsehood leads to Al-Fajur (i.e. wickedness, evil-doing), and Al-Fajur (wickedness) leads to the (Hell) Fire, and a man may keep on telling lies till he is written before Allah, a liar.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "174290": {
+    "urn": 174290,
+    "englishUrn": 57400,
+    "collection": "bukhari",
+    "hadithNumber": "6114",
+    "ref": "bukhari:6114",
+    "chapter": "To be cautious from being angry",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nAllah's Apostle said, \"The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "174300": {
+    "urn": 174300,
+    "englishUrn": 57410,
+    "collection": "bukhari",
+    "hadithNumber": "6115",
+    "ref": "bukhari:6115",
+    "chapter": "To be cautious from being angry",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عُثْمَانُ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا جَرِيرٌ، عَنِ الأَعْمَشِ، عَنْ عَدِيِّ بْنِ ثَابِتٍ، حَدَّثَنَا سُلَيْمَانُ بْنُ صُرَدٍ، قَالَ اسْتَبَّ رَجُلاَنِ عِنْدَ النَّبِيِّ صلى الله عليه وسلم وَنَحْنُ عِنْدَهُ جُلُوسٌ، وَأَحَدُهُمَا يَسُبُّ صَاحِبَهُ مُغْضَبًا قَدِ احْمَرَّ وَجْهُهُ فَقَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏",
+      "matn": "إِنِّي لأَعْلَمُ كَلِمَةً لَوْ قَالَهَا لَذَهَبَ عَنْهُ مَا يَجِدُ لَوْ قَالَ أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ‏\"‏‏.‏ فَقَالُوا لِلرَّجُلِ أَلاَ تَسْمَعُ مَا يَقُولُ النَّبِيُّ صلى الله عليه وسلم قَالَ إِنِّي لَسْتُ بِمَجْنُونٍ ‏.‏"
+    },
+    "english": "Narrated Sulaiman bin Sarad:\n\nTwo men abused each other in front of the Prophet while we were sitting with him. One of the two abused his companion furiously and his face became red. The Prophet said, \"I know a word (sentence) the saying of which will cause him to relax if this man says it. Only if he said, \"I seek refuge with Allah from Satan, the outcast.' \" So they said to that (furious) man, 'Don't you hear what the Prophet is saying?\" He said, \"I am not mad.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "174310": {
+    "urn": 174310,
+    "englishUrn": 57420,
+    "collection": "bukhari",
+    "hadithNumber": "6116",
+    "ref": "bukhari:6116",
+    "chapter": "To be cautious from being angry",
+    "arabic": {
+      "isnad": "حَدَّثَنِي يَحْيَى بْنُ يُوسُفَ، أَخْبَرَنَا أَبُو بَكْرٍ ـ هُوَ ابْنُ عَيَّاشٍ ـ عَنْ أَبِي حَصِينٍ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَجُلاً، قَالَ لِلنَّبِيِّ صلى الله عليه وسلم أَوْصِنِي‏.‏ قَالَ ‏\"‏",
+      "matn": "لاَ تَغْضَبْ ‏\"‏‏.‏ فَرَدَّدَ مِرَارًا، قَالَ ‏\"‏ لاَ تَغْضَبْ ‏\" ‏‏.‏"
+    },
+    "english": "Narrated Abu Huraira:\n\nA man said to the Prophet , \"Advise me! \"The Prophet said, \"Do not become angry.\" The man asked (the same) again and again, and the Prophet said in each case, \"Do not become angry.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2025-05-10 05:31:03"
+  },
+  "184760": {
+    "urn": 184760,
+    "englishUrn": 6470,
+    "collection": "bukhari",
+    "hadithNumber": "676",
+    "ref": "bukhari:676",
+    "chapter": "If somebody was busy with his domestic work and Iqama was pronounced and then he came out [for offering the Salat (prayer)]",
+    "arabic": {
+      "isnad": "حَدَّثَنَا آدَمُ، قَالَ حَدَّثَنَا شُعْبَةُ، قَالَ حَدَّثَنَا الْحَكَمُ، عَنْ إِبْرَاهِيمَ، عَنِ الأَسْوَدِ، قَالَ سَأَلْتُ عَائِشَةَ مَا كَانَ النَّبِيُّ صلى الله عليه وسلم يَصْنَعُ فِي بَيْتِهِ قَالَتْ كَانَ",
+      "matn": "يَكُونُ فِي مِهْنَةِ أَهْلِهِ ـ تَعْنِي خِدْمَةَ أَهْلِهِ ـ فَإِذَا حَضَرَتِ الصَّلاَةُ خَرَجَ إِلَى الصَّلاَةِ‏.‏"
+    },
+    "english": "Narrated Al-Aswad:\n\nThat he asked `Aisha \"What did the Prophet use to do in his house?\" She replied, \"He used to keep himself busy serving his family and when it was the time for prayer he would go for it.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 07:00:00"
+  },
+  "302030": {
+    "urn": 302030,
+    "englishUrn": 200960,
+    "collection": "muslim",
+    "hadithNumber": "54 a",
+    "ref": "muslim:54 a",
+    "chapter": "Clarifying that no one will enter paradise but the believers; loving the believers is part of faith and spreading Salam is a means of attaining that",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، وَوَكِيعٌ، عَنِ الأَعْمَشِ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "لاَ تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلاَ تُؤْمِنُوا حَتَّى تَحَابُّوا ‏.‏ أَوَلاَ أَدُلُّكُمْ عَلَى شَىْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ أَفْشُوا السَّلاَمَ بَيْنَكُمْ ‏\" [postmatn]‏ ‏.‏ [/postmatn]"
+    },
+    "english": "Abu Huraira reported: The Messenger of Allah (may peace and blessing be upon him) observed: You shall not enter Paradise so long as you do not affirm belief (in all those things which are the articles of faith) and you will not believe as long as you do not love one another. Should I not direct you to a thing which, if you do, will foster love amongst you: (i. e.) give currency to (the practice of paying salutation to one another by saying) as-salamu alaikum.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "306010": {
+    "urn": 306010,
+    "englishUrn": 204760,
+    "collection": "muslim",
+    "hadithNumber": "245",
+    "ref": "muslim:245",
+    "chapter": "Sins exit with the water of wudu’",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ مَعْمَرِ بْنِ رِبْعِيٍّ الْقَيْسِيُّ، حَدَّثَنَا أَبُو هِشَامٍ الْمَخْزُومِيُّ، عَنْ عَبْدِ الْوَاحِدِ، - وَهُوَ ابْنُ زِيَادٍ - حَدَّثَنَا عُثْمَانُ بْنُ حَكِيمٍ، حَدَّثَنَا مُحَمَّدُ بْنُ الْمُنْكَدِرِ، عَنْ حُمْرَانَ، عَنْ عُثْمَانَ بْنِ عَفَّانَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "مَنْ تَوَضَّأَ فَأَحْسَنَ الْوُضُوءَ خَرَجَتْ خَطَايَاهُ مِنْ جَسَدِهِ حَتَّى تَخْرُجَ مِنْ تَحْتِ أَظْفَارِهِ ‏\" ‏ ‏.‏"
+    },
+    "english": "Uthman b. 'Affan reported: The Messenger of Allah (way peace be upon him) said: He who performed ablution well, his sins would come out from his body, even coming out from under his nails.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "336380": {
+    "urn": 336380,
+    "englishUrn": 233690,
+    "collection": "muslim",
+    "hadithNumber": "1437 a",
+    "ref": "muslim:1437 a",
+    "chapter": "The prohibition of disclosing a woman's secrets",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا مَرْوَانُ بْنُ مُعَاوِيَةَ، عَنْ عُمَرَ بْنِ حَمْزَةَ الْعُمَرِيِّ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ سَعْدٍ، قَالَ سَمِعْتُ أَبَا سَعِيدٍ الْخُدْرِيَّ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "إِنَّ مِنْ أَشَرِّ النَّاسِ عِنْدَ اللَّهِ مَنْزِلَةً يَوْمَ الْقِيَامَةِ الرَّجُلَ يُفْضِي إِلَى امْرَأَتِهِ وَتُفْضِي إِلَيْهِ ثُمَّ يَنْشُرُ سِرَّهَا ‏\" ‏ ‏.‏"
+    },
+    "english": "Abu Sa'id al-Khudri (Allah he pleased with him) reported that Allah's Messenger (may peace be upoin him) said: The most wicked among the people in the eye of Allah on the Day of judgment is the men who goes to his wife and she comes to him, and then he divulges her secret.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "337440": {
+    "urn": 337440,
+    "englishUrn": 234690,
+    "collection": "muslim",
+    "hadithNumber": "1468 b",
+    "ref": "muslim:1468 b",
+    "chapter": "Advice with regard to women",
+    "arabic": {
+      "isnad": "وَحَدَّثَنِي إِبْرَاهِيمُ بْنُ مُوسَى الرَّازِيُّ، حَدَّثَنَا عِيسَى، - يَعْنِي ابْنَ يُونُسَ - حَدَّثَنَا عَبْدُ الْحَمِيدِ بْنُ جَعْفَرٍ، عَنْ عِمْرَانَ بْنِ أَبِي أَنَسٍ، عَنْ عُمَرَ بْنِ الْحَكَمِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "لاَ يَفْرَكْ مُؤْمِنٌ مُؤْمِنَةً إِنْ كَرِهَ مِنْهَا خُلُقًا رَضِيَ مِنْهَا آخَرَ ‏\" [postmatn]‏ ‏.‏ أَوْ قَالَ ‏\"‏ غَيْرَهُ ‏\"‏ ‏.‏[/postmatn]"
+    },
+    "english": "Abu Huraira (Allah be pleased with him) reported Allah's Messenger (may peace be upon him) as saying: A believing man should not hate a believing woman; if he dislikes one of her characteristics, he will be pleased with another.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2016-02-16 07:36:50"
+  },
+  "354160": {
+    "urn": 354160,
+    "englishUrn": 250061,
+    "collection": "muslim",
+    "hadithNumber": "2018 a",
+    "ref": "muslim:2018 a",
+    "chapter": "The etiquette of eating and drinking, and rulings thereon",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى الْعَنَزِيُّ، حَدَّثَنَا الضَّحَّاكُ، - يَعْنِي أَبَا عَاصِمٍ - عَنِ ابْنِ، جُرَيْجٍ أَخْبَرَنِي أَبُو الزُّبَيْرِ، عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ، أَنَّهُ سَمِعَ النَّبِيَّ صلى الله عليه وسلم يَقُولُ ‏\"‏",
+      "matn": "إِذَا دَخَلَ الرَّجُلُ بَيْتَهُ فَذَكَرَ اللَّهَ عِنْدَ دُخُولِهِ وَعِنْدَ طَعَامِهِ قَالَ الشَّيْطَانُ لاَ مَبِيتَ لَكُمْ وَلاَ عَشَاءَ ‏.‏ وَإِذَا دَخَلَ فَلَمْ يَذْكُرِ اللَّهَ عِنْدَ دُخُولِهِ قَالَ الشَّيْطَانُ أَدْرَكْتُمُ الْمَبِيتَ ‏.‏ وَإِذَا لَمْ يَذْكُرِ اللَّهَ عِنْدَ طَعَامِهِ قَالَ أَدْرَكْتُمُ الْمَبِيتَ وَالْعَشَاءَ ‏\" [postmatn]‏ ‏.‏ [/postmatn]"
+    },
+    "english": "Jabir b. 'Abdullah reported Allah's Messenger (may peace be upon him) as saying: When a person enters his house and mentions the name of Allah at the time of entering it and while eating the food, Satan says (addressing himself: You have no place to spend the night and no evening meal; but when he enters without mentioning the name of Allah, the Satan says: You have found a place to spend the night, and when he does not mention the name of Allah while eating food, he (the Satan) says: You have found a place to spend the night and evening meal.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "354410": {
+    "urn": 354410,
+    "englishUrn": 250300,
+    "collection": "muslim",
+    "hadithNumber": "2028 b",
+    "ref": "muslim:2028 b",
+    "chapter": "It is disliked to breathe into the vessel, and it is recommended to take three breaths, outside the vessel",
+    "arabic": {
+      "isnad": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا عَبْدُ الْوَارِثِ بْنُ سَعِيدٍ، ح وَحَدَّثَنَا شَيْبَانُ بْنُ فَرُّوخَ، حَدَّثَنَا عَبْدُ الْوَارِثِ، عَنْ أَبِي عِصَامٍ، عَنْ أَنَسٍ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم",
+      "matn": "يَتَنَفَّسُ فِي الشَّرَابِ ثَلاَثًا وَيَقُولُ ‏\"‏ إِنَّهُ أَرْوَى وَأَبْرَأُ وَأَمْرَأُ ‏\" [postmatn]‏ ‏.‏ قَالَ أَنَسٌ فَأَنَا أَتَنَفَّسُ فِي الشَّرَابِ ثَلاَثًا ‏.‏ [/postmatn]"
+    },
+    "english": "Anas reported that Allah's Messenger (may peace be upon him) breathed three times (outside the vessel) in the course of a drink and said: It is more thirst- quenching, healthier and more wholesome. Anas said: So I also breathe three times in the course of a drink.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "357460": {
+    "urn": 357460,
+    "englishUrn": 253150,
+    "collection": "muslim",
+    "hadithNumber": "2132",
+    "ref": "muslim:2132",
+    "chapter": "The Prohibition Of Taking The Kunyah Abul-Qasim, And The Names Which Are Recommended",
+    "arabic": {
+      "isnad": "حَدَّثَنِي إِبْرَاهِيمُ بْنُ زِيَادٍ، - وَهُوَ الْمُلَقَّبُ بِسَبَلاَنَ - أَخْبَرَنَا عَبَّادُ بْنُ عَبَّادٍ، عَنْ عُبَيْدِ اللَّهِ بْنِ عُمَرَ، وَأَخِيهِ عَبْدِ اللَّهِ، سَمِعَهُ مِنْهُمَا، سَنَةَ أَرْبَعٍ وَأَرْبَعِينَ وَمِائَةٍ يُحَدِّثَانِ عَنْ نَافِعٍ، عَنِ ابْنِ عُمَرَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "إِنَّ أَحَبَّ أَسْمَائِكُمْ إِلَى اللَّهِ عَبْدُ اللَّهِ وَعَبْدُ الرَّحْمَنِ ‏\" ‏ ‏.‏"
+    },
+    "english": "Ibn Umar reported that Allah's Messenger (may peace be upon him) said: The names dearest to Allah are 'Abdullah and 'Abd al-Rahman.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "371460": {
+    "urn": 371460,
+    "englishUrn": 265920,
+    "collection": "muslim",
+    "hadithNumber": "2734 a",
+    "ref": "muslim:2734 a",
+    "chapter": "It Is Recommend To Praise Allah After Eating And Drinking",
+    "arabic": {
+      "isnad": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَابْنُ، نُمَيْرٍ - وَاللَّفْظُ لاِبْنِ نُمَيْرٍ - قَالاَ حَدَّثَنَا أَبُو أُسَامَةَ وَمُحَمَّدُ بْنُ بِشْرٍ عَنْ زَكَرِيَّاءَ بْنِ أَبِي زَائِدَةَ، عَنْ سَعِيدِ بْنِ أَبِي بُرْدَةَ، عَنْ أَنَسِ بْنِ، مَالِكٍ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "إِنَّ اللَّهَ لَيَرْضَى عَنِ الْعَبْدِ أَنْ يَأْكُلَ الأَكْلَةَ فَيَحْمَدَهُ عَلَيْهَا أَوْ يَشْرَبَ الشَّرْبَةَ فَيَحْمَدَهُ عَلَيْهَا ‏\" [postmatn]‏ ‏.‏ [/postmatn]"
+    },
+    "english": "Anas b. Malik reported that Allah's Messenger (may peace be upon him) said: Allah is pleased with His servant who says: Al-Hamdu lillah while taking a morsel of food and while drinking.",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2015-02-25 10:49:15"
+  },
+  "720380": {
+    "urn": 720380,
+    "englishUrn": 672220,
+    "collection": "tirmidhi",
+    "hadithNumber": "1919",
+    "ref": "tirmidhi:1919",
+    "chapter": "What Has Been Related About Being Merciful With Boys",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ مَرْزُوقٍ الْبَصْرِيُّ، حَدَّثَنَا عُبَيْدُ بْنُ وَاقِدٍ، عَنْ زَرْبِيٍّ، قَالَ سَمِعْتُ أَنَسَ بْنَ مَالِكٍ، يَقُولُ جَاءَ شَيْخٌ يُرِيدُ النَّبِيَّ صلى الله عليه وسلم فَأَبْطَأَ الْقَوْمُ عَنْهُ أَنْ يُوَسِّعُوا لَهُ فَقَالَ النَّبِيُّ صلى الله عليه وسلم ‏",
+      "matn": "\"‏ لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيُوَقِّرْ كَبِيرَنَا ‏\" [postmatn]‏ ‏.‏ قَالَ وَفِي الْبَابِ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو وَأَبِي هُرَيْرَةَ وَابْنِ عَبَّاسٍ وَأَبِي أُمَامَةَ ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ غَرِيبٌ ‏.‏ وَزَرْبِيٌّ لَهُ أَحَادِيثُ مَنَاكِيرُ عَنْ أَنَسِ بْنِ مَالِكٍ وَغَيْرِهِ[/postmatn] ‏.‏"
+    },
+    "english": "Anas bin Malik narrated that: \"An older man came to talk to the Prophet, and the people were hesitant to make room for him. The Prophet said: ;He is not one of us who does not have mercy on our young and does not respect our elders.\"",
+    "grade": "hasan",
+    "gradeLabel": "Hasan",
+    "lastUpdated": "2014-09-07 22:15:34"
+  },
+  "732200": {
+    "urn": 732200,
+    "englishUrn": 681010,
+    "collection": "tirmidhi",
+    "hadithNumber": "3390",
+    "ref": "tirmidhi:3390",
+    "chapter": "What Has Been Related About Supplication In The Morning And The Evening",
+    "arabic": {
+      "isnad": "حَدَّثَنَا سُفْيَانُ بْنُ وَكِيعٍ، حَدَّثَنَا جَرِيرٌ، عَنِ الْحَسَنِ بْنِ عُبَيْدِ اللَّهِ، عَنْ إِبْرَاهِيمَ بْنِ سُوَيْدٍ، عَنْ عَبْدِ الرَّحْمَنِ بْنِ يَزِيدَ، عَنْ عَبْدِ اللَّهِ، قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم",
+      "matn": "إِذَا أَمْسَى قَالَ ‏\"‏ أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ وَلاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ أُرَاهُ قَالَ فِيهَا لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِنْ شَرِّ هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ وَأَعُوذُ بِكَ مِنْ عَذَابِ النَّارِ وَعَذَابِ الْقَبْرِ ‏\"‏ ‏.‏ وَإِذَا أَصْبَحَ قَالَ ذَلِكَ أَيْضًا ‏\"‏ أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ ‏\" [postmatn]‏ ‏.‏ قَالَ هَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ ‏.‏ وَقَدْ رَوَاهُ شُعْبَةُ بِهَذَا الإِسْنَادِ عَنِ ابْنِ مَسْعُودٍ لَمْ يَرْفَعْهُ[/postmatn] ‏.‏"
+    },
+    "english": "`Abdullah said: “When he reached the evening, the Prophet (saws) used to say, ‘We have reached the evening, and the Dominion has reached the evening, while belonging to Allah. And all praise belongs to Allah. None has the right to be worshiped but Allah, alone, without partner. (Amsaina wa amsal-mulku lillāh, wal-ḥamdullilāh, wa lā ilāha illallāh, waḥdahu lā sharīka lahu)’ – I think he said [in it]: - ‘To Him belongs the Dominion, and to Him is the praise, and He is capable of all things. I ask You for the good that is in this night, and the good of what is after it, and I seek refuge in You from the evil of this night, and the evil of what is after it, and I seek refuge in You from laziness and helpless old age. And I seek refuge in You from the punishment of the Fire and the punishment of the grave (Lahul-mulku wa lahul-ḥamdu, wa huwa `alā kulli shai'in qadīr. Asa'luka khaira mā fī hādhihil-lailah, wa khaira mā ba`dahā, wa a`ūdhu bika min sharri hādhihil-lailati wa sharri mā ba`dahā, wa a`ūdhu bika minal-kasali wa sū'il-kibar, wa a`ūdhu bika min `adhābin-nāri wa `adhābil-qabr).’ And when he reached the morning, he (saws) used to say, ‘We have reached the morning, and the Dominion has reached the morning, while belonging to Allah. And all praise belongs to Allah (Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdulillāh).’”",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2014-09-16 13:48:28"
+  },
+  "732210": {
+    "urn": 732210,
+    "englishUrn": 681020,
+    "collection": "tirmidhi",
+    "hadithNumber": "3391",
+    "ref": "tirmidhi:3391",
+    "chapter": "What Has Been Related About Supplication In The Morning And The Evening",
+    "arabic": {
+      "isnad": "حَدَّثَنَا عَلِيُّ بْنُ حُجْرٍ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ جَعْفَرٍ، أَخْبَرَنَا سُهَيْلُ بْنُ أَبِي صَالِحٍ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُعَلِّمُ أَصْحَابَهُ يَقُولُ ‏\"‏",
+      "matn": "إِذَا أَصْبَحَ أَحَدُكُمْ فَلْيَقُلِ اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ ‏.‏ وَإِذَا أَمْسَى فَلْيَقُلِ اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ ‏\" [postmatn]‏ ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ[/postmatn] ‏.‏"
+    },
+    "english": "Abu Hurairah (ra) said: The Messenger of Allah (saws) used to teach his Companions, saying: “When one of you reached the morning, then let him say: ‘O Allah, by You we enter the morning, and by You we enter the evening, and be You we live, and by You we died, and to You is the Return (Allāhumma bika aṣbaḥnā wa bika amsainā wa bika naḥyā wa bika namūtu wa ilaikal-maṣīr). And when he reaches the evening let him say: ‘O Allah, by You we enter the evening, and by You we enter the morning, and by You we live, and by You we die, and to You is the Resurrection (Allāhumma bika amsainā wa bika aṣbaḥnā wa bika naḥyā wa bika namūtu wa ilaikan-nushūr).’”",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2014-09-16 13:55:56"
+  },
+  "737830": {
+    "urn": 737830,
+    "englishUrn": 637830,
+    "collection": "tirmidhi",
+    "hadithNumber": "3895",
+    "ref": "tirmidhi:3895",
+    "chapter": "The Virtue Of The Wives Of The Prophet (SAW)",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُحَمَّدُ بْنُ يَحْيَى، قَالَ حَدَّثَنَا مُحَمَّدُ بْنُ يُوسُفَ، قَالَ حَدَّثَنَا سُفْيَانُ، عَنْ هِشَامِ بْنِ عُرْوَةَ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ",
+      "matn": "وَأَنَا خَيْرُكُمْ لأَهْلِي وَإِذَا مَاتَ صَاحِبُكُمْ فَدَعُوهُ ‏\" [postmatn]‏ ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ صَحِيحٌ مِنْ حَدِيثِ الثَّوْرِيِّ مَا أَقَلَّ مَنْ رَوَاهُ عَنِ الثَّوْرِيِّ ‏.‏ وَرُوِيَ هَذَا عَنْ هِشَامِ بْنِ عُرْوَةَ عَنْ أَبِيهِ عَنِ النَّبِيِّ صلى الله عليه وسلم مُرْسَلٌ[/postmatn] ‏.‏"
+    },
+    "english": "Narrated 'Aishah: that the Messenger of Allah (SAW) said: \"The best of you is the best to his wives, and I am the best of you to my wives, and when your companion dies, leave him alone.\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-04-26 14:00:00"
+  },
+  "904950": {
+    "urn": 904950,
+    "englishUrn": 804950,
+    "collection": "abudawud",
+    "hadithNumber": "495",
+    "ref": "abudawud:495",
+    "chapter": "When A Boy Should Be Ordered To Offer As-Salat",
+    "arabic": {
+      "isnad": "حَدَّثَنَا مُؤَمَّلُ بْنُ هِشَامٍ، - يَعْنِي الْيَشْكُرِيَّ - حَدَّثَنَا إِسْمَاعِيلُ، عَنْ سَوَّارٍ أَبِي حَمْزَةَ، - قَالَ أَبُو دَاوُدَ وَهُوَ سَوَّارُ بْنُ دَاوُدَ أَبُو حَمْزَةَ الْمُزَنِيُّ الصَّيْرَفِيُّ - عَنْ عَمْرِو بْنِ شُعَيْبٍ، عَنْ أَبِيهِ، عَنْ جَدِّهِ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏",
+      "matn": "مُرُوا أَوْلاَدَكُمْ بِالصَّلاَةِ وَهُمْ أَبْنَاءُ سَبْعِ سِنِينَ وَاضْرِبُوهُمْ عَلَيْهَا وَهُمْ أَبْنَاءُ عَشْرِ سِنِينَ وَفَرِّقُوا بَيْنَهُمْ فِي الْمَضَاجِعِ ‏\" [postmatn]‏ ‏.‏ [/postmatn]"
+    },
+    "english": "Narrated Abdullah ibn Amr ibn al-'As:\n\nThe Messenger of Allah (saws) said: Command your children to pray when they become seven years old, and beat them for it (prayer) when they become ten years old; and arrange their beds (to sleep) separately.",
+    "grade": "hasan",
+    "gradeLabel": "Hasan Sahih",
+    "lastUpdated": "2012-10-22 00:29:58"
+  },
+  "950980": {
+    "urn": 950980,
+    "englishUrn": 850760,
+    "collection": "abudawud",
+    "hadithNumber": "5095",
+    "ref": "abudawud:5095",
+    "chapter": "What to say when leaving one's home",
+    "arabic": {
+      "isnad": "حَدَّثَنَا إِبْرَاهِيمُ بْنُ الْحَسَنِ الْخَثْعَمِيُّ، حَدَّثَنَا حَجَّاجُ بْنُ مُحَمَّدٍ، عَنِ ابْنِ جُرَيْجٍ، عَنْ إِسْحَاقَ بْنِ عَبْدِ اللَّهِ بْنِ أَبِي طَلْحَةَ، عَنْ أَنَسِ بْنِ مَالِكٍ، أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏\"‏",
+      "matn": "إِذَا خَرَجَ الرَّجُلُ مِنْ بَيْتِهِ فَقَالَ بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ ‏\"‏ ‏.‏ قَالَ ‏\"‏ يُقَالُ حِينَئِذٍ هُدِيتَ وَكُفِيتَ وَوُقِيتَ فَتَتَنَحَّى لَهُ الشَّيَاطِينُ فَيَقُولُ لَهُ شَيْطَانٌ آخَرُ كَيْفَ لَكَ بِرَجُلٍ قَدْ هُدِيَ وَكُفِيَ وَوُقِيَ ‏\" ‏ ‏.‏"
+    },
+    "english": "Narrated Anas ibn Malik:\n\nThe Prophet (saws) said: When a man goes out of his house and says: \"In the name of Allah, I trust in Allah; there is no might and no power but in Allah,\" the following will be said to him at that time: \"You are guided, defended and protected.\" The devils will go far from him and another devil will say: How can you deal with a man who has been guided, defended and protected?",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-10-22 00:29:59"
+  },
+  "2300140": {
+    "urn": 2300140,
+    "englishUrn": 2200140,
+    "collection": "adab",
+    "hadithNumber": "13",
+    "ref": "adab:13",
+    "chapter": "Repaying Parents",
+    "arabic": {
+      "isnad": "",
+      "matn": "حَدَّثَنَا أَبُو نُعَيْمٍ، قَالَ‏:‏ حَدَّثَنَا سُفْيَانُ، عَنْ عَطَاءِ بْنِ السَّائِبِ، عَنْ أَبِيهِ، عَنْ عَبْدِ اللهِ بْنِ عَمْرٍو قَالَ‏:‏ جَاءَ رَجُلٌ إِلَى النَّبِيِّ صلى الله عليه وسلم يُبَايِعُهُ عَلَى الْهِجْرَةِ، وَتَرَكَ أَبَوَيْهِ يَبْكِيَانِ، فَقَالَ‏:‏ ارْجِعْ إِلَيْهِمَا، وَأَضْحِكْهُمَا كَمَا أَبْكَيْتَهُمَا‏.‏"
+    },
+    "english": "'Abdullah ibn 'Amr said, \"A man came to the Prophet, may Allah bless him and grant him peace, and made a pledge to him that he would do hijra. He left his parents who were in tears. The Prophet said, 'Go back to them and make them laugh as you made them weep.'\"",
+    "grade": "sahih",
+    "gradeLabel": "Sahih",
+    "lastUpdated": "2012-08-31 04:57:38"
+  },
+  "2300320": {
+    "urn": 2300320,
+    "englishUrn": 2200330,
+    "collection": "adab",
+    "hadithNumber": "32",
+    "ref": "adab:32",
+    "chapter": "The Supplication of Parents",
+    "arabic": {
+      "isnad": "",
+      "matn": "حَدَّثَنَا مُعَاذُ بْنُ فَضَالَةَ، قَالَ‏:‏ حَدَّثَنَا هِشَامٌ، عَنْ يَحْيَى هُوَ ابْنُ أَبِي كَثِيرٍ، عَنْ أَبِي جَعْفَرٍ، أَنَّهُ سَمِعَ أَبَا هُرَيْرَةَ يَقُولُ‏:‏ قَالَ النَّبِيُّ صلى الله عليه وسلم‏:‏ ثَلاَثُ دَعَوَاتٍ مُسْتَجَابَاتٌ لَهُنَّ، لاَ شَكَّ فِيهِنَّ‏:‏ دَعْوَةُ الْمَظْلُومِ، وَدَعْوَةُ الْمُسَافِرِ، وَدَعْوَةُ الْوَالِدِيْنِ عَلَى وَلَدِهِمَا‏.‏"
+    },
+    "english": "Abu Hurayra reported that the Prophet, may Allah bless him and grant him peace, said, \"Three supplications are answered without a doubt: the supplication of someone who is oppressed, the supplication of someone on a journey, and the supplication of parents for their children.\"",
+    "grade": "hasan",
+    "gradeLabel": "Hasan",
+    "lastUpdated": "2012-08-31 04:57:38"
   }
 }
