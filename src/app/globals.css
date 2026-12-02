@@ -25,6 +25,8 @@
   --column: 42rem;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --track: rgba(118, 118, 128, 0.12);
   --press: 160ms;
 }
 
@@ -42,6 +44,7 @@
     --on-accent: #0e100f;
     --chrome: rgba(14, 16, 15, 0.7);
     --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --track: rgba(118, 118, 128, 0.24);
   }
 }
 
@@ -288,6 +291,25 @@ summary {
 
 /* --------------------------------------------------------------- home page */
 
+.kicker {
+  margin: 0 0 var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.display {
+  font-size: clamp(2.5rem, 9vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.page-home .lead {
+  max-width: 34rem;
+}
+
 .persona-grid {
   list-style: none;
   display: grid;
@@ -296,17 +318,25 @@ summary {
   padding: 0;
 }
 
+/* Phone: icon beside the text, with a footer row. Wider: three tall tiles. */
 .persona-card {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto 1fr;
   gap: var(--space-2);
-  min-height: 88px;
-  padding: var(--space-2) var(--space-2) var(--space-2) 1.25rem;
+  align-items: center;
+  height: 100%;
+  padding: 1.25rem 1.25rem 0.75rem;
   background: var(--surface);
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) + 0.25rem);
   box-shadow: var(--shadow-card);
   color: inherit;
   text-decoration: none;
+}
+
+.persona-card[data-current] {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    var(--shadow-card);
 }
 
 .persona-icon,
@@ -323,26 +353,105 @@ summary {
 }
 
 .persona-text {
-  flex: 1;
   min-width: 0;
 }
 
 .persona-title {
   display: block;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   font-weight: 650;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .persona-blurb {
   display: block;
-  margin-top: 0.125rem;
+  margin-top: 0.25rem;
   color: var(--text-secondary);
   font-size: 0.9375rem;
   line-height: 1.45;
 }
 
+.persona-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.persona-card[data-current] .persona-foot,
+.persona-card[data-current] .chevron {
+  color: var(--accent);
+}
+
+@media (min-width: 45rem) {
+  .persona-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .persona-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    min-height: 16rem;
+    padding-top: 1.5rem;
+  }
+
+  .persona-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+  }
+
+  .persona-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
 /* ------------------------------------------------------------ persona page */
+
+/* Persona switcher: a segmented control */
+.segmented {
+  display: flex;
+  margin-bottom: var(--space-4);
+  padding: 2px;
+  border-radius: 0.6875rem;
+  background: var(--track);
+}
+
+.segmented a {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: 0.5625rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    transform var(--press) var(--ease-out);
+}
+
+.segmented a[aria-current] {
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+}
+
+.segmented a:active {
+  transform: scale(0.97);
+}
 
 .hero-icon {
   width: 3.5rem;
@@ -356,28 +465,46 @@ summary {
   height: 1.75rem;
 }
 
-.jump {
+/* Section shortcuts: a capsule that floats under the header while you scroll */
+.section-nav {
+  position: sticky;
+  top: calc(52px + 0.75rem);
+  z-index: 5;
   display: flex;
-  gap: var(--space-1);
-  margin: var(--space-3) calc(var(--space-3) * -1) 0;
-  padding: 0.25rem var(--space-3) 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--space-3);
+  padding: 0.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--chrome);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-.jump a {
+.section-nav a {
   flex: none;
   display: inline-flex;
   align-items: center;
   min-height: 36px;
   padding: 0 0.875rem;
   border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
   color: var(--text);
   font-size: 0.9375rem;
   font-weight: 550;
   text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.section-nav a[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.section {
+  scroll-margin-top: 7.5rem;
 }
 
 .section > h2 {
@@ -389,12 +516,81 @@ summary {
 }
 
 .group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   margin: 0 0 var(--space-1) 1.25rem;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-tertiary);
+}
+
+/* The day as a line from waking to sleep, one stop per part of the day */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stop {
+  position: relative;
+  padding: 0 0 var(--space-3) 1.5rem;
+}
+
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.stop::after {
+  content: "";
+  position: absolute;
+  left: calc(0.3125rem - 1px);
+  top: 1.125rem;
+  bottom: -0.125rem;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--hairline);
+}
+
+.stop:last-child {
+  padding-bottom: 0;
+}
+
+.stop:last-child::after {
+  display: none;
+}
+
+.stop .group-label {
+  margin-left: 0;
+}
+
+.stop:has(.now-badge)::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stop:has(.now-badge) .group-label {
+  color: var(--accent);
+}
+
+.now-badge {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  animation: fade-in 300ms ease both;
 }
 
 /* Inset grouped list */
@@ -493,6 +689,81 @@ summary {
 .back-icon {
   width: 1.25rem;
   height: 1.25rem;
+}
+
+.practice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: calc(var(--space-2) * -1) 0 var(--space-2);
+}
+
+.practice-top .back {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.position {
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Previous / next practice */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: var(--space-4);
+}
+
+.pager-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 0.875rem 0.875rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) ease;
+}
+
+.pager-link > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.pager-next {
+  text-align: right;
+}
+
+.pager-label {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pager-title {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pager-link:active {
+  transform: scale(0.98);
+  background: var(--surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pager-link:hover {
+    background: var(--surface-pressed);
+  }
 }
 
 .prose {
@@ -677,14 +948,19 @@ summary {
   }
 }
 
-.page > *,
-.persona-grid > li {
+html:not([data-settled]) .page > *,
+html:not([data-settled]) .persona-grid > li {
   animation: enter 420ms var(--ease-out) both;
 }
 
 /* The persona list staggers its own cards instead of entering as one block. */
-.page > .persona-grid {
+html:not([data-settled]) .page > .persona-grid {
   animation: none;
+}
+
+/* The floating shortcuts must not be transformed, or they stop sticking. */
+html:not([data-settled]) .page > .section-nav {
+  animation-name: fade-in;
 }
 
 .page > :nth-child(2) { animation-delay: 40ms; }
@@ -696,11 +972,79 @@ summary {
 .persona-grid > li:nth-child(2) { animation-delay: 170ms; }
 .persona-grid > li:nth-child(n + 3) { animation-delay: 220ms; }
 
+/*
+ * Page-to-page transitions. Going deeper slides the new page in from the right;
+ * going back slides it in from the left, so the direction says where you are.
+ * The header stays put as the fixed point of reference.
+ */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    140ms ease both fade-in reverse,
+    380ms var(--ease-drawer) both slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    220ms ease 100ms both fade-in,
+    380ms var(--ease-drawer) both slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    140ms ease both fade-in reverse,
+    380ms var(--ease-drawer) both slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    220ms ease 100ms both fade-in,
+    380ms var(--ease-drawer) both slide;
+}
+
+/* Switching persona: same place, different content, so a plain cross-fade. */
+::view-transition-old(.swap) {
+  animation: 140ms ease both fade-in reverse;
+}
+
+::view-transition-new(.swap) {
+  animation: 220ms ease 80ms both fade-in;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .page > *,
-  .persona-grid > li {
+  html:not([data-settled]) .page > *,
+  html:not([data-settled]) .persona-grid > li {
     animation-name: fade-in;
     animation-duration: 200ms;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .segmented a:active,
+  .pager-link:active {
+    transform: none;
   }
 
   .button:active,
@@ -725,7 +1069,8 @@ summary {
 /* --------------------------------------------------------- accessibility */
 
 @media (prefers-reduced-transparency: reduce) {
-  .site-header {
+  .site-header,
+  .section-nav {
     background: var(--bg);
     backdrop-filter: none;
   }
@@ -741,7 +1086,8 @@ summary {
   .group,
   .hadith,
   .empty,
-  .jump a {
+  .pager-link,
+  .section-nav {
     box-shadow: none;
     border: 1px solid var(--hairline);
   }

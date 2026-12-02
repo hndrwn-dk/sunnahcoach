@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { StatusBadge } from "@/components/DraftBanner";
 import { HadithCard } from "@/components/HadithCard";
-import { ChevronLeft } from "@/components/Icon";
-import { allPracticePaths, canonicalPersona, getPersonaView, getPracticeView } from "@/lib/site";
+import { ChevronLeft, ChevronRight } from "@/components/Icon";
+import { BACK, FORWARD, PageTransition } from "@/components/PageTransition";
+import { allPracticePaths, canonicalPersona, getPersonaView, getPracticeView, practiceNeighbours } from "@/lib/site";
 import { PERSONAS, type PersonaId } from "@/lib/vocab";
 
 export const dynamicParams = false;
@@ -35,27 +36,65 @@ export default async function PracticePage({ params }: PageProps<"/[persona]/[sl
   const { id, view } = await load(params);
   const persona = getPersonaView(id).persona;
   const { practice } = view;
+  const near = practiceNeighbours(id, practice.slug);
 
   return (
-    <main className="page">
-      <Link className="back" href={`/${id}`}>
-        <ChevronLeft className="back-icon" />
-        {persona.title}
-      </Link>
-      <h1>
-        {practice.title}
-        <StatusBadge status={practice.status} />
-      </h1>
-      <p className="lead">{view.summary}</p>
-      {practice.body.trim() && (
-        <div className="prose">
-          <Markdown skipHtml>{practice.body}</Markdown>
+    <PageTransition>
+      <main className="page">
+        <div className="practice-top">
+          <Link className="back" href={`/${id}`} transitionTypes={BACK}>
+            <ChevronLeft className="back-icon" />
+            {persona.title}
+          </Link>
+          {near && (
+            <span className="position">
+              {near.position} of {near.total}
+            </span>
+          )}
         </div>
-      )}
-      <h2 className="eyebrow">The hadith</h2>
-      {view.hadith.map((h) => (
-        <HadithCard key={h.urn} hadith={h} />
-      ))}
-    </main>
+        <h1>
+          {practice.title}
+          <StatusBadge status={practice.status} />
+        </h1>
+        <p className="lead">{view.summary}</p>
+        {practice.body.trim() && (
+          <div className="prose">
+            <Markdown skipHtml>{practice.body}</Markdown>
+          </div>
+        )}
+        <h2 className="eyebrow">The hadith</h2>
+        {view.hadith.map((h) => (
+          <HadithCard key={h.urn} hadith={h} />
+        ))}
+        {near && (near.previous || near.next) && (
+          <nav className="pager" aria-label="More practices">
+            {near.previous ? (
+              <Link className="pager-link" href={`/${id}/${near.previous.practice.slug}`} transitionTypes={BACK}>
+                <ChevronLeft className="chevron" />
+                <span>
+                  <span className="pager-label">Previous</span>
+                  <span className="pager-title">{near.previous.practice.title}</span>
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {near.next && (
+              <Link
+                className="pager-link pager-next"
+                href={`/${id}/${near.next.practice.slug}`}
+                transitionTypes={FORWARD}
+              >
+                <span>
+                  <span className="pager-label">Next</span>
+                  <span className="pager-title">{near.next.practice.title}</span>
+                </span>
+                <ChevronRight className="chevron" />
+              </Link>
+            )}
+          </nav>
+        )}
+      </main>
+    </PageTransition>
   );
 }

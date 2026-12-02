@@ -3,6 +3,8 @@ import { Noto_Naskh_Arabic } from "next/font/google";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { DraftBanner } from "@/components/DraftBanner";
+import { FirstLoad } from "@/components/FirstLoad";
+import { BACK } from "@/components/PageTransition";
 import { RegisterSW } from "@/components/RegisterSW";
 import { SiteFooter } from "@/components/SiteFooter";
 import { showDrafts } from "@/lib/site";
@@ -48,7 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <DraftBanner />
         <header className="site-header">
           <div className="site-header-inner">
-            <Link href="/">Sunnah Coach</Link>
+            <Link href="/" transitionTypes={BACK}>
+              Sunnah Coach
+            </Link>
             <Link className="site-header-link" href="/about">
               About
             </Link>
@@ -56,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         {children}
         <SiteFooter />
+        <FirstLoad />
         {process.env.NODE_ENV === "production" && !showDrafts && <RegisterSW />}
       </body>
     </html>
