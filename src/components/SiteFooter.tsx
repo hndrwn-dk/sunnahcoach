@@ -20,11 +20,6 @@ const APPS = [
   },
 ];
 
-const CONNECT = [
-  { name: "GitHub", href: "https://github.com/hndrwn-dk" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/hendraw4n/" },
-];
-
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -49,29 +44,18 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-
-        <nav aria-label="Connect">
-          <h2 className="footer-heading">Connect</h2>
-          <ul>
-            <li>
-              <Link href="/about">About and sources</Link>
-            </li>
-            {CONNECT.map((link) => (
-              <li key={link.name}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
 
       <div className="footer-base">
         <span className="footer-made">
-          Made with <Glyph id="family" className="footer-heart" /> for the Muslim community
+          Made by{" "}
+          <a href="https://tursinalabs.com" target="_blank" rel="noopener noreferrer">
+            Tursina Labs
+          </a>{" "}
+          with <Glyph id="family" className="footer-heart" />
+          <span className="sr-only">love</span> for the Muslim community
         </span>
-        <span>sunnahcoach.com</span>
+        <Link href="/about">About and sources</Link>
       </div>
     </footer>
   );
