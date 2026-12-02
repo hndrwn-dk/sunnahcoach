@@ -165,8 +165,9 @@ summary {
   background: var(--chrome);
   backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--hairline);
-  /* iOS Safari drops the blur of a sticky header during momentum scrolling in
-     one direction unless the header has its own compositing layer. */
+  /* Mobile browsers (Chrome on Android as its address bar hides, Safari on iOS
+     during momentum scrolling) drop the blur of a sticky header in one scroll
+     direction unless the header has its own compositing layer. */
   transform: translateZ(0);
   will-change: transform;
 }
