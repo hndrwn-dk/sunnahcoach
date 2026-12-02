@@ -8,5 +8,6 @@ situations: []
 hadith:
   - urn: 904950
     ref: "abudawud:495"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

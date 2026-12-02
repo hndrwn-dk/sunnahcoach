@@ -14,5 +14,6 @@ hadith:
     ref: "bukhari:6116"
   - urn: 174300
     ref: "bukhari:6115"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

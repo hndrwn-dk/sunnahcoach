@@ -12,5 +12,6 @@ hadith:
     ref: "bukhari:527"
   - urn: 172750
     ref: "bukhari:5971"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

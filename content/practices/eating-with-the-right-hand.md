@@ -10,6 +10,7 @@ personaSummary:
 hadith:
   - urn: 145770
     ref: "bukhari:5376"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
 The Prophet ﷺ taught these three manners to a boy in his care while they ate together from one dish.

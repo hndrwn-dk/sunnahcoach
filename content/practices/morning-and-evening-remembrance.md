@@ -12,5 +12,6 @@ hadith:
     ref: "tirmidhi:3391"
   - urn: 154100
     ref: "bukhari:6306"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
