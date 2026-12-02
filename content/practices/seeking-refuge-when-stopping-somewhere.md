@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 370910
     ref: "muslim:2708 a"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
