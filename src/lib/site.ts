@@ -51,7 +51,7 @@ function defaultSource(): SiteSource {
   cached ??= {
     practices: loadPractices(),
     personas: loadPersonas(),
-    hadith: JSON.parse(readFileSync(join(DATA_DIR, "hadith.json"), "utf8")) as Record<string, Hadith>,
+    hadith: JSON.parse(readFileSync(/*turbopackIgnore: true*/ join(DATA_DIR, "hadith.json"), "utf8")) as Record<string, Hadith>,
   };
   return cached;
 }
@@ -128,5 +128,5 @@ export function getPersonas(src: SiteSource = defaultSource()): Persona[] {
 }
 
 export function getMeta(file: string = join(DATA_DIR, "meta.json")): SiteMeta {
-  return JSON.parse(readFileSync(file, "utf8")) as SiteMeta;
+  return JSON.parse(readFileSync(/*turbopackIgnore: true*/ file, "utf8")) as SiteMeta;
 }

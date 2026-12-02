@@ -80,7 +80,7 @@ function parsePractice(file: string): Practice {
   if (!SLUG.test(slug)) {
     throw new Error(`${name}: slug "${slug}" must match ${SLUG}`);
   }
-  const { data, content } = matter(readFileSync(file, "utf8"));
+  const { data, content } = matter(readFileSync(/*turbopackIgnore: true*/ file, "utf8"));
   const result = frontMatter.safeParse(data);
   if (!result.success) {
     throw new Error(`${name}: invalid front matter\n${z.prettifyError(result.error)}`);
@@ -90,16 +90,16 @@ function parsePractice(file: string): Practice {
 
 /** Loads every practice file. Throws, naming the file, on the first invalid one. */
 export function loadPractices(dir: string = PRACTICES_DIR): Practice[] {
-  return readdirSync(dir)
+  return readdirSync(/*turbopackIgnore: true*/ dir)
     .filter((f) => f.endsWith(".md"))
     .sort()
-    .map((f) => parsePractice(join(dir, f)));
+    .map((f) => parsePractice(join(/*turbopackIgnore: true*/ dir, f)));
 }
 
 const personasSchema = z.array(z.strictObject({ id: z.enum(PERSONAS), title: text, blurb: text }));
 
 export function loadPersonas(file: string = PERSONAS_FILE): Persona[] {
-  const result = personasSchema.safeParse(parseYaml(readFileSync(file, "utf8")));
+  const result = personasSchema.safeParse(parseYaml(readFileSync(/*turbopackIgnore: true*/ file, "utf8")));
   if (!result.success) {
     throw new Error(`${basename(file)}: invalid personas\n${z.prettifyError(result.error)}`);
   }
