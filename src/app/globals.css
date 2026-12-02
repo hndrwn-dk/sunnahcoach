@@ -186,11 +186,6 @@ summary {
   text-decoration: none;
 }
 
-.site-header .site-header-link {
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
 .site-footer {
   max-width: var(--column);
   margin: 0 auto;
