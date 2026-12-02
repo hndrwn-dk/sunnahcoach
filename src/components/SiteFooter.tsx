@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Glyph } from "./Icon";
 
 export const FOOTER_NOTE =
@@ -6,11 +7,7 @@ export const FOOTER_NOTE =
 /** Other apps from the same maker, on Google Play. */
 const APPS = [
   { name: "Quran Offline", href: "https://play.google.com/store/apps/details?id=com.tursinalabs.quranoffline" },
-  {
-    name: "Prayer Cast",
-    note: "Early access",
-    href: "https://play.google.com/store/apps/details?id=com.tursinalabs.prayer_cast",
-  },
+  { name: "Prayer Cast", href: "https://play.google.com/store/apps/details?id=com.tursinalabs.prayer_cast" },
   {
     name: "Ramadan Tracker",
     href: "https://play.google.com/store/apps/details?id=com.tursinalabs.ramadan.tracker",
@@ -39,7 +36,6 @@ export function SiteFooter() {
               <li key={app.name}>
                 <a href={app.href} target="_blank" rel="noopener noreferrer">
                   {app.name}
-                  {app.note ? ` · ${app.note}` : ""}
                 </a>
               </li>
             ))}
@@ -49,6 +45,9 @@ export function SiteFooter() {
         <nav aria-label="Connect">
           <h2 className="footer-heading">Connect</h2>
           <ul>
+            <li>
+              <Link href="/about">About and sources</Link>
+            </li>
             {CONNECT.map((link) => (
               <li key={link.name}>
                 <a href={link.href} target="_blank" rel="noopener noreferrer">
