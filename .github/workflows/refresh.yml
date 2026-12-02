@@ -1,0 +1,46 @@
+name: Hadith refresh reminder
+
+# sunnah.com blocks automated downloads of its snapshot (HTTP 403), so the
+# refresh is run by a person (see README). On the 1st and 15th this opens a
+# reminder issue, or comments on the open one, so the data never goes a month
+# without a refresh.
+on:
+  schedule:
+    - cron: "17 3 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open or update the reminder issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          snapshot=$(jq -r .snapshotDate data/meta.json)
+          generated=$(jq -r .generatedAt data/meta.json)
+          body=$(cat <<BODY
+          The hadith data is due for its refresh.
+
+          Current data: snapshot ${snapshot}, generated ${generated}.
+
+          1. Download https://sunnah.com/HadithTable.sql.gz in a browser.
+          2. On a branch, run \`pnpm refresh <path to HadithTable.sql.gz>\`.
+          3. If \`data/\` changed, commit it and open a pull request.
+
+          See "Refreshing the hadith data" in the README.
+          BODY
+          )
+          title="Hadith refresh due"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
