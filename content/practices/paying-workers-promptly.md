@@ -9,5 +9,5 @@ hadith:
   - urn: 1325380
     ref: "ibnmajah:2443"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

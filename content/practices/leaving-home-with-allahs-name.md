@@ -11,5 +11,5 @@ hadith:
   - urn: 950980
     ref: "abudawud:5095"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

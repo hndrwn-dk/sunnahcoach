@@ -119,12 +119,9 @@ export default async function PersonaPage({ params }: PageProps<"/[persona]">) {
             <span className="empty-icon">
               <BookIcon />
             </span>
-            <h2>Being reviewed</h2>
-            <p>
-              Each practice is checked against its hadith by a qualified reviewer before it appears here. Please check
-              back soon.
-            </p>
-            <Link href="/about">How the content is reviewed</Link>
+            <h2>Coming soon</h2>
+            <p>The practices for this persona are still being prepared. Please check back soon.</p>
+            <Link href="/about">About and sources</Link>
           </div>
         ) : (
           <>
