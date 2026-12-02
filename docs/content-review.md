@@ -81,7 +81,7 @@ Each practice page is at `/<persona>/<practice>`, for example `/child/telling-th
 
 - **Ungraded collections are not used.** In the sunnah.com data, Riyad as-Salihin, Hisn al-Muslim, Bulugh al-Maram, Forty Hadith and most of Mishkat al-Masabih have no grade. The grade rule therefore excludes them, and the same hadith are cited from Bukhari, Muslim, Al-Adab Al-Mufrad, Abu Dawud and Tirmidhi instead. The morning and evening words come from Jami` at-Tirmidhi.
 - **`teaching-children-to-pray`** cites Abu Dawud 495. The hadith text also mentions striking children for prayer at ten, which the summary does not repeat. Please decide whether this hadith is the right one to show for this practice.
-- **Chain of narration.** The Arabic text is split using sunnah.com's own markers. For some hadith, the part marked as chain also holds the start of the story (Bukhari 5376 is one), so it sits inside the collapsed "Chain of narration" section. The English text is always shown in full.
+- **Chain of narration.** The Arabic is shown in full and in reading order, as on sunnah.com. The part sunnah.com marks as the chain is set in a softer colour; nothing is hidden. For some hadith that part also holds the start of the story (Bukhari 5376 is one).
 - **Grade labels** are shown exactly as the source gives them, for example "Hasan Sahih".
 
 ## Added from the earlier Sunnah Lifestyle Coach app

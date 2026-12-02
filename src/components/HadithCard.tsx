@@ -1,6 +1,6 @@
 import { collectionTitle, hadithUrl } from "@/lib/collections";
 import type { Hadith } from "@/lib/types";
-import { BookIcon, ChevronRight, ExternalIcon } from "./Icon";
+import { BookIcon, ExternalIcon } from "./Icon";
 
 /** The grade as shown: the original label, or "Sahih" for an unlabelled Bukhari/Muslim hadith. */
 export function gradeText(h: Pick<Hadith, "grade" | "gradeLabel">): string {
@@ -21,20 +21,12 @@ export function HadithCard({ hadith }: { hadith: Hadith }) {
         <BookIcon />
         The hadith
       </h2>
+      {/* The full Arabic in reading order, as on sunnah.com: the chain of narration in a
+          softer colour, then the words of the hadith. */}
       <p className="arabic" lang="ar" dir="rtl">
+        {hadith.arabic.isnad && <span className="isnad">{hadith.arabic.isnad} </span>}
         {hadith.arabic.matn}
       </p>
-      {hadith.arabic.isnad && (
-        <details>
-          <summary>
-            <ChevronRight className="disclosure" />
-            Chain of narration
-          </summary>
-          <p className="arabic" lang="ar" dir="rtl">
-            {hadith.arabic.isnad}
-          </p>
-        </details>
-      )}
       <div className="english">
         {paragraphs.map((p, i) => (
           <p key={i}>{p}</p>
@@ -51,9 +43,10 @@ export function HadithCard({ hadith }: { hadith: Hadith }) {
             {grade}
           </span>
         )}
-        <a href={hadithUrl(hadith)} rel="noopener">
+        <a href={hadithUrl(hadith)} target="_blank" rel="noopener noreferrer">
           View on sunnah.com
           <ExternalIcon />
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
     </article>
