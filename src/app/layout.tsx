@@ -1,13 +1,32 @@
 import type { Metadata } from "next";
+import { Noto_Naskh_Arabic } from "next/font/google";
+import Link from "next/link";
+import { SiteFooter } from "@/components/SiteFooter";
+import "./globals.css";
+
+const arabic = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Sunnah Coach",
+  metadataBase: new URL("https://sunnahcoach.com"),
+  title: { default: "Sunnah Coach", template: "%s · Sunnah Coach" },
+  description:
+    "How a Muslim lives by the sunnah of the Prophet Muhammad ﷺ at each stage of life, with every practice backed by a hadith from sunnah.com.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={arabic.variable}>
+      <body>
+        <header className="site-header">
+          <Link href="/">Sunnah Coach</Link>
+        </header>
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

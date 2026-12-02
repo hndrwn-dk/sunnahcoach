@@ -45,3 +45,4 @@ next-env.d.ts
 .superpowers/
 .omc/
 node_modules/
+.claude/launch.json
