@@ -14,3 +14,22 @@ Sunnah Coach (sunnahcoach.com) is an English-language website that shows how a M
 | `pnpm pipeline <command>` | Run the data pipeline (`tsx pipeline/cli.ts`) |
 
 Requires Node 22 and pnpm.
+
+## Refreshing the hadith data
+
+The site serves only `data/hadith.json` (the hadith that practices cite) and `data/meta.json`. These are generated from the official sunnah.com snapshot and must be refreshed at least once a month to pick up corrections.
+
+sunnah.com currently blocks automated downloads of the snapshot, so a person runs the refresh. On the 1st and 15th of each month the `Hadith refresh reminder` workflow opens an issue (or comments on the open one) as a reminder.
+
+1. Download <https://sunnah.com/HadithTable.sql.gz> in a browser (about 20 MB).
+2. On a new branch, run `pnpm refresh <path to HadithTable.sql.gz>`.
+   This checks the file (at least 10 MB, valid gzip), rebuilds the local database in `.data/` (at least 40,000 rows), re-validates every curated hadith reference, rewrites `data/`, and runs the tests.
+3. If `data/` changed, commit it (`chore(data): refresh hadith snapshot <snapshotDate>`) and open a pull request.
+
+If a referenced hadith was removed, renumbered or regraded, the sync fails, names each practice affected, and writes nothing. Fix those practice files and run it again.
+
+The snapshot and the SQLite database stay in `.data/`, which is never committed. Other pipeline commands:
+
+- `pnpm pipeline build-db <snapshot>`: build `.data/hadith.sqlite`
+- `pnpm pipeline find "<words>" [--collection x] [--limit n] [--all]`: search hadith (sahih and hasan only unless `--all`)
+- `pnpm pipeline sync`: validate content and write `data/`
