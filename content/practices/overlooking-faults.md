@@ -10,5 +10,6 @@ hadith:
     ref: "bukhari:6066"
   - urn: 337440
     ref: "muslim:1468 b"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

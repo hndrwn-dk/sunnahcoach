@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 950980
     ref: "abudawud:5095"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

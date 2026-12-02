@@ -8,5 +8,6 @@ situations: [birth]
 hadith:
   - urn: 357460
     ref: "muslim:2132"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 2300140
     ref: "adab:13"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

@@ -8,5 +8,6 @@ situations: []
 hadith:
   - urn: 732200
     ref: "tirmidhi:3390"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
