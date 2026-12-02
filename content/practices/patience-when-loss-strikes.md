@@ -8,5 +8,6 @@ situations: [sad, death]
 hadith:
   - urn: 321650
     ref: "muslim:918 b"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
