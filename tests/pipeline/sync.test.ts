@@ -117,6 +117,31 @@ describe("syncContent", () => {
     expect(existsSync(join(out, "hadith.json"))).toBe(false);
   });
 
+  test("leftover markup in the text fails the sync", () => {
+    const out = outDir();
+    const real = db.getByUrn(100010)!;
+    const dirty: HadithDb = {
+      ...db,
+      getByUrn: (urn) => (urn === 100010 ? { ...real, arabic: { ...real.arabic, matn: "[place]مكة[/place]" }, english: "a <b>b</b>" } : db.getByUrn(urn)),
+    };
+    expect(() =>
+      syncContent({ db: dirty, practices: [practice("dirty", 100010, "bukhari:1")], outDir: out, snapshotDate }),
+    ).toThrow(/dirty.*markup/);
+    expect(existsSync(join(out, "hadith.json"))).toBe(false);
+  });
+
+  test("a translator's bracket note in English is not mistaken for markup", () => {
+    const out = outDir();
+    const real = db.getByUrn(100010)!;
+    const noted: HadithDb = {
+      ...db,
+      getByUrn: (urn) => (urn === 100010 ? { ...real, english: "Say [name of the person] here." } : db.getByUrn(urn)),
+    };
+    expect(() =>
+      syncContent({ db: noted, practices: [practice("noted", 100010, "bukhari:1")], outDir: out, snapshotDate }),
+    ).not.toThrow();
+  });
+
   test("running twice yields byte-identical hadith.json", () => {
     const out = outDir();
     const practices = [practice("a", 1700030, "riyadussalihin:3"), practice("b", 100010, "bukhari:1")];

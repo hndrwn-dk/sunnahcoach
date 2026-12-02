@@ -1,50 +1,80 @@
 import type { Grade, Hadith, RawRow } from "../src/lib/types";
 
-const TAGS = /<\/?p\s*>|<br\s*\/?>/gi;
+/** HTML tags in the snapshot text: <p>, <br>, <i>, <a href=…>, <c_q10>, <bdo> and the like. */
+const HTML_TAG = /<\/?[A-Za-z][\w-]*(?:\s[^<>]*)?\/?>/g;
+const PARAGRAPH = /<\/?p(?:\s[^<>]*)?>/gi;
+const LINE_BREAK = /<br\s*\/?>/gi;
 
 /**
- * Mechanical cleanup only: drop stray <p>/</p>/<br> tags, fold whitespace
- * runs holding two or more newlines into one paragraph break, collapse any
- * other whitespace run to a single space, trim. No other character changes.
+ * Mechanical cleanup only: paragraph tags become paragraph breaks, line breaks
+ * become spaces, other HTML tags are unwrapped (their text is kept); whitespace
+ * runs with two or more newlines become one paragraph break and every other
+ * run one space; trim. No word is added, removed or changed. Square brackets
+ * are translator insertions in the English and are kept.
  */
 export function cleanEnglish(text: string | null): string {
   if (!text) return "";
   return text
-    .replace(TAGS, "")
+    .replace(PARAGRAPH, "\n\n")
+    .replace(LINE_BREAK, "\n")
+    .replace(HTML_TAG, "")
     .replace(/\s+/g, (ws) => ((ws.match(/\n/g)?.length ?? 0) >= 2 ? "\n\n" : " "))
     .trim();
 }
 
+/**
+ * sunnah.com's own Arabic markup. Only these tag names are unwrapped: genuine
+ * bracketed Arabic text such as [صَحِيحٌ] must stay.
+ */
+const ARABIC_TAG = /\[\/?(?:prematn|matn|postmatn|narrator|name|place|quran|verse|poem|commentary)\b[^\]]*\]/g;
+
 const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
-const unwrapNarrators = (s: string) => s.replace(/\[narrator\b[^\]]*\]([\s\S]*?)\[\/narrator\]/g, "$1");
+const unwrap = (s: string) => collapse(s.replace(ARABIC_TAG, " ").replace(HTML_TAG, " "));
 
 /**
- * Splits the Arabic text into chain (isnad) and saying (matn) using the
- * snapshot's [prematn]/[matn] markers. Without markers the whole text is matn.
- * Text outside the markers is kept: before [matn] goes to the chain, after
- * [/matn] stays with the saying.
+ * Splits the Arabic text into chain (isnad) and saying (matn) at the first
+ * [matn] marker; all of sunnah.com's markup and any HTML is unwrapped, keeping
+ * the words. Without a [matn] marker the whole text is matn. Nothing is
+ * dropped: text after the first [matn] (later blocks, [postmatn]) stays with
+ * the saying.
  */
 export function parseArabic(text: string | null): { isnad: string; matn: string } {
   if (!text) return { isnad: "", matn: "" };
-  const t = unwrapNarrators(text);
-  const open = t.indexOf("[matn]");
-  const close = t.indexOf("[/matn]");
-  if (open < 0 || close < open) {
-    return { isnad: "", matn: collapse(t.replace(/\[\/?(pre)?matn\]/g, " ")) };
-  }
-  const before = t.slice(0, open).replace(/\[\/?prematn\]/g, " ");
-  const inner = t.slice(open + "[matn]".length, close);
-  const after = t.slice(close + "[/matn]".length);
-  return { isnad: collapse(before), matn: collapse(`${inner} ${after}`) };
+  const open = text.indexOf("[matn]");
+  if (open < 0) return { isnad: "", matn: unwrap(text) };
+  return { isnad: unwrap(text.slice(0, open)), matn: unwrap(text.slice(open)) };
 }
 
-const WEAK = ["da'if", "da’if", "daif", "weak", "maudu", "munkar", "shadh"];
+/** A weak-grade marker anywhere in the label, after folding transliteration variants. */
+const WEAK =
+  /\bd[ae] ?[aeiou]*f\b|\bweak|\bma[uw]d[uo]|\bfabricat|\bmunkar|\bshadh|\bmunqati|\binterrupt|\bno basis/;
 
-/** Maps a free-text grade label onto the fixed set. Unknown labels are `other`. */
+/** Lower-cases and folds a label: decodes the JSON-form labels, strips diacritics, apostrophes and backslashes. */
+function foldLabel(label: string): string {
+  let l = label.trim();
+  if (l.startsWith("[{")) {
+    try {
+      const parsed = JSON.parse(l) as { grade?: string }[];
+      l = parsed.map((g) => g.grade ?? "").join(", ");
+    } catch {
+      // Not valid JSON: fold it as plain text.
+    }
+  }
+  return l
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/['’‘`ʿʾ\\]/g, "")
+    .replace(/[[\](){}]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/** Maps a free-text grade label onto the fixed set. A weak marker wins; unknown labels are `other`. */
 export function normalizeGrade(label: string, collection: string): Grade {
-  const l = label.replace(/[[\](){}]/g, " ").trim().toLowerCase();
+  const l = foldLabel(label);
   if (l === "") return collection === "bukhari" || collection === "muslim" ? "sahih" : "ungraded";
-  if (WEAK.some((w) => l.includes(w))) return "daif";
+  if (WEAK.test(l)) return "daif";
   if (l.includes("hasan")) return "hasan";
   if (l.includes("sahih") || l.includes("qawi")) return "sahih";
   return "other";

@@ -22,3 +22,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Build with draft practices shown
+        run: pnpm build
+        env:
+          SHOW_DRAFTS: "1"

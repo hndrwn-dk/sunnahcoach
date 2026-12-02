@@ -6,6 +6,12 @@ import type { HadithDb } from "./db";
 
 const CURATED_GRADES = new Set(["sahih", "hasan"]);
 
+/** Any HTML tag. In English, square brackets are translator notes and are allowed. */
+const HTML_MARKUP = /<\/?[A-Za-z][\w-]*(?:\s[^<>]*)?\/?>/;
+/** sunnah.com's Arabic bracket markup, or any HTML tag. */
+const ARABIC_MARKUP =
+  /\[\/?(?:prematn|matn|postmatn|narrator|name|place|quran|verse|poem|commentary)\b[^\]]*\]|<\/?[A-Za-z][\w-]*(?:\s[^<>]*)?\/?>/;
+
 /**
  * Validates every hadith reference in the practices and writes the referenced
  * hadith to `<outDir>/hadith.json` plus `<outDir>/meta.json`. All-or-nothing:
@@ -34,6 +40,13 @@ export function syncContent(opts: {
       }
       if (!h.arabic.matn) problems.push(`${p.slug}: URN ${urn} (${h.ref}) has empty Arabic matn`);
       if (!h.english) problems.push(`${p.slug}: URN ${urn} (${h.ref}) has empty English text`);
+      for (const [part, text, re] of [
+        ["Arabic", `${h.arabic.isnad} ${h.arabic.matn}`, ARABIC_MARKUP],
+        ["English", h.english, HTML_MARKUP],
+      ] as const) {
+        const m = text.match(re);
+        if (m) problems.push(`${p.slug}: URN ${urn} (${h.ref}) ${part} text still has markup ${m[0]}`);
+      }
       found.set(urn, h);
     }
   }
