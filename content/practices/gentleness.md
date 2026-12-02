@@ -11,5 +11,5 @@ hadith:
   - urn: 368040
     ref: "muslim:2593"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

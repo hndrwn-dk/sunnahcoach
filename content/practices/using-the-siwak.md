@@ -11,5 +11,5 @@ hadith:
   - urn: 107730
     ref: "bukhari:887"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---
