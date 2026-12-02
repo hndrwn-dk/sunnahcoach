@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookIcon, PersonaIcon } from "@/components/Icon";
+import { BookIcon, Glyph, PersonaIcon } from "@/components/Icon";
 import { NowBadge } from "@/components/NowBadge";
 import { PageTransition } from "@/components/PageTransition";
 import { PersonaSwitcher } from "@/components/PersonaSwitcher";
@@ -41,7 +41,10 @@ interface Group {
 function Day({ persona, groups }: { persona: PersonaId; groups: Group[] }) {
   return (
     <section id="day" className="section">
-      <h2>Your day</h2>
+      <h2 className="section-title">
+        <Glyph id="morning" />
+        Your day
+      </h2>
       <ol className="timeline">
         {groups.map((g) => (
           <li key={g.key} className="stop">
@@ -49,7 +52,7 @@ function Day({ persona, groups }: { persona: PersonaId; groups: Group[] }) {
               {LABELS[g.key as TimeId]}
               <NowBadge time={g.key as TimeId} />
             </h3>
-            <PracticeList persona={persona} items={g.practices} />
+            <PracticeList persona={persona} items={g.practices} icon={g.key} />
           </li>
         ))}
       </ol>
@@ -70,11 +73,14 @@ function Section({
 }) {
   return (
     <section id={id} className="section">
-      <h2>{heading}</h2>
+      <h2 className="section-title">
+        <Glyph id={id} />
+        {heading}
+      </h2>
       {groups.map((g) => (
         <div key={g.key} className="group-block">
           <h3 className="group-label">{LABELS[g.key as keyof typeof LABELS]}</h3>
-          <PracticeList persona={persona} items={g.practices} />
+          <PracticeList persona={persona} items={g.practices} icon={g.key} />
         </div>
       ))}
     </section>

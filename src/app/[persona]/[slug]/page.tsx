@@ -62,7 +62,6 @@ export default async function PracticePage({ params }: PageProps<"/[persona]/[sl
             <Markdown skipHtml>{practice.body}</Markdown>
           </div>
         )}
-        <h2 className="eyebrow">The hadith</h2>
         {view.hadith.map((h) => (
           <HadithCard key={h.urn} hadith={h} />
         ))}
