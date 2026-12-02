@@ -1,0 +1,23 @@
+# Security profile
+
+- **Project type:** web-frontend (statically generated Next.js site on Vercel), cli (Node data pipeline)
+- **Repo visibility:** private
+- **One-line purpose:** Sunnah Coach — a static site of curated sunnah practices, each backed by hadith copied unaltered from the official sunnah.com snapshot.
+- **Trust boundaries / attackers:**
+  - Public visitors of a fully static site (no server code at request time, no accounts, no forms, no user input stored).
+  - The sunnah.com snapshot (`HadithTable.sql.gz`) is third-party input parsed by the pipeline; its text is rendered on every page.
+  - Contributors editing `content/practices/*.md` (Markdown body rendered with react-markdown, raw HTML skipped).
+  - GitHub Actions workflows (CI; scheduled reminder that opens issues with `issues: write`).
+- **Extra attack surfaces to prioritise:**
+  - Rendering of snapshot text and Markdown bodies (XSS): hadith text must stay text nodes, never `dangerouslySetInnerHTML`.
+  - Snapshot parser (`pipeline/dump.ts`) on malformed or hostile dumps.
+  - Service worker (`public/sw.js`) caching scope.
+  - Draft content leaking to production (`SHOW_DRAFTS`), sitemap and robots.
+  - Secrets: a sunnah.com API key exists but must never be in the repo, the build output or client code.
+- **Sensitive data handled:** none from visitors. Secret: sunnah.com API key (not used in stage 1; if added, only as a CI secret).
+- **Private dependencies not in this repo:** none
+- **Exclude paths:** .next/, node_modules/, .data/, data/ (generated), .superpowers/, .omc/
+- **Test command:** pnpm test
+- **Recent commits window:** 7 days
+- **Reporting:** memory-repo
+- **Timezone:** Asia/Singapore
