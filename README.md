@@ -33,3 +33,14 @@ The snapshot and the SQLite database stay in `.data/`, which is never committed.
 - `pnpm pipeline build-db <snapshot>`: build `.data/hadith.sqlite`
 - `pnpm pipeline find "<words>" [--collection x] [--limit n] [--all]`: search hadith (sahih and hasan only unless `--all`)
 - `pnpm pipeline sync`: validate content and write `data/`
+
+## Deployment
+
+The site is deployed on Vercel (team "Tursina Lab Projects", project `sunnahcoach`), linked to this repository. The production branch is `main`.
+
+- **Production** (`main`): <https://sunnahcoach.com>. Shows published practices only. `SHOW_DRAFTS` is not set.
+- **Preview** (every other branch and pull request): `SHOW_DRAFTS=1` is set for the Preview environment only. Previews show every practice, a "Draft preview — not reviewed. Do not share." banner, `noindex`, an empty sitemap, and a robots file that disallows everything. Previews are behind Vercel Authentication.
+- **Domains:** `sunnahcoach.com` is primary; `www.sunnahcoach.com` redirects to it (308). DNS is at Cloudflare with the Vercel records set to "DNS only".
+- **Build:** framework Next.js, Node 22.x, `pnpm install` then `next build`. The build reads only `content/` and `data/`; it never calls sunnah.com.
+
+No secrets are needed to build or run the site. The sunnah.com API key is not used in stage 1 and must never be added to the repository or to Vercel environment variables that reach the client.
