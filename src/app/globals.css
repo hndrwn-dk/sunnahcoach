@@ -1216,6 +1216,16 @@ h1 {
   line-height: 1.6;
 }
 
+/* A link inside the note reads as part of the sentence, not as a footer nav item. */
+.site-footer .footer-text a {
+  display: inline;
+  min-height: 0;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .footer-heading {
   margin: 0 0 0.25rem;
   font-size: 0.875rem;

@@ -11,5 +11,5 @@ hadith:
   - urn: 720380
     ref: "tirmidhi:1919"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

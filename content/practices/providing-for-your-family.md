@@ -9,5 +9,5 @@ hadith:
   - urn: 100550
     ref: "bukhari:55"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---
