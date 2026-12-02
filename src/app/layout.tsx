@@ -47,7 +47,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <DraftBanner />
         <header className="site-header">
-          <Link href="/">Sunnah Coach</Link>
+          <div className="site-header-inner">
+            <Link href="/">Sunnah Coach</Link>
+            <Link className="site-header-link" href="/about">
+              About
+            </Link>
+          </div>
         </header>
         {children}
         <SiteFooter />
