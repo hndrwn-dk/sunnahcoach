@@ -8,5 +8,6 @@ situations: []
 hadith:
   - urn: 336380
     ref: "muslim:1437 a"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

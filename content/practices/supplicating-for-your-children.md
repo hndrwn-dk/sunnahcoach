@@ -10,5 +10,6 @@ hadith:
     ref: "adab:32"
   - urn: 171520
     ref: "bukhari:3371"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
