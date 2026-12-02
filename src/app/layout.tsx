@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Naskh_Arabic } from "next/font/google";
 import Link from "next/link";
 import { DraftBanner } from "@/components/DraftBanner";
+import { RegisterSW } from "@/components/RegisterSW";
 import { SiteFooter } from "@/components/SiteFooter";
 import { showDrafts } from "@/lib/site";
 import "./globals.css";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         {children}
         <SiteFooter />
+        {process.env.NODE_ENV === "production" && !showDrafts && <RegisterSW />}
       </body>
     </html>
   );
