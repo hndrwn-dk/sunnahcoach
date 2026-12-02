@@ -1777,38 +1777,147 @@ h1 {
 
 /* ------------------------------------------------------------------ share */
 
-.share-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  min-height: 3rem;
-  margin-top: 0.75rem;
-  padding: 0 1.25rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform var(--press) var(--ease-out);
+/* A share icon in the hadith footer that fans its options out in a half circle. */
+.share {
+  position: relative;
+  display: inline-flex;
+  margin-left: auto;
 }
 
-.share-button svg {
+.share + a {
+  margin-left: 0;
+}
+
+.share-toggle,
+.share-option {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.share-toggle {
+  position: relative;
+  z-index: 2;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color 200ms ease;
+}
+
+.share-toggle:active {
+  transform: scale(0.92);
+  transition-duration: 80ms;
+}
+
+.share[data-open] .share-toggle {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.share-toggle svg,
+.share-option svg {
   width: 1.25rem;
   height: 1.25rem;
 }
 
-.share-button:active {
-  transform: scale(0.97);
+.share-options {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.share-options li {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0) scale(0.4);
+  /* Closing: all together, quickly. */
+  transition:
+    transform 160ms var(--ease-out),
+    opacity 120ms ease,
+    visibility 0s linear 160ms;
+}
+
+.share[data-open] .share-options {
+  pointer-events: auto;
+}
+
+.share[data-open] .share-options li {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--x), var(--y)) scale(1);
+  /* Opening: one after another, with a little overshoot. */
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--i) * 30ms),
+    opacity 160ms ease calc(var(--i) * 30ms),
+    visibility 0s;
+}
+
+.share-option {
+  color: #ffffff;
+  box-shadow: var(--shadow-raised);
+  text-decoration: none;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.share-option:hover {
+  transform: scale(1.08);
+}
+
+.share-option:active {
+  transform: scale(0.92);
   transition-duration: 80ms;
 }
 
+.share-whatsapp {
+  background: #1fa855;
+}
+
+.share-telegram {
+  background: #1d8fc4;
+}
+
+.share-x {
+  background: #111111;
+}
+
+.share-facebook {
+  background: #1877f2;
+}
+
+.share-copy,
+.share-more {
+  background: var(--surface);
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .share-button:active {
+  .share-options li,
+  .share[data-open] .share-options li {
+    transition:
+      opacity 160ms ease,
+      visibility 0s;
+  }
+
+  .share-options li {
+    transform: translate(var(--x), var(--y));
+  }
+
+  .share-toggle:active,
+  .share-option:hover,
+  .share-option:active {
     transform: none;
   }
 }
