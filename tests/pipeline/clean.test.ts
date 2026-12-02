@@ -9,16 +9,16 @@ describe("cleanEnglish", () => {
     );
   });
 
-  test("removes </p> and <br> variants", () => {
-    expect(cleanEnglish("a<br>b<br/>c<BR />d</p>e")).toBe("abcde");
+  test("<br> variants become spaces and </p> a paragraph break, never fusing words", () => {
+    expect(cleanEnglish("a<br>b<br/>c<BR />d</p>e")).toBe("a b c d\n\ne");
   });
 
   test("null becomes empty", () => {
     expect(cleanEnglish(null)).toBe("");
   });
 
-  test("leaves other characters alone", () => {
-    expect(cleanEnglish(`He said, "Peace (ﷺ)" & <b>left</b>.`)).toBe(`He said, "Peace (ﷺ)" & <b>left</b>.`);
+  test("leaves other characters alone and unwraps inline tags", () => {
+    expect(cleanEnglish(`He said, "Peace (ﷺ)" & <b>left</b> [then].`)).toBe(`He said, "Peace (ﷺ)" & left [then].`);
   });
 });
 
