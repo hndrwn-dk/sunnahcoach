@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Naskh_Arabic, Source_Serif_4 } from "next/font/google";
+import { Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
@@ -36,11 +36,10 @@ const naskh = Noto_Naskh_Arabic({
   display: "swap",
 });
 
-// Display serif for page titles only; everything else stays in the system font.
-const display = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-display",
+// The site typeface, for both text and titles. Self-hosted at build time.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -55,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${uthmanic.variable} ${naskh.variable} ${display.variable}`}>
+    <html lang="en" className={`${uthmanic.variable} ${naskh.variable} ${jakarta.variable}`}>
       <body>
         <DraftBanner />
         <Backdrop />
