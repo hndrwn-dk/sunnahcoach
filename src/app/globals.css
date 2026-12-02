@@ -77,7 +77,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 100%/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 100%/1.55 var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -1133,11 +1133,10 @@ body {
   mask-composite: intersect;
 }
 
-/* Titles in the display serif */
+/* Titles: the same typeface as the text, at its heaviest */
 h1 {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
   line-height: 1.05;
   color: var(--text);
 }

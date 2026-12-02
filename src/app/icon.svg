@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#1f6b45"/>
-  <mask id="crescent">
-    <rect width="512" height="512" fill="#fff"/>
-    <circle cx="300" cy="222" r="128" fill="#000"/>
-  </mask>
-  <circle cx="256" cy="256" r="150" fill="#fbfaf7" mask="url(#crescent)"/>
+  <rect width="512" height="512" rx="112" fill="#e7f2ea"/>
+  <g fill="none" stroke="#1b7a4b" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 400V236c0-66 49-102 128-164 79 62 128 98 128 164v164"/>
+    <path d="M208 400V292c0-26 20-44 48-66 28 22 48 40 48 66v108"/>
+  </g>
 </svg>
