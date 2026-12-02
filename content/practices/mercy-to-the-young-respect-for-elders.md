@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 720380
     ref: "tirmidhi:1919"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

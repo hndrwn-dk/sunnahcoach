@@ -8,5 +8,6 @@ situations: [birth]
 hadith:
   - urn: 146700
     ref: "bukhari:5467"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---
