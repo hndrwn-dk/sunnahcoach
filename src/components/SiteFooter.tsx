@@ -3,7 +3,6 @@ import { Glyph } from "./Icon";
 
 export const FOOTER_NOTE =
   "Sunnah Coach is an independent educational project, not affiliated with or endorsed by sunnah.com. " +
-  "Hadith texts and grades come from sunnah.com. The summaries are our own and may contain mistakes. " +
   "This site does not issue religious rulings (fatwa). For a ruling, ask a qualified scholar.";
 
 /** Where readers report a mistake. */
@@ -28,12 +27,12 @@ export function SiteFooter() {
           <p className="footer-kicker">Tursina Labs</p>
           <p className="footer-name">Sunnah Coach</p>
           <p className="footer-text">
-            {FOOTER_NOTE} Found a mistake? <a href={CORRECTIONS_HREF}>Tell us</a>.
+            {FOOTER_NOTE} For more detail, see <Link href="/about">About and sources</Link>.
           </p>
         </div>
 
         <nav aria-label="Apps on Google Play">
-          <h2 className="footer-heading">Google Play</h2>
+          <h2 className="footer-kicker">Google Play</h2>
           <ul>
             {APPS.map((app) => (
               <li key={app.name}>
@@ -55,7 +54,6 @@ export function SiteFooter() {
           with <Glyph id="family" className="footer-heart" />
           <span className="sr-only">love</span> for the Muslim community
         </span>
-        <Link href="/about">About and sources</Link>
       </div>
     </footer>
   );
