@@ -1,10 +1,13 @@
 import { parseArgs } from "node:util";
 import type { Grade } from "../src/lib/types";
+import { loadPractices } from "../src/lib/content";
 import { buildDb, openDb } from "./db";
+import { syncContent } from "./sync";
 
 const USAGE = `Usage:
   pnpm pipeline build-db <snapshot.sql.gz>
-  pnpm pipeline find "<words>" [--collection x] [--limit n] [--all]`;
+  pnpm pipeline find "<words>" [--collection x] [--limit n] [--all]
+  pnpm pipeline sync`;
 
 async function main(argv: string[]): Promise<void> {
   const [command, ...rest] = argv;
@@ -40,6 +43,17 @@ async function main(argv: string[]): Promise<void> {
           console.log(`${h.urn}  ${h.ref}  ${h.grade}  ${h.english.replace(/\s+/g, " ").slice(0, 120)}`);
         }
         if (hits.length === 0) console.log("No matches.");
+      } finally {
+        db.close();
+      }
+      return;
+    }
+    case "sync": {
+      const practices = loadPractices();
+      const db = openDb();
+      try {
+        const { hadithCount } = syncContent({ db, practices, outDir: "data", snapshotDate: db.snapshotDate() });
+        console.log(`${practices.length} practices, ${hadithCount} hadith written to data/`);
       } finally {
         db.close();
       }
