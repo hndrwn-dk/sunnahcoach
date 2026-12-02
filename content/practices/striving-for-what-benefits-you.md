@@ -9,5 +9,5 @@ hadith:
   - urn: 369830
     ref: "muslim:2664"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

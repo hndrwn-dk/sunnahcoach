@@ -11,5 +11,5 @@ hadith:
   - urn: 725491
     ref: "tirmidhi:2380"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---
