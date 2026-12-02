@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { StatusBadge } from "@/components/DraftBanner";
 import { HadithCard } from "@/components/HadithCard";
+import { ChevronLeft } from "@/components/Icon";
 import { allPracticePaths, canonicalPersona, getPersonaView, getPracticeView } from "@/lib/site";
 import { PERSONAS, type PersonaId } from "@/lib/vocab";
 
@@ -37,15 +38,21 @@ export default async function PracticePage({ params }: PageProps<"/[persona]/[sl
 
   return (
     <main className="page">
-      <Link className="breadcrumb" href={`/${id}`}>
-        ← {persona.title}
+      <Link className="back" href={`/${id}`}>
+        <ChevronLeft className="back-icon" />
+        {persona.title}
       </Link>
       <h1>
         {practice.title}
         <StatusBadge status={practice.status} />
       </h1>
       <p className="lead">{view.summary}</p>
-      {practice.body.trim() && <Markdown skipHtml>{practice.body}</Markdown>}
+      {practice.body.trim() && (
+        <div className="prose">
+          <Markdown skipHtml>{practice.body}</Markdown>
+        </div>
+      )}
+      <h2 className="eyebrow">The hadith</h2>
       {view.hadith.map((h) => (
         <HadithCard key={h.urn} hadith={h} />
       ))}

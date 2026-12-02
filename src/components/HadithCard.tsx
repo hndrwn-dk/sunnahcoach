@@ -1,5 +1,6 @@
 import { collectionTitle, hadithUrl } from "@/lib/collections";
 import type { Hadith } from "@/lib/types";
+import { ChevronRight } from "./Icon";
 
 /** The grade as shown: the original label, or "Sahih" for an unlabelled Bukhari/Muslim hadith. */
 export function gradeText(h: Pick<Hadith, "grade" | "gradeLabel">): string {
@@ -21,20 +22,30 @@ export function HadithCard({ hadith }: { hadith: Hadith }) {
       </p>
       {hadith.arabic.isnad && (
         <details>
-          <summary>Chain of narration</summary>
+          <summary>
+            <ChevronRight className="disclosure" />
+            Chain of narration
+          </summary>
           <p className="arabic" lang="ar" dir="rtl">
             {hadith.arabic.isnad}
           </p>
         </details>
       )}
-      {paragraphs.map((p, i) => (
-        <p key={i}>{p}</p>
-      ))}
+      <div className="english">
+        {paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
       <div className="hadith-meta">
-        <span>
+        <span className="source">
           {collectionTitle(hadith.collection)} {hadith.hadithNumber}
         </span>
-        {grade && <span>Grade: {grade}</span>}
+        {grade && (
+          <span className="grade">
+            <span className="sr-only">Grade: </span>
+            {grade}
+          </span>
+        )}
         <a href={hadithUrl(hadith)} rel="noopener">
           View on sunnah.com
         </a>
