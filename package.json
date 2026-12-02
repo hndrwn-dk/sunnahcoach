@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "pipeline": "tsx pipeline/cli.ts"
+    "pipeline": "tsx pipeline/cli.ts",
+    "refresh": "bash pipeline/refresh.sh"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
