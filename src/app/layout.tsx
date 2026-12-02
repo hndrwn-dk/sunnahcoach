@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Noto_Naskh_Arabic } from "next/font/google";
+import { Noto_Naskh_Arabic, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Backdrop } from "@/components/Backdrop";
 import { DraftBanner } from "@/components/DraftBanner";
 import { FirstLoad } from "@/components/FirstLoad";
+import { Logo } from "@/components/Icon";
 import { BACK } from "@/components/PageTransition";
 import { RegisterSW } from "@/components/RegisterSW";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -34,6 +36,14 @@ const naskh = Noto_Naskh_Arabic({
   display: "swap",
 });
 
+// Display serif for page titles only; everything else stays in the system font.
+const display = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://sunnahcoach.com"),
   title: { default: "Sunnah Coach", template: "%s · Sunnah Coach" },
@@ -45,12 +55,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${uthmanic.variable} ${naskh.variable}`}>
+    <html lang="en" className={`${uthmanic.variable} ${naskh.variable} ${display.variable}`}>
       <body>
         <DraftBanner />
+        <Backdrop />
         <header className="site-header">
           <div className="site-header-inner">
-            <Link href="/" transitionTypes={BACK}>
+            <Link className="brand" href="/" transitionTypes={BACK}>
+              <Logo className="brand-mark" />
               Sunnah Coach
             </Link>
             <Link className="site-header-link" href="/about">
