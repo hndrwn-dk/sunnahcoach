@@ -98,11 +98,69 @@ export function CheckIcon({ className }: IconProps) {
   );
 }
 
-export function ShareIcon({ className }: IconProps) {
+export function ShareNodesIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" />
-      <path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16" />
+      <circle cx="18" cy="5.5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="18.5" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" />
+    </svg>
+  );
+}
+
+export function WhatsAppIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" />
+      <path
+        d="M9.2 8.2c-.4 0-.8.4-.8 1.1 0 2.5 3.1 5.9 6 5.9.8 0 1.3-.5 1.3-1l-.1-.6-1.6-.8-.9.9c-1-.4-2.1-1.5-2.6-2.5l.8-.9-.7-1.8Z"
+        fill="currentColor"
+        strokeWidth={1}
+      />
+    </svg>
+  );
+}
+
+export function TelegramIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M20.5 4.5 3.5 11.2l5.6 1.9 1.9 6 3-3.6 4.6 3.4 1.9-14.4Z" />
+      <path d="m9.1 13.1 8.4-6" />
+    </svg>
+  );
+}
+
+export function XIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4.5 4.5h4l11 15h-4Z" />
+      <path d="m19 4.5-6 6.6M5 19.5l6.1-6.7" />
+    </svg>
+  );
+}
+
+export function FacebookIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M14 21v-7.5h2.6l.4-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.6a19 19 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.1H8.5v3h2.4V21" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+    </svg>
+  );
+}
+
+export function MoreIcon({ className }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={3} className={className}>
+      <path d="M6 12h.01M12 12h.01M18 12h.01" />
     </svg>
   );
 }
