@@ -2,49 +2,55 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #f6f5f1;
+  --bg: #f4f8f4;
   --surface: #ffffff;
-  --surface-pressed: #efeee9;
-  --text: #1c1c1e;
-  --text-secondary: #5d5d63;
-  --text-tertiary: #8a8a90;
-  --hairline: rgba(60, 60, 67, 0.16);
-  --accent: #1f6b45;
-  --accent-soft: rgba(31, 107, 69, 0.1);
+  --surface-pressed: #edf4ee;
+  --text: #10231a;
+  --text-secondary: #4f5d55;
+  --text-tertiary: #7b8980;
+  --hairline: rgba(16, 60, 40, 0.12);
+  --accent: #1b7a4b;
+  --accent-strong: #14613b;
+  --accent-soft: rgba(27, 122, 75, 0.1);
   --on-accent: #ffffff;
-  --chrome: rgba(246, 245, 241, 0.72);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --chrome: rgba(244, 248, 244, 0.62);
+  --wash: rgba(27, 122, 75, 0.11);
+  --shadow-card: 0 1px 2px rgba(16, 60, 40, 0.05), 0 8px 28px rgba(16, 60, 40, 0.07);
+  --shadow-raised: 0 2px 4px rgba(16, 60, 40, 0.06), 0 14px 36px rgba(16, 60, 40, 0.12);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
   --space-5: 4rem;
-  --radius: 1rem;
-  --radius-sm: 0.625rem;
-  --column: 42rem;
+  --radius: 1.25rem;
+  --radius-sm: 0.75rem;
+  --column: 44rem;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --track: rgba(118, 118, 128, 0.12);
+  --track: rgba(27, 122, 75, 0.08);
   --press: 160ms;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e100f;
-    --surface: #1a1d1b;
-    --surface-pressed: #232724;
-    --text: #f2f2ee;
-    --text-secondary: #a9aca8;
-    --text-tertiary: #7c807c;
-    --hairline: rgba(255, 255, 255, 0.12);
-    --accent: #74cf9c;
-    --accent-soft: rgba(116, 207, 156, 0.14);
-    --on-accent: #0e100f;
-    --chrome: rgba(14, 16, 15, 0.7);
-    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.04);
-    --track: rgba(118, 118, 128, 0.24);
+    --bg: #0b130f;
+    --surface: #131c17;
+    --surface-pressed: #1a2620;
+    --text: #eef4ef;
+    --text-secondary: #a5b3aa;
+    --text-tertiary: #76847b;
+    --hairline: rgba(160, 220, 190, 0.14);
+    --accent: #6fd19b;
+    --accent-strong: #8adcb0;
+    --accent-soft: rgba(111, 209, 155, 0.14);
+    --on-accent: #06130c;
+    --chrome: rgba(11, 19, 15, 0.62);
+    --wash: rgba(111, 209, 155, 0.09);
+    --shadow-card: 0 0 0 1px rgba(160, 220, 190, 0.08);
+    --shadow-raised: 0 0 0 1px rgba(160, 220, 190, 0.14);
+    --track: rgba(111, 209, 155, 0.1);
   }
 }
 
@@ -1090,5 +1096,495 @@ html:not([data-settled]) .page > .section-nav {
   .section-nav {
     box-shadow: none;
     border: 1px solid var(--hairline);
+  }
+}
+
+/* ============================================================== 2026 theme */
+/* Illustrated backdrop, serif titles, icon rows and pill controls. These rules
+   come last so they refine the structural styles above. */
+
+body {
+  position: relative;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 34rem;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--accent);
+  background:
+    radial-gradient(60rem 26rem at 78% 30%, var(--wash), transparent 70%),
+    linear-gradient(180deg, var(--wash), transparent 80%);
+}
+
+.backdrop svg {
+  position: absolute;
+  top: 1.5rem;
+  right: max(-2rem, calc(50% - 30rem));
+  width: min(40rem, 118vw);
+  height: auto;
+  /* Fade the scene out at its sides and base so it has no visible edge. */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent),
+    linear-gradient(#000 72%, transparent 96%);
+  mask-composite: intersect;
+}
+
+/* Titles in the display serif */
+h1 {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.display {
+  font-size: clamp(2.75rem, 10vw, 4rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.lead {
+  max-width: 32rem;
+}
+
+/* Header: logo mark, no dividing line */
+.site-header {
+  border-bottom: 0;
+}
+
+/* A soft lower edge instead of a line, so the header melts into the page. */
+.site-header {
+  padding-bottom: 0.75rem;
+  margin-bottom: -0.75rem;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+.brand {
+  gap: 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--accent);
+}
+
+/* Footer note as a tinted card */
+.site-footer {
+  border-top: 0;
+  padding-bottom: var(--space-4);
+}
+
+.site-footer-card {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) 1.25rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text-secondary);
+}
+
+.site-footer-card p {
+  margin: 0;
+}
+
+.site-footer-icon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.125rem;
+  color: var(--accent);
+}
+
+.site-footer a {
+  gap: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Home tiles */
+.persona-card {
+  position: relative;
+  border-radius: 1.5rem;
+}
+
+.persona-icon,
+.hero-icon,
+.empty-icon {
+  border-radius: 50%;
+}
+
+.persona-check {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  animation: pop 320ms var(--ease-out) both;
+}
+
+.persona-check svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (min-width: 45rem) {
+  .persona-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+  }
+
+  .persona-icon svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Persona switcher: the current choice is filled */
+.segmented {
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.segmented a {
+  min-height: 42px;
+  border-radius: 999px;
+}
+
+.segmented a[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 8px rgba(27, 122, 75, 0.3);
+}
+
+.hero-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.hero-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Section shortcuts with icons */
+.section-nav {
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 0;
+  background: var(--surface);
+  backdrop-filter: none;
+  box-shadow: var(--shadow-raised);
+}
+
+.section-nav a {
+  gap: 0.4375rem;
+  min-height: 42px;
+  padding: 0 1rem;
+  font-weight: 600;
+}
+
+.section-nav svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (max-width: 30rem) {
+  .section-nav a {
+    padding: 0 0.875rem;
+  }
+
+  .section-nav svg {
+    display: none;
+  }
+
+  .row {
+    gap: 0.75rem;
+    padding-left: 0.875rem;
+  }
+
+  .row-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .row-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .row-go {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+}
+
+.section-title svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--accent);
+}
+
+/* Practice rows: one card each, with the group's icon */
+.group {
+  display: grid;
+  gap: 0.625rem;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.group > li + li .row-text {
+  border-top: 0;
+}
+
+.row {
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 0.875rem 0.875rem 1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.row-text {
+  padding: 0;
+}
+
+.row-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.row-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+.row .chevron {
+  margin: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--accent);
+}
+
+.row-title {
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.stop {
+  padding-left: 1.75rem;
+}
+
+.stop::after {
+  background: var(--accent);
+  opacity: 0.35;
+}
+
+.empty {
+  border-radius: 1.5rem;
+}
+
+/* Practice page: pill controls */
+.back {
+  min-height: 40px;
+  margin-left: 0;
+  padding: 0 1rem 0 0.625rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 550;
+}
+
+.back-icon {
+  color: var(--accent);
+}
+
+.position {
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+  font-weight: 550;
+}
+
+.practice-top {
+  margin-bottom: var(--space-3);
+}
+
+.practice-top + h1 {
+  font-size: clamp(2.5rem, 9vw, 3.5rem);
+}
+
+.hadith {
+  margin-top: var(--space-4);
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+}
+
+.hadith + .hadith {
+  margin-top: var(--space-2);
+}
+
+.hadith-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hadith > .arabic {
+  text-align: center;
+  font-size: 1.625rem;
+  line-height: 2.2;
+}
+
+.hadith details {
+  background: var(--accent-soft);
+}
+
+.hadith-meta .source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hadith-meta .source svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+.hadith-meta .grade {
+  padding: 0.25rem 0.75rem;
+}
+
+.hadith-meta a {
+  gap: 0.375rem;
+}
+
+.hadith-meta a svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.pager-link {
+  min-height: 4.25rem;
+  padding: 0.75rem 1.125rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.pager-link .chevron {
+  color: var(--accent);
+}
+
+.pager-label {
+  color: var(--accent);
+  font-weight: 550;
+}
+
+.pager-next {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 20px rgba(27, 122, 75, 0.28);
+}
+
+.pager-next .pager-label,
+.pager-next .chevron {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.pager-next:active {
+  background: var(--accent-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pager-next:hover {
+    background: var(--accent-strong);
+  }
+
+  .row:hover .row-go {
+    background: var(--accent);
+  }
+
+  .row:hover .row-go .chevron {
+    color: var(--on-accent);
+    transform: none;
+  }
+}
+
+.row-go {
+  transition: background-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-check {
+    animation-name: fade-in;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .row,
+  .position {
+    box-shadow: none;
+    border: 1px solid var(--hairline);
+  }
+
+  .backdrop {
+    display: none;
   }
 }

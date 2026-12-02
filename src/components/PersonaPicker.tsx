@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { Persona } from "@/lib/content";
 import { readPersona, writePersona } from "@/lib/persona-store";
-import { ChevronRight, PersonaIcon } from "./Icon";
+import { CheckIcon, ChevronRight, PersonaIcon } from "./Icon";
 import { FORWARD } from "./PageTransition";
 
 const subscribe = () => () => {};
@@ -34,6 +34,11 @@ export function PersonaPicker({ personas }: { personas: PersonaChoice[] }) {
               onClick={() => writePersona(p.id)}
               data-current={current || undefined}
             >
+              {current && (
+                <span className="persona-check">
+                  <CheckIcon />
+                </span>
+              )}
               <span className="persona-icon">
                 <PersonaIcon id={p.id} />
               </span>
