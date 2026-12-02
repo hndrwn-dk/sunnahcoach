@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Living by the sunnah at every stage of life, with the hadith behind each practice.",
     start_url: "/",
     display: "standalone",
-    theme_color: "#1f6b45",
-    background_color: "#fbfaf7",
+    theme_color: "#1b7a4b",
+    background_color: "#f4f8f4",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
