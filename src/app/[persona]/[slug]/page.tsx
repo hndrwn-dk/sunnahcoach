@@ -67,29 +67,36 @@ export default async function PracticePage({ params }: PageProps<"/[persona]/[sl
           <HadithCard key={h.urn} hadith={h} />
         ))}
         {near && (near.previous || near.next) && (
-          <nav className="pager" aria-label="More practices">
+          <nav className="reader-bar" aria-label="More practices">
             {near.previous ? (
-              <Link className="pager-link" href={`/${id}/${near.previous.practice.slug}`} transitionTypes={BACK}>
-                <ChevronLeft className="chevron" />
-                <span>
-                  <span className="pager-label">Previous</span>
-                  <span className="pager-title">{near.previous.practice.title}</span>
-                </span>
+              <Link
+                className="reader-prev"
+                href={`/${id}/${near.previous.practice.slug}`}
+                transitionTypes={BACK}
+                aria-label={`Previous: ${near.previous.practice.title}`}
+              >
+                <ChevronLeft className="reader-icon" />
               </Link>
             ) : (
-              <span />
+              <span className="reader-prev" data-disabled aria-hidden>
+                <ChevronLeft className="reader-icon" />
+              </span>
             )}
-            {near.next && (
-              <Link
-                className="pager-link pager-next"
-                href={`/${id}/${near.next.practice.slug}`}
-                transitionTypes={FORWARD}
-              >
-                <span>
-                  <span className="pager-label">Next</span>
-                  <span className="pager-title">{near.next.practice.title}</span>
+            {near.next ? (
+              <Link className="reader-next" href={`/${id}/${near.next.practice.slug}`} transitionTypes={FORWARD}>
+                <span className="reader-text">
+                  <span className="reader-label">Next</span>
+                  <span className="reader-title">{near.next.practice.title}</span>
                 </span>
-                <ChevronRight className="chevron" />
+                <ChevronRight className="reader-icon" />
+              </Link>
+            ) : (
+              <Link className="reader-next" href={`/${id}`} transitionTypes={BACK}>
+                <span className="reader-text">
+                  <span className="reader-label">You have reached the end</span>
+                  <span className="reader-title">Back to all practices</span>
+                </span>
+                <ChevronRight className="reader-icon" />
               </Link>
             )}
           </nav>

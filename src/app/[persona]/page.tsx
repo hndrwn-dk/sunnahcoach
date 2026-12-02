@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookIcon, PersonaIcon } from "@/components/Icon";
+import { BookIcon } from "@/components/Icon";
 import { NowBadge } from "@/components/NowBadge";
 import { PageTransition } from "@/components/PageTransition";
 import { PersonaSwitcher } from "@/components/PersonaSwitcher";
@@ -99,13 +99,8 @@ export default async function PersonaPage({ params }: PageProps<"/[persona]">) {
       <main className="page">
         <PersonaSwitcher current={id} />
         <header className="hero">
-          <span className="hero-icon">
-            <PersonaIcon id={id} />
-          </span>
-          <div>
-            <h1>{view.persona.title}</h1>
-            <p className="lead">{view.persona.blurb}</p>
-          </div>
+          <h1>{view.persona.title}</h1>
+          <p className="lead">{view.persona.blurb}</p>
         </header>
         {sections.length === 0 ? (
           <div className="empty">

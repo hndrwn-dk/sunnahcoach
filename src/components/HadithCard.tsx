@@ -46,8 +46,9 @@ export function HadithCard({ hadith }: { hadith: Hadith }) {
             {grade}
           </span>
         )}
-        <a href={hadithUrl(hadith)} rel="noopener">
+        <a className="source-link" href={hadithUrl(hadith)} rel="noopener">
           View on sunnah.com
+          <ChevronRight className="source-link-icon" />
         </a>
       </div>
     </article>

@@ -42,10 +42,12 @@ export function PersonaPicker({ personas }: { personas: PersonaChoice[] }) {
                 <span className="persona-blurb">{p.blurb}</span>
               </span>
               <span className="persona-foot">
-                <span>
+                <span className="persona-count">
                   {current ? "Continue" : p.count > 0 ? `${p.count} practices` : "Coming soon"}
                 </span>
-                <ChevronRight className="chevron" />
+                <span className="persona-go">
+                  <ChevronRight className="persona-go-icon" />
+                </span>
               </span>
             </Link>
           </li>

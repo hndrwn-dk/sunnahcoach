@@ -13,16 +13,18 @@
   --accent-soft: rgba(31, 107, 69, 0.1);
   --on-accent: #ffffff;
   --chrome: rgba(246, 245, 241, 0.72);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 0 0 1px rgba(60, 60, 67, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -8px rgba(0, 0, 0, 0.08);
+  --shadow-raised: 0 0 0 1px rgba(60, 60, 67, 0.06), 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 40px -12px rgba(0, 0, 0, 0.16);
+  --glow: rgba(31, 107, 69, 0.07);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
   --space-5: 4rem;
-  --radius: 1rem;
+  --radius: 1.25rem;
   --radius-sm: 0.625rem;
-  --column: 42rem;
+  --column: 44rem;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -43,7 +45,9 @@
     --accent-soft: rgba(116, 207, 156, 0.14);
     --on-accent: #0e100f;
     --chrome: rgba(14, 16, 15, 0.7);
-    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --shadow-raised: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+    --glow: rgba(116, 207, 156, 0.06);
     --track: rgba(118, 118, 128, 0.24);
   }
 }
@@ -69,7 +73,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(52rem 26rem at 50% -8rem, var(--glow), transparent 70%) no-repeat,
+    var(--bg);
   color: var(--text);
   font: 100%/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -91,9 +97,9 @@ h1 {
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   margin-top: var(--space-5);
 }
 
@@ -144,7 +150,9 @@ summary {
 .lead {
   font-size: 1.1875rem;
   line-height: 1.5;
+  letter-spacing: -0.005em;
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 .muted {
@@ -159,6 +167,35 @@ summary {
   background: var(--chrome);
   backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--hairline);
+}
+
+/*
+ * At the top of a page nothing is under the header, so it has no material and no
+ * edge. Both arrive over the first 48px of scroll. Without scroll-driven
+ * animations the header simply keeps its material all the time.
+ */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-material linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 48px;
+  }
+
+  @keyframes header-material {
+    from {
+      background-color: transparent;
+      border-bottom-color: transparent;
+    }
+  }
+}
+
+.brand {
+  gap: 0.5rem;
+}
+
+.brand-mark {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .site-header-inner {
@@ -274,12 +311,10 @@ summary {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .persona-card:hover,
   .row:hover {
     background: var(--surface-pressed);
   }
 
-  .persona-card:hover .chevron,
   .row:hover .chevron {
     transform: translateX(2px);
   }
@@ -292,22 +327,22 @@ summary {
 /* --------------------------------------------------------------- home page */
 
 .kicker {
-  margin: 0 0 var(--space-1);
-  font-size: 0.8125rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
 .display {
-  font-size: clamp(2.5rem, 9vw, 3.75rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.75rem, 11vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
 }
 
-.page-home .lead {
-  max-width: 34rem;
+.home-hero .lead {
+  max-width: 33rem;
+  font-size: clamp(1.1875rem, 2.4vw, 1.3125rem);
 }
 
 .persona-grid {
@@ -318,36 +353,30 @@ summary {
   padding: 0;
 }
 
-/* Phone: icon beside the text, with a footer row. Wider: three tall tiles. */
+/* Phone: icon beside the text. Wider: three tall tiles that lift under the pointer. */
 .persona-card {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: var(--space-2);
+  gap: 0.25rem var(--space-2);
   align-items: center;
   height: 100%;
-  padding: 1.25rem 1.25rem 0.75rem;
+  padding: 1.125rem 1.125rem 1rem 1.25rem;
   background: var(--surface);
-  border-radius: calc(var(--radius) + 0.25rem);
+  border-radius: var(--radius);
   box-shadow: var(--shadow-card);
   color: inherit;
   text-decoration: none;
 }
 
-.persona-card[data-current] {
-  box-shadow:
-    0 0 0 2px var(--accent),
-    var(--shadow-card);
-}
-
 .persona-icon,
-.hero-icon,
 .empty-icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.875rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -358,10 +387,10 @@ summary {
 
 .persona-title {
   display: block;
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .persona-blurb {
@@ -370,48 +399,209 @@ summary {
   color: var(--text-secondary);
   font-size: 0.9375rem;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .persona-foot {
-  grid-column: 1 / -1;
+  grid-column: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.625rem;
-  border-top: 1px solid var(--hairline);
-  color: var(--text-secondary);
+  margin-top: 0.375rem;
+  color: var(--text-tertiary);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 550;
 }
 
-.persona-card[data-current] .persona-foot,
-.persona-card[data-current] .chevron {
+/* The arrow is the card's affordance: a round control that fills when the card is the way forward. */
+.persona-go {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--text-secondary);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.persona-go-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* The remembered persona is the obvious next tap. */
+.persona-card[data-current] {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    var(--shadow-card);
+}
+
+.persona-card[data-current] .persona-count {
   color: var(--accent);
+  font-weight: 650;
+}
+
+.persona-card[data-current] .persona-go {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.persona-card[data-current] .persona-icon {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 @media (min-width: 45rem) {
   .persona-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
   }
 
   .persona-card {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr auto;
     align-items: start;
-    min-height: 16rem;
-    padding-top: 1.5rem;
+    gap: 0;
+    min-height: 17rem;
+    padding: 1.5rem 1.25rem 1.25rem 1.5rem;
+    transition:
+      transform 260ms var(--ease-out),
+      box-shadow 260ms var(--ease-out),
+      background-color var(--press) ease;
   }
 
   .persona-icon {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 1rem;
+    width: 3.75rem;
+    height: 3.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .persona-icon svg {
     width: 1.75rem;
     height: 1.75rem;
   }
+
+  .persona-title {
+    font-size: 1.375rem;
+  }
+
+  .persona-foot {
+    grid-column: 1;
+    margin-top: 1.25rem;
+  }
+
+  .persona-go {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .persona-card:hover {
+    background: var(--surface);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .persona-card[data-current]:hover {
+    box-shadow:
+      0 0 0 1.5px var(--accent),
+      var(--shadow-raised);
+  }
+
+  .persona-card:hover .persona-go {
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: translateX(2px);
+  }
+}
+
+/* The shape of a day: eight stops on one line, the current one filled. */
+.home-day {
+  margin-top: var(--space-5);
+}
+
+.home-day h2 {
+  margin: 0 0 0.375rem;
+  font-size: 1.375rem;
+}
+
+.home-day .muted {
+  max-width: 30rem;
+  margin-bottom: var(--space-3);
+}
+
+/* Phone: two rows of four, so every stop is visible without scrolling. Wider: one line of eight. */
+.day-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 1.5rem;
+  margin: 0;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.day-strip li:nth-child(4n + 1)::before {
+  display: none;
+}
+
+@media (min-width: 45rem) {
+  .day-strip {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .day-strip li:nth-child(4n + 1)::before {
+    display: block;
+  }
+
+  .day-strip li:first-child::before {
+    display: none;
+  }
+}
+
+.day-strip li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+/* The line runs from the centre of each dot to the centre of the next. */
+.day-strip li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.4375rem - 1px);
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--hairline);
+}
+
+.day-dot {
+  position: relative;
+  z-index: 1;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.day-strip li[data-now] {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.day-strip li[data-now] .day-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
 }
 
 /* ------------------------------------------------------------ persona page */
@@ -419,7 +609,7 @@ summary {
 /* Persona switcher: a segmented control */
 .segmented {
   display: flex;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   padding: 2px;
   border-radius: 0.6875rem;
   background: var(--track);
@@ -453,16 +643,19 @@ summary {
   transform: scale(0.97);
 }
 
-.hero-icon {
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: var(--space-3);
-  border-radius: 1rem;
+@media (min-width: 45rem) {
+  .segmented {
+    width: fit-content;
+  }
+
+  .segmented a {
+    min-width: 6.5rem;
+    min-height: 36px;
+  }
 }
 
-.hero-icon svg {
-  width: 1.75rem;
-  height: 1.75rem;
+.hero .lead {
+  margin-bottom: 0;
 }
 
 /* Section shortcuts: a capsule that floats under the header while you scroll */
@@ -519,12 +712,10 @@ summary {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin: 0 0 var(--space-1) 1.25rem;
-  font-size: 0.8125rem;
+  margin: 0 0 0.625rem 1.25rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 /* The day as a line from waking to sleep, one stop per part of the day */
@@ -709,60 +900,103 @@ summary {
   font-variant-numeric: tabular-nums;
 }
 
-/* Previous / next practice */
-.pager {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: var(--space-4);
+/*
+ * Previous / next: one floating capsule that stays within reach at the bottom of
+ * the screen while reading, with the page scrolling underneath it.
+ */
+.reader-bar {
+  position: sticky;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  max-width: 26rem;
+  margin: var(--space-4) auto 0;
+  padding: 0.3125rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--chrome);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-raised);
 }
 
-.pager-link {
+.reader-prev,
+.reader-next {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-  min-width: 0;
-  padding: 0.875rem 0.875rem;
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  color: inherit;
+  min-height: 48px;
+  border-radius: 999px;
+  color: var(--text);
   text-decoration: none;
   transition:
     transform var(--press) var(--ease-out),
     background-color var(--press) ease;
 }
 
-.pager-link > span {
+.reader-prev {
+  flex: none;
+  justify-content: center;
+  width: 48px;
+  background: var(--track);
+}
+
+.reader-prev[data-disabled] {
+  opacity: 0.35;
+}
+
+.reader-next {
+  flex: 1;
+  min-width: 0;
+  gap: 0.5rem;
+  padding: 0 0.875rem 0 1.125rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.reader-text {
   flex: 1;
   min-width: 0;
 }
 
-.pager-next {
-  text-align: right;
-}
-
-.pager-label {
+.reader-label {
   display: block;
-  color: var(--text-tertiary);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.2;
+  opacity: 0.8;
 }
 
-.pager-title {
+.reader-title {
   display: block;
-  font-weight: 600;
-  line-height: 1.3;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.pager-link:active {
-  transform: scale(0.98);
-  background: var(--surface-pressed);
+.reader-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+a.reader-prev:active,
+.reader-next:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .pager-link:hover {
+  a.reader-prev:hover {
     background: var(--surface-pressed);
+  }
+
+  .reader-next:hover {
+    filter: brightness(1.08);
   }
 }
 
@@ -771,12 +1005,11 @@ summary {
 }
 
 .eyebrow {
-  margin: var(--space-4) 0 var(--space-2);
-  font-size: 0.8125rem;
+  margin: var(--space-4) 0 0.75rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+  letter-spacing: 0;
+  color: var(--text-secondary);
 }
 
 /* Hadith */
@@ -787,14 +1020,20 @@ summary {
   box-shadow: var(--shadow-card);
 }
 
+@media (min-width: 45rem) {
+  .hadith {
+    padding: 2.25rem 2.5rem 1.5rem;
+  }
+}
+
 .hadith + .hadith {
   margin-top: var(--space-2);
 }
 
 .arabic {
   font-family: var(--font-arabic), var(--font-arabic-fallback), serif;
-  font-size: 1.5rem;
-  line-height: 2.1;
+  font-size: clamp(1.5rem, 4.4vw, 1.875rem);
+  line-height: 2.15;
   direction: rtl;
   text-align: right;
   margin: 0 0 var(--space-2);
@@ -863,8 +1102,12 @@ summary {
 }
 
 .english {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .english p:last-child {
@@ -877,8 +1120,6 @@ summary {
   gap: 0.25rem var(--space-2);
   align-items: center;
   margin-top: var(--space-3);
-  padding-top: var(--space-1);
-  border-top: 1px solid var(--hairline);
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
@@ -896,12 +1137,28 @@ summary {
   font-weight: 600;
 }
 
-.hadith-meta a {
+.hadith-meta .source-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  gap: 0.125rem;
+  min-height: 40px;
   margin-left: auto;
-  font-weight: 500;
+  padding: 0 0.5rem 0 0.875rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.source-link-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.hadith-meta .source-link:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 /* ----------------------------------------------------------------- drafts */
@@ -959,7 +1216,8 @@ html:not([data-settled]) .page > .persona-grid {
 }
 
 /* The floating shortcuts must not be transformed, or they stop sticking. */
-html:not([data-settled]) .page > .section-nav {
+html:not([data-settled]) .page > .section-nav,
+html:not([data-settled]) .page > .reader-bar {
   animation-name: fade-in;
 }
 
@@ -1043,9 +1301,14 @@ html:not([data-settled]) .page > .section-nav {
   }
 
   .segmented a:active,
-  .pager-link:active {
+  a.reader-prev:active,
+  .reader-next:active,
+  .hadith-meta .source-link:active,
+  .persona-card:hover,
+  .persona-card:hover .persona-go {
     transform: none;
   }
+
 
   .button:active,
   .pill:active,
@@ -1060,7 +1323,6 @@ html:not([data-settled]) .page > .section-nav {
     transition: none;
   }
 
-  .persona-card:hover .chevron,
   .row:hover .chevron {
     transform: none;
   }
@@ -1070,9 +1332,11 @@ html:not([data-settled]) .page > .section-nav {
 
 @media (prefers-reduced-transparency: reduce) {
   .site-header,
-  .section-nav {
+  .section-nav,
+  .reader-bar {
     background: var(--bg);
     backdrop-filter: none;
+    animation: none;
   }
 }
 
@@ -1086,7 +1350,7 @@ html:not([data-settled]) .page > .section-nav {
   .group,
   .hadith,
   .empty,
-  .pager-link,
+  .reader-bar,
   .section-nav {
     box-shadow: none;
     border: 1px solid var(--hairline);

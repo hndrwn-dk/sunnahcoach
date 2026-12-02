@@ -50,7 +50,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <DraftBanner />
         <header className="site-header">
           <div className="site-header-inner">
-            <Link href="/" transitionTypes={BACK}>
+            <Link className="brand" href="/" transitionTypes={BACK}>
+              <svg className="brand-mark" viewBox="0 0 24 24" aria-hidden>
+                <mask id="brand-crescent">
+                  <rect width="24" height="24" fill="#fff" />
+                  <circle cx="14.1" cy="10.4" r="6" fill="#000" />
+                </mask>
+                <rect width="24" height="24" rx="6.5" fill="var(--accent)" />
+                <circle cx="12" cy="12" r="7" fill="var(--on-accent)" mask="url(#brand-crescent)" />
+              </svg>
               Sunnah Coach
             </Link>
             <Link className="site-header-link" href="/about">
