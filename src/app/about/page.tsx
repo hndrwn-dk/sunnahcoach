@@ -61,7 +61,13 @@ export default function AboutPage() {
           <p>Content review is in progress.</p>
         )}
 
-        <h2>Not a source of rulings</h2>
+        <h2>Your daily ticks</h2>
+      <p>
+        When you mark a practice as done, that is saved in your own browser on this device only. It is not sent to us
+        or to anyone else, and there are no accounts. Clearing your browser data removes it.
+      </p>
+
+      <h2>Not a source of rulings</h2>
         <p>
           Sunnah Coach gathers practices and the hadith behind them. It does not issue religious rulings (fatwa), and a
           single hadith is not the final word on any legal question. For a ruling, ask a qualified scholar.
