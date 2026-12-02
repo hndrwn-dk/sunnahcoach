@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Glyph } from "./Icon";
 
 export interface SectionLink {
   id: string;
@@ -32,6 +33,7 @@ export function SectionNav({ sections }: { sections: SectionLink[] }) {
     <nav className="section-nav" aria-label="Sections">
       {sections.map((s) => (
         <a key={s.id} href={`#${s.id}`} aria-current={s.id === active ? "true" : undefined}>
+          <Glyph id={s.id} />
           {s.label}
         </a>
       ))}
