@@ -11,5 +11,5 @@ hadith:
   - urn: 2300140
     ref: "adab:13"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

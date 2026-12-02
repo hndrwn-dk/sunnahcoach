@@ -11,5 +11,5 @@ hadith:
   - urn: 101420
     ref: "bukhari:142"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

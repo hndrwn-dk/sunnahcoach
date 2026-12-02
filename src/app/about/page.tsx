@@ -1,10 +1,11 @@
 import { PageTransition } from "@/components/PageTransition";
 import type { Metadata } from "next";
-import { getMeta, visiblePractices } from "@/lib/site";
+import { CORRECTIONS_EMAIL, CORRECTIONS_HREF } from "@/components/SiteFooter";
+import { getMeta } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About and sources",
-  description: "Where the hadith on Sunnah Coach come from, how grades are shown, and who reviews the content.",
+  description: "Where the hadith on Sunnah Coach come from, how grades are shown, and how to report a mistake.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,13 +18,6 @@ function formatDate(iso: string): string {
 
 export default function AboutPage() {
   const meta = getMeta();
-  const reviewers = [
-    ...new Set(
-      visiblePractices()
-        .filter((p) => p.status === "published" && p.reviewedBy)
-        .map((p) => p.reviewedBy!),
-    ),
-  ].sort();
 
   return (
     <PageTransition>
@@ -54,12 +48,15 @@ export default function AboutPage() {
           Sahih Muslim count as sahih. The grade label from the source is shown with each hadith, as written there.
         </p>
 
-        <h2>Review</h2>
-        {reviewers.length > 0 ? (
-          <p>The practices and their summaries were reviewed by {reviewers.join(", ")}.</p>
-        ) : (
-          <p>Content review is in progress.</p>
-        )}
+        <h2>Mistakes and corrections</h2>
+        <p>
+          The hadith texts and grades come from sunnah.com. The short summaries are written by Sunnah Coach and have not
+          been reviewed by a qualified scholar.
+        </p>
+        <p>
+          Whatever is correct here is from Allah, and any mistake is from us. If you find one, please tell us at{" "}
+          <a href={CORRECTIONS_HREF}>{CORRECTIONS_EMAIL}</a> so we can correct it.
+        </p>
 
         <h2>Your daily ticks</h2>
       <p>

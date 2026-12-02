@@ -9,5 +9,5 @@ hadith:
   - urn: 120260
     ref: "bukhari:2110"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

@@ -2,7 +2,13 @@ import Link from "next/link";
 import { Glyph } from "./Icon";
 
 export const FOOTER_NOTE =
-  "Sunnah Coach is independent and not affiliated with sunnah.com. It does not issue religious rulings.";
+  "Sunnah Coach is an independent educational project, not affiliated with or endorsed by sunnah.com. " +
+  "Hadith texts and grades come from sunnah.com. The summaries are our own and may contain mistakes. " +
+  "This site does not issue religious rulings (fatwa). For a ruling, ask a qualified scholar.";
+
+/** Where readers report a mistake. */
+export const CORRECTIONS_EMAIL = "support@tursinalabs.com";
+export const CORRECTIONS_HREF = `mailto:${CORRECTIONS_EMAIL}?subject=${encodeURIComponent("Sunnah Coach correction")}`;
 
 /** Other apps from the same maker, on Google Play. */
 const APPS = [
@@ -26,7 +32,9 @@ export function SiteFooter() {
         <div className="footer-brand">
           <p className="footer-kicker">Tursina Labs</p>
           <p className="footer-name">Sunnah Coach</p>
-          <p className="footer-text">{FOOTER_NOTE}</p>
+          <p className="footer-text">
+            {FOOTER_NOTE} Found a mistake? <a href={CORRECTIONS_HREF}>Tell us</a>.
+          </p>
         </div>
 
         <nav aria-label="Apps on Google Play">

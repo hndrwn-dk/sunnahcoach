@@ -9,5 +9,5 @@ hadith:
   - urn: 737830
     ref: "tirmidhi:3895"
 status: published
-reviewedBy: "a qualified reviewer"
+reviewedBy: "Tursina Labs (editorial check, not a scholarly review)"
 ---

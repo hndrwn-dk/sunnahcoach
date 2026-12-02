@@ -1,6 +1,6 @@
 # Content review
 
-Every practice on Sunnah Coach is drafted first and published only after a qualified reviewer has checked it. This document is for that reviewer.
+Practices on Sunnah Coach are drafted and then checked editorially against their hadith by Tursina Labs. They have not been reviewed by a qualified scholar, and the About page says so. This document is for anyone checking a practice.
 
 ## What to check
 
@@ -103,7 +103,7 @@ These were in the planned coverage but no sahih or hasan hadith in the data clea
 ## Publishing a practice
 
 1. Open the practice file in `content/practices/`.
-2. Set `status: published` and `reviewedBy: <reviewer's name>`, or `"a qualified reviewer"` when the reviewer prefers not to be named. A practice with `status: reviewed` also needs `reviewedBy`, but is not shown on the live site.
+2. Set `status: published` and `reviewedBy` to who checked it and in what capacity, for example `"Tursina Labs (editorial check, not a scholarly review)"`. Never write a value that implies a scholarly review that did not happen. A practice with `status: reviewed` also needs `reviewedBy`, but is not shown on the live site.
 3. Run `pnpm pipeline sync` and `pnpm test`, commit, and open a pull request.
 
-Only published practices appear on sunnahcoach.com. The About page lists the names given in `reviewedBy`.
+Only published practices appear on sunnahcoach.com. `reviewedBy` is a record in the repository and is not shown on the site.
