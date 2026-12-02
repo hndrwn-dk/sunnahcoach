@@ -1588,3 +1588,166 @@ h1 {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------ daily ticks */
+
+.today {
+  margin-top: var(--space-3);
+  padding: 1.125rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.today-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.today-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.today-streak {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  animation: fade-in 300ms ease both;
+}
+
+.today-count {
+  margin: 0.25rem 0 0.625rem;
+  font-size: 1.0625rem;
+}
+
+.today-count strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.today-bar {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.today-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out);
+}
+
+.today-note {
+  margin: 0.625rem 0 0;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+}
+
+.today + .section-nav {
+  margin-top: var(--space-3);
+}
+
+/* The tick-off button on a practice page */
+.done-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: var(--space-3);
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.done-button:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.done-ring {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.done-ring svg {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.done-button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.done-button[aria-pressed="true"] .done-ring svg {
+  opacity: 1;
+  transform: none;
+}
+
+.row-done {
+  background: var(--accent);
+}
+
+.row .row-done .chevron {
+  color: var(--on-accent);
+}
+
+@media (max-width: 30rem) {
+  .row .row-done {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-button:active {
+    transform: none;
+  }
+
+  .done-ring svg,
+  .today-bar span {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .today {
+    box-shadow: none;
+    border: 1px solid var(--hairline);
+  }
+}

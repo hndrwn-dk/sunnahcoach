@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TodaySummary } from "@/components/Daily";
 import { BookIcon, Glyph, PersonaIcon } from "@/components/Icon";
 import { NowBadge } from "@/components/NowBadge";
 import { PageTransition } from "@/components/PageTransition";
 import { PersonaSwitcher } from "@/components/PersonaSwitcher";
 import { PracticeList } from "@/components/PracticeList";
 import { SectionNav } from "@/components/SectionNav";
-import { getPersonaView, type PracticeView } from "@/lib/site";
+import { getPersonaView, personaSequence, type PracticeView } from "@/lib/site";
 import { LABELS, PERSONAS, type PersonaId, type TimeId } from "@/lib/vocab";
 
 export const dynamicParams = false;
@@ -127,6 +128,7 @@ export default async function PersonaPage({ params }: PageProps<"/[persona]">) {
           </div>
         ) : (
           <>
+            <TodaySummary slugs={personaSequence(id).map((p) => p.practice.slug)} />
             {sections.length > 1 && <SectionNav sections={sections.map(({ id, label }) => ({ id, label }))} />}
             {day.length > 0 && <Day persona={id} groups={day} />}
             {relationships.length > 0 && (

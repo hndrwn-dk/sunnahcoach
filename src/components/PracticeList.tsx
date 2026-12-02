@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { PracticeView } from "@/lib/site";
 import type { PersonaId } from "@/lib/vocab";
 import { StatusBadge } from "./DraftBanner";
-import { ChevronRight, Glyph } from "./Icon";
+import { RowStatus } from "./Daily";
+import { Glyph } from "./Icon";
 import { FORWARD } from "./PageTransition";
 
 export function PracticeList({
@@ -30,9 +31,7 @@ export function PracticeList({
               </span>
               <span className="row-sub">{summary}</span>
             </span>
-            <span className="row-go">
-              <ChevronRight className="chevron" />
-            </span>
+            <RowStatus slug={practice.slug} />
           </Link>
         </li>
       ))}

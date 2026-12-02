@@ -16,7 +16,7 @@
   - Draft content leaking to production (`SHOW_DRAFTS`), sitemap and robots.
   - Secrets: the sunnah.com API key (`SUNNAH_API_KEY`) must never be in the repo, logs, error messages, issue bodies, the build output or client code. It is sent only in the `X-API-Key` header from `pipeline/api.ts`.
   - The refresh workflow: secret scope (only the check step gets it), shell handling of API-derived text in issue bodies.
-- **Sensitive data handled:** none from visitors. Secret: sunnah.com API key, only as the GitHub Actions secret `SUNNAH_API_KEY` used by the scheduled refresh check.
+- **Sensitive data handled:** none from visitors. Two values are kept in the visitor's own localStorage and never sent anywhere: the chosen persona (`sunnahcoach.persona`) and daily ticks (`sunnahcoach.progress`, practice slugs per date, parsed defensively in `src/lib/progress.ts`). Secret: sunnah.com API key, only as the GitHub Actions secret `SUNNAH_API_KEY` used by the scheduled refresh check.
 - **Private dependencies not in this repo:** none
 - **Exclude paths:** .next/, node_modules/, .data/, data/ (generated), .superpowers/, .omc/
 - **Test command:** pnpm test
