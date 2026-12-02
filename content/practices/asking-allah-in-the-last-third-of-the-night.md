@@ -8,5 +8,6 @@ situations: []
 hadith:
   - urn: 110310
     ref: "bukhari:1145"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

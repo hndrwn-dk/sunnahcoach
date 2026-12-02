@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 107730
     ref: "bukhari:887"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

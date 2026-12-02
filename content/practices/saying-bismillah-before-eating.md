@@ -10,5 +10,6 @@ personaSummary:
 hadith:
   - urn: 1333890
     ref: "ibnmajah:3264"
-status: draft
+status: published
+reviewedBy: "a qualified reviewer"
 ---

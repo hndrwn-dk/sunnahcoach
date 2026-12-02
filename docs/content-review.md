@@ -25,11 +25,11 @@ Each practice page is at `/<persona>/<practice>`, for example `/child/telling-th
 | Practice | Personas | Tags | Hadith | Status |
 | --- | --- | --- | --- | --- |
 | `a-kind-word` | spouse, parent | family, society | bukhari:2989 | published |
-| `asking-allah-in-the-last-third-of-the-night` | spouse, parent | wake, allah | bukhari:1145 | draft |
-| `asking-allahs-guidance-in-a-decision` | spouse, parent | allah | bukhari:6382 | draft |
+| `asking-allah-in-the-last-third-of-the-night` | spouse, parent | wake, allah | bukhari:1145 | published |
+| `asking-allahs-guidance-in-a-decision` | spouse, parent | allah | bukhari:6382 | published |
 | `asking-permission-to-enter` | child, parent | home, family, society | bukhari:6245 | published |
 | `best-to-your-family` | spouse | family | tirmidhi:3895 | published |
-| `cleanliness-is-half-of-faith` | child, spouse, parent | wash, self, allah | muslim:223 | draft |
+| `cleanliness-is-half-of-faith` | child, spouse, parent | wash, self, allah | muslim:223 | published |
 | `controlling-anger` | child, spouse, parent | self, angry | bukhari:6114; bukhari:6116; bukhari:6115 | published |
 | `drinking-in-three-breaths` | child, spouse, parent | eat, self | muslim:2028 b | published |
 | `eating-with-the-right-hand` | child, spouse, parent | eat, self | bukhari:5376 | published |
@@ -37,14 +37,14 @@ Each practice page is at `/<persona>/<practice>`, for example `/child/telling-th
 | `entering-the-toilet` | child, spouse, parent | wash, self | bukhari:142 | published |
 | `evening-remembrance` | spouse, parent | evening, allah | tirmidhi:3390 | published |
 | `fairness-between-children` | parent | family | bukhari:2587 | published |
-| `gentleness` | child, spouse, parent | family, society | muslim:2593 | draft |
+| `gentleness` | child, spouse, parent | family, society | muslim:2593 | published |
 | `good-names-for-children` | parent | family, birth | muslim:2132 | published |
 | `helping-at-home` | spouse, parent | home, family | bukhari:676 | published |
-| `helping-someone-in-need` | child, spouse, parent | neighbours, society | bukhari:2442 | draft |
-| `honesty-in-buying-and-selling` | spouse, parent | work, society | bukhari:2110 | draft |
+| `helping-someone-in-need` | child, spouse, parent | neighbours, society | bukhari:2442 | published |
+| `honesty-in-buying-and-selling` | spouse, parent | work, society | bukhari:2110 | published |
 | `honouring-your-parents` | child | family | bukhari:527; bukhari:5971 | published |
 | `keeping-private-matters-private` | spouse | family | muslim:1437 a | published |
-| `keeping-ties-of-kinship` | child, spouse, parent | family | bukhari:5988 | draft |
+| `keeping-ties-of-kinship` | child, spouse, parent | family | bukhari:5988 | published |
 | `kindness-to-animals` | child, parent | society | bukhari:2363 | published |
 | `leaving-home-with-allahs-name` | child, spouse, parent | home, allah | abudawud:5095 | published |
 | `making-your-parents-happy` | child | family | adab:13 | published |
@@ -52,30 +52,30 @@ Each practice page is at `/<persona>/<practice>`, for example `/child/telling-th
 | `mercy-to-the-young-respect-for-elders` | child, spouse, parent | society, family | tirmidhi:1919 | published |
 | `morning-and-evening-remembrance` | child, spouse, parent | morning, evening, allah | tirmidhi:3391; bukhari:6306 | published |
 | `not-criticising-food` | child, spouse, parent | eat, self, family | bukhari:5409 | published |
-| `not-overfilling-the-stomach` | child, spouse, parent | eat, self | tirmidhi:2380 | draft |
+| `not-overfilling-the-stomach` | child, spouse, parent | eat, self | tirmidhi:2380 | published |
 | `overlooking-faults` | spouse | family | bukhari:6066; muslim:1468 b | published |
-| `patience-when-loss-strikes` | spouse, parent | allah, sad, death | muslim:918 b | draft |
-| `paying-workers-promptly` | spouse, parent | work, society | ibnmajah:2443 | draft |
+| `patience-when-loss-strikes` | spouse, parent | allah, sad, death | muslim:918 b | published |
+| `paying-workers-promptly` | spouse, parent | work, society | ibnmajah:2443 | published |
 | `performing-wudu-well` | child, spouse, parent | wash, allah, self | muslim:245 | published |
 | `praising-allah-after-eating` | child, spouse, parent | eat, allah | muslim:2734 a; bukhari:5458 | published |
 | `providing-for-your-family` | spouse, parent | work, family | bukhari:55 | published |
-| `saying-bismillah-before-eating` | child, spouse, parent | eat, allah | ibnmajah:3264 | draft |
-| `seeking-forgiveness` | spouse, parent | evening, allah | tirmidhi:3577 | draft |
-| `seeking-refuge-when-stopping-somewhere` | child, spouse, parent | allah, travelling | muslim:2708 a | draft |
+| `saying-bismillah-before-eating` | child, spouse, parent | eat, allah | ibnmajah:3264 | published |
+| `seeking-forgiveness` | spouse, parent | evening, allah | tirmidhi:3577 | published |
+| `seeking-refuge-when-stopping-somewhere` | child, spouse, parent | allah, travelling | muslim:2708 a | published |
 | `sleeping-on-the-right-side` | child, spouse, parent | sleep, allah | bukhari:247 | published |
 | `spreading-salam` | child, spouse, parent | society, neighbours, family | muslim:54 a | published |
-| `striving-for-what-benefits-you` | spouse, parent | self, sad | muslim:2664 | draft |
+| `striving-for-what-benefits-you` | spouse, parent | self, sad | muslim:2664 | published |
 | `supplicating-for-your-children` | parent | family, allah | adab:32; bukhari:3371 | published |
 | `teaching-children-to-pray` | parent | family, allah | abudawud:495 | published |
 | `telling-the-truth` | child, spouse, parent | self, society | bukhari:6094 | published |
-| `twelve-voluntary-rakahs` | spouse, parent | allah | muslim:728 c | draft |
-| `using-the-siwak` | child, spouse, parent | wash, self | bukhari:887 | draft |
+| `twelve-voluntary-rakahs` | spouse, parent | allah | muslim:728 c | published |
+| `using-the-siwak` | child, spouse, parent | wash, self | bukhari:887 | published |
 | `visiting-and-praying-for-the-sick` | child, spouse, parent | society, family, sick | bukhari:5649; bukhari:5675 | published |
 | `waking-up-with-praise` | child, spouse, parent | wake, allah | bukhari:6312 | published |
 | `wanting-good-for-others` | child, spouse, parent | society, family | bukhari:13 | published |
 | `welcoming-a-newborn` | spouse, parent | family, birth | bukhari:5467 | published |
 | `when-worried-or-sad` | child, spouse, parent | allah, sad, debt | bukhari:6369 | published |
-| `who-greets-first` | child, spouse, parent | society | bukhari:6234 | draft |
+| `who-greets-first` | child, spouse, parent | society | bukhari:6234 | published |
 
 ## Notes for the reviewer
 
@@ -86,7 +86,7 @@ Each practice page is at `/<persona>/<practice>`, for example `/child/telling-th
 
 ## Added from the earlier Sunnah Lifestyle Coach app
 
-Seventeen practices were drafted from that app's daily actions and are waiting for review (status `draft` in the table above). Only the action and its hadith reference were reused; each summary was rewritten from the hadith text in our data, and the app's lists of benefits and rewards were not carried over.
+Seventeen practices were drafted from that app's daily actions and were reviewed and published after the first 35. Only the action and its hadith reference were reused; each summary was rewritten from the hadith text in our data, and the app's lists of benefits and rewards were not carried over.
 
 - Three are filed under what their hadith teaches, not the action the app attached it to: `seeking-refuge-when-stopping-somewhere` (Muslim 2708, was "morning adhkar"), `asking-allahs-guidance-in-a-decision` (Bukhari 6382, was "dua after prayers") and `striving-for-what-benefits-you` (Muslim 2664, was "exercise").
 - One action was dropped: "fulfil contracts" cited Muslim 1623, which is about fairness between children.
