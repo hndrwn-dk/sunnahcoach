@@ -1,9 +1,17 @@
-name: Hadith refresh reminder
+name: Hadith refresh check
 
-# sunnah.com blocks automated downloads of its snapshot (HTTP 403), so the
-# refresh is run by a person (see README). On the 1st and 15th this opens a
-# reminder issue, or comments on the open one, so the data never goes a month
-# without a refresh.
+# On the 1st and 15th, fetch every cited hadith from the sunnah.com API and
+# compare it with data/hadith.json (`pnpm pipeline check-api`). The API rewrites
+# some text, so it is only used to detect changes; data/ is still built from the
+# official snapshot by a person (see "Refreshing the hadith data" in the README).
+#
+# - No drift: nothing happens.
+# - Drift: opens the "Hadith refresh due" issue (or comments on it) listing what changed.
+# - The check itself fails (API down, key missing or rejected): opens the
+#   "Hadith refresh failed" issue (or comments on it) with a link to this run.
+#
+# The key comes from the SUNNAH_API_KEY repository secret and is passed only to
+# the check step. This workflow never runs on pull requests.
 on:
   schedule:
     - cron: "17 3 1,15 * *"
@@ -13,31 +21,79 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: hadith-refresh-check
+  cancel-in-progress: false
+
 jobs:
-  remind:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Open or update the reminder issue
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Compare cited hadith with the sunnah.com API
+        id: check
+        env:
+          SUNNAH_API_KEY: ${{ secrets.SUNNAH_API_KEY }}
+        run: |
+          set +e
+          pnpm --silent pipeline check-api --report "$RUNNER_TEMP/drift-report.md"
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+
+      - name: Open or update the refresh-due issue
+        if: steps.check.outputs.code == '2'
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           snapshot=$(jq -r .snapshotDate data/meta.json)
-          generated=$(jq -r .generatedAt data/meta.json)
-          body=$(cat <<BODY
-          The hadith data is due for its refresh.
-
-          Current data: snapshot ${snapshot}, generated ${generated}.
-
-          1. Download https://sunnah.com/HadithTable.sql.gz in a browser.
-          2. On a branch, run \`pnpm refresh <path to HadithTable.sql.gz>\`.
-          3. If \`data/\` changed, commit it and open a pull request.
-
-          See "Refreshing the hadith data" in the README.
-          BODY
-          )
+          {
+            echo "sunnah.com has changed hadith that our practices cite (check run: $RUN_URL)."
+            echo
+            echo "Current data: snapshot ${snapshot}."
+            echo
+            cat "$RUNNER_TEMP/drift-report.md"
+            echo
+            echo "1. Download https://sunnah.com/HadithTable.sql.gz in a browser."
+            echo "2. On a branch, run \`pnpm refresh <path to HadithTable.sql.gz>\`."
+            echo "3. Review the changes to \`data/\`, fix any practice the sync names, and open a pull request."
+            echo
+            echo 'See "Refreshing the hadith data" in the README.'
+          } > "$RUNNER_TEMP/issue.md"
           title="Hadith refresh due"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Open or update the refresh-failed issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          body="The scheduled hadith refresh check failed: $RUN_URL
+
+          Open the run log to see why. If the API rejected the request (HTTP 401 or 403), check the \`SUNNAH_API_KEY\` repository secret. Until the check runs again, refresh the data by hand (see \"Refreshing the hadith data\" in the README)."
+          title="Hadith refresh failed"
           existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"

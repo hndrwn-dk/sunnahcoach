@@ -1,0 +1,205 @@
+{
+  "count": 6,
+  "missing": [],
+  "data": [
+    {
+      "collection": "bukhari",
+      "bookNumber": "2",
+      "chapterId": "7",
+      "hadithNumber": "13",
+      "hadith": [
+        {
+          "lang": "en",
+          "chapterNumber": "7",
+          "chapterTitle": "To like for one's (Muslim's) brother what one likes for himself is a part of faith",
+          "urn": 120,
+          "body": "<p>\n Narrated Anas:\n<p>\n The Prophet (ﷺ) said, \"None of you will have faith till he wishes for his \n (Muslim) brother what he likes for himself.\"\n<p>",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "Sahih"
+            }
+          ]
+        },
+        {
+          "lang": "ar",
+          "chapterNumber": "7",
+          "chapterTitle": "باب مِنَ الإِيمَانِ أَنْ يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+          "urn": 100130,
+          "body": "حَدَّثَنَا مُسَدَّدٌ، قَالَ حَدَّثَنَا يَحْيَى، عَنْ شُعْبَةَ، عَنْ قَتَادَةَ، عَنْ أَنَسٍ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏\nوَعَنْ حُسَيْنٍ الْمُعَلِّمِ، قَالَ حَدَّثَنَا قَتَادَةُ، عَنْ أَنَسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏ لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ ‏\"‏‏.‏",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "صحيح"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "bukhari",
+      "bookNumber": "42",
+      "chapterId": "9",
+      "hadithNumber": "2363",
+      "hadith": [
+        {
+          "lang": "en",
+          "chapterNumber": "9",
+          "chapterTitle": "The superiority of providing water",
+          "urn": 22150,
+          "body": "<p>\nNarrated Abu Huraira:\n<p>Allah's Messenger (ﷺ) said, \"While a man was walking he felt thirsty and went down a well and drank water \nfrom it. On coming out of it, he saw a dog panting and eating mud because of excessive thirst. The \nman said, 'This (dog) is suffering from the same problem as that of mine. So he (went down the well), \nfilled his shoe with water, caught hold of it with his teeth and climbed up and watered the dog. Allah \nthanked him for his (good) deed and forgave him.\" The people asked, \"O Allah's Messenger! Is there a \nreward for us in serving (the) animals?\" He replied, \"Yes, there is a reward for serving any animate.\"",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "Sahih"
+            }
+          ]
+        },
+        {
+          "lang": "ar",
+          "chapterNumber": "9",
+          "chapterTitle": "باب فَضْلِ سَقْىِ الْمَاءِ",
+          "urn": 122790,
+          "body": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنْ سُمَىٍّ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ بَيْنَا رَجُلٌ يَمْشِي فَاشْتَدَّ عَلَيْهِ الْعَطَشُ، فَنَزَلَ بِئْرًا فَشَرِبَ مِنْهَا، ثُمَّ خَرَجَ فَإِذَا هُوَ بِكَلْبٍ يَلْهَثُ، يَأْكُلُ الثَّرَى مِنَ الْعَطَشِ، فَقَالَ لَقَدْ بَلَغَ هَذَا مِثْلُ الَّذِي بَلَغَ بِي فَمَلأَ خُفَّهُ ثُمَّ أَمْسَكَهُ بِفِيهِ، ثُمَّ رَقِيَ، فَسَقَى الْكَلْبَ فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ ‏\"‏‏.‏ قَالُوا يَا رَسُولَ اللَّهِ، وَإِنَّ لَنَا فِي الْبَهَائِمِ أَجْرًا قَالَ ‏\"‏ فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ ‏\"‏‏.‏ تَابَعَهُ حَمَّادُ بْنُ سَلَمَةَ وَالرَّبِيعُ بْنُ مُسْلِمٍ عَنْ مُحَمَّدِ بْنِ زِيَادٍ‏.‏",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "صحيح"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "muslim",
+      "bookNumber": "1",
+      "chapterId": "22",
+      "hadithNumber": "54 a",
+      "hadith": [
+        {
+          "lang": "en",
+          "chapterNumber": "22",
+          "chapterTitle": "Clarifying that no one will enter paradise but the believers; loving the believers is part of faith and spreading Salam is a means of attaining that",
+          "urn": 200960,
+          "body": "<p>\nAbu Huraira reported: The Messenger of Allah (may peace and blessing be upon him) observed: You shall not enter Paradise so long as you do not affirm belief (in all those things which are the articles of faith) and you will not believe as long as you do not love one another. Should I not direct you to a thing which, if you do, will foster love amongst you: (i. e.) give currency to (the practice of paying salutation to one another by saying) as-salamu alaikum.",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "Sahih"
+            }
+          ]
+        },
+        {
+          "lang": "ar",
+          "chapterNumber": "22",
+          "chapterTitle": "باب بَيَانِ أَنَّهُ لاَ يَدْخُلُ الْجَنَّةَ إِلاَّ الْمُؤْمِنُونَ وَأَنَّ مَحَبَّةَ الْمُؤْمِنِينَ مِنَ الإِيمَانِ وَأَنَّ إِفْشَاءَ السَّلاَمِ سَبَبٌ لِحُصُولِهَا",
+          "urn": 302030,
+          "body": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، وَوَكِيعٌ، عَنِ الأَعْمَشِ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ لاَ تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلاَ تُؤْمِنُوا حَتَّى تَحَابُّوا ‏.‏ أَوَلاَ أَدُلُّكُمْ عَلَى شَىْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ أَفْشُوا السَّلاَمَ بَيْنَكُمْ ‏\"‏ ‏.‏",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "صحيح"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "tirmidhi",
+      "bookNumber": "27",
+      "chapterId": "15",
+      "hadithNumber": "1919",
+      "hadith": [
+        {
+          "lang": "en",
+          "chapterNumber": "15",
+          "chapterTitle": "What Has Been Related About Being Merciful With Boys",
+          "urn": 672220,
+          "body": "Anas bin Malik narrated that:\n\"An older man came to talk to the Prophet, and the people were hesitant to make room for him. The Prophet (ﷺ) said: ;He is not one of us who does not have mercy on our young and does not respect our elders.\"",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "Hasan"
+            }
+          ]
+        },
+        {
+          "lang": "ar",
+          "chapterNumber": "15",
+          "chapterTitle": "باب مَا جَاءَ فِي رَحْمَةِ الصِّبْيَانِ",
+          "urn": 720380,
+          "body": "حَدَّثَنَا مُحَمَّدُ بْنُ مَرْزُوقٍ الْبَصْرِيُّ، حَدَّثَنَا عُبَيْدُ بْنُ وَاقِدٍ، عَنْ زَرْبِيٍّ، قَالَ سَمِعْتُ أَنَسَ بْنَ مَالِكٍ، يَقُولُ جَاءَ شَيْخٌ يُرِيدُ النَّبِيَّ صلى الله عليه وسلم فَأَبْطَأَ الْقَوْمُ عَنْهُ أَنْ يُوَسِّعُوا لَهُ فَقَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏ لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيُوَقِّرْ كَبِيرَنَا ‏\"‏ ‏.‏ قَالَ وَفِي الْبَابِ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو وَأَبِي هُرَيْرَةَ وَابْنِ عَبَّاسٍ وَأَبِي أُمَامَةَ ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ غَرِيبٌ ‏.‏ وَزَرْبِيٌّ لَهُ أَحَادِيثُ مَنَاكِيرُ عَنْ أَنَسِ بْنِ مَالِكٍ وَغَيْرِهِ ‏.‏",
+          "grades": []
+        }
+      ]
+    },
+    {
+      "collection": "abudawud",
+      "bookNumber": "2",
+      "chapterId": "26",
+      "hadithNumber": "495",
+      "hadith": [
+        {
+          "lang": "en",
+          "chapterNumber": "175",
+          "chapterTitle": "When A Boy Should Be Ordered To Offer As-Salat",
+          "urn": 804950,
+          "body": "<p>\nNarrated Abdullah ibn Amr ibn al-'As:\n</p>\n<p>\nThe Messenger of Allah (ﷺ) said: Command your children to pray when they become seven years old, and beat them for it (prayer) when they become ten years old; and arrange their beds (to sleep) separately.\n</p>",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "Hasan Sahih"
+            }
+          ]
+        },
+        {
+          "lang": "ar",
+          "chapterNumber": "26",
+          "chapterTitle": "باب مَتَى يُؤْمَرُ الْغُلاَمُ بِالصَّلاَةِ",
+          "urn": 904950,
+          "body": "حَدَّثَنَا مُؤَمَّلُ بْنُ هِشَامٍ، - يَعْنِي الْيَشْكُرِيَّ - حَدَّثَنَا إِسْمَاعِيلُ، عَنْ سَوَّارٍ أَبِي حَمْزَةَ، - قَالَ أَبُو دَاوُدَ وَهُوَ سَوَّارُ بْنُ دَاوُدَ أَبُو حَمْزَةَ الْمُزَنِيُّ الصَّيْرَفِيُّ - عَنْ عَمْرِو بْنِ شُعَيْبٍ، عَنْ أَبِيهِ، عَنْ جَدِّهِ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ مُرُوا أَوْلاَدَكُمْ بِالصَّلاَةِ وَهُمْ أَبْنَاءُ سَبْعِ سِنِينَ وَاضْرِبُوهُمْ عَلَيْهَا وَهُمْ أَبْنَاءُ عَشْرِ سِنِينَ وَفَرِّقُوا بَيْنَهُمْ فِي الْمَضَاجِعِ ‏\"‏ ‏.‏",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "حسن صحيح"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "adab",
+      "bookNumber": "1",
+      "chapterId": "6",
+      "hadithNumber": "13",
+      "hadith": [
+        {
+          "lang": "en",
+          "chapterNumber": "6",
+          "chapterTitle": "Repaying Parents",
+          "urn": 2200140,
+          "body": "'Abdullah ibn 'Amr said, \"A man came to the Prophet, may Allah bless\nhim and grant him peace, and made a pledge to him that he would do hijra.\nHe left his parents who were in tears. The Prophet (ﷺ) said, 'Go back to them\nand make them laugh as you made them weep.'\"",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "Sahih"
+            }
+          ]
+        },
+        {
+          "lang": "ar",
+          "chapterNumber": "6",
+          "chapterTitle": "بَابُ جَزَاءِ الْوَالِدَيْنِ",
+          "urn": 2300140,
+          "body": "حَدَّثَنَا أَبُو نُعَيْمٍ، قَالَ‏:‏ حَدَّثَنَا سُفْيَانُ، عَنْ عَطَاءِ بْنِ السَّائِبِ، عَنْ أَبِيهِ، عَنْ عَبْدِ اللهِ بْنِ عَمْرٍو قَالَ‏:‏ جَاءَ رَجُلٌ إِلَى النَّبِيِّ صلى الله عليه وسلم يُبَايِعُهُ عَلَى الْهِجْرَةِ، وَتَرَكَ أَبَوَيْهِ يَبْكِيَانِ، فَقَالَ‏:‏ ارْجِعْ إِلَيْهِمَا، وَأَضْحِكْهُمَا كَمَا أَبْكَيْتَهُمَا‏.‏",
+          "grades": [
+            {
+              "graded_by": null,
+              "grade": "صـحـيـح"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
