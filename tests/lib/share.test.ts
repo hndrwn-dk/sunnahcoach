@@ -1,5 +1,25 @@
 import { expect, test } from "vitest";
-import { gradeText, practiceUrl, shareText } from "@/lib/share";
+import { gradeText, hadithReference, practiceUrl, shareLinks, shareText } from "@/lib/share";
+
+test("hadithReference names the collection and number", () => {
+  expect(hadithReference({ collection: "bukhari", hadithNumber: "1145" })).toBe("Sahih al-Bukhari 1145");
+});
+
+test("shareLinks builds share pages with the text and link encoded", () => {
+  const url = "https://sunnahcoach.com/parent/intention";
+  const text = `Intention\n\nإِنَّمَا & ?\n\n${url}`;
+  const l = shareLinks(text, url, "Intention (Sahih al-Bukhari 1)");
+  expect(l.whatsapp).toBe(`https://wa.me/?text=${encodeURIComponent(text)}`);
+  // Telegram adds the link itself, so it is left out of the text.
+  expect(l.telegram).toBe(
+    `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent("Intention\n\nإِنَّمَا & ?")}`,
+  );
+  expect(l.x).toBe(
+    `https://x.com/intent/post?text=${encodeURIComponent("Intention (Sahih al-Bukhari 1)")}&url=${encodeURIComponent(url)}`,
+  );
+  expect(l.facebook).toBe(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
+  for (const href of Object.values(l)) expect(href.startsWith("https://")).toBe(true);
+});
 
 const base = {
   collection: "bukhari",
