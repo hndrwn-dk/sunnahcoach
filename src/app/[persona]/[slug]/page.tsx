@@ -7,6 +7,8 @@ import { StatusBadge } from "@/components/DraftBanner";
 import { HadithCard } from "@/components/HadithCard";
 import { ChevronLeft, ChevronRight } from "@/components/Icon";
 import { BACK, FORWARD, PageTransition } from "@/components/PageTransition";
+import { ShareButton } from "@/components/ShareButton";
+import { practiceUrl, shareText } from "@/lib/share";
 import { allPracticePaths, canonicalPersona, getPersonaView, getPracticeView, practiceNeighbours } from "@/lib/site";
 import { PERSONAS, type PersonaId } from "@/lib/vocab";
 
@@ -67,6 +69,10 @@ export default async function PracticePage({ params }: PageProps<"/[persona]/[sl
           <HadithCard key={h.urn} hadith={h} />
         ))}
         <DoneButton slug={practice.slug} />
+        <ShareButton
+          title={practice.title}
+          text={shareText(practice.title, view.hadith, practiceUrl(id, practice.slug))}
+        />
         {near && (near.previous || near.next) && (
           <nav className="pager" aria-label="More practices">
             {near.previous ? (

@@ -1,12 +1,7 @@
 import { collectionTitle, hadithUrl } from "@/lib/collections";
+import { gradeText } from "@/lib/share";
 import type { Hadith } from "@/lib/types";
 import { BookIcon, ExternalIcon } from "./Icon";
-
-/** The grade as shown: the original label, or "Sahih" for an unlabelled Bukhari/Muslim hadith. */
-export function gradeText(h: Pick<Hadith, "grade" | "gradeLabel">): string {
-  if (h.gradeLabel) return h.gradeLabel;
-  return h.grade === "sahih" ? "Sahih" : "";
-}
 
 /**
  * One hadith exactly as it is in our copy of the sunnah.com data. All text is

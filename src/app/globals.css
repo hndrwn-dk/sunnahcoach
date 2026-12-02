@@ -1774,3 +1774,41 @@ h1 {
     border: 1px solid var(--hairline);
   }
 }
+
+/* ------------------------------------------------------------------ share */
+
+.share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.share-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.share-button:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-button:active {
+    transform: none;
+  }
+}
