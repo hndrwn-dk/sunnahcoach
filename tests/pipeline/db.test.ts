@@ -32,6 +32,10 @@ describe("hadith database", () => {
     expect(built.snapshotDate).toBe("2026-06-19");
   });
 
+  test("the opened database reports its snapshot date", () => {
+    expect(db.snapshotDate()).toBe("2026-06-19");
+  });
+
   test("getByUrn returns the cleaned hadith", () => {
     const h = db.getByUrn(100010)!;
     expect(h.ref).toBe("bukhari:1");

@@ -8,6 +8,8 @@ import { readSnapshot } from "./dump";
 export const DB_PATH = ".data/hadith.sqlite";
 
 export interface HadithDb {
+  /** Latest last_updated date in the snapshot, `YYYY-MM-DD` ('' when undated). */
+  snapshotDate(): string;
   getByUrn(urn: number): Hadith | undefined;
   search(query: string, opts?: { collections?: string[]; grades?: Grade[]; limit?: number }): Hadith[];
   close(): void;
@@ -21,6 +23,7 @@ const SCHEMA = `
     data TEXT NOT NULL
   );
   CREATE INDEX hadith_collection ON hadith (collection);
+  CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   CREATE VIRTUAL TABLE hadith_fts USING fts5 (english, chapter, tokenize = 'unicode61 remove_diacritics 2');
 `;
 
@@ -51,6 +54,7 @@ export async function buildDb(
       const day = h.lastUpdated?.slice(0, 10) ?? "";
       if (day > latest) latest = day;
     }
+    db.prepare("INSERT INTO meta (key, value) VALUES ('snapshotDate', ?)").run(latest);
     db.exec("COMMIT");
     db.close();
   } catch (e) {
@@ -76,6 +80,10 @@ export function openDb(dbPath: string = DB_PATH): HadithDb {
   const db = new Database(dbPath, { readonly: true, fileMustExist: true });
   const byUrn = db.prepare<[number], { data: string }>("SELECT data FROM hadith WHERE urn = ?");
   return {
+    snapshotDate() {
+      const r = db.prepare<[], { value: string }>("SELECT value FROM meta WHERE key = 'snapshotDate'").get();
+      return r?.value ?? "";
+    },
     getByUrn(urn) {
       const r = byUrn.get(urn);
       return r ? (JSON.parse(r.data) as Hadith) : undefined;
