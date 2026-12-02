@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import { DoneButton } from "@/components/Daily";
 import { StatusBadge } from "@/components/DraftBanner";
 import { HadithCard } from "@/components/HadithCard";
 import { ChevronLeft, ChevronRight } from "@/components/Icon";
@@ -65,6 +66,7 @@ export default async function PracticePage({ params }: PageProps<"/[persona]/[sl
         {view.hadith.map((h) => (
           <HadithCard key={h.urn} hadith={h} />
         ))}
+        <DoneButton slug={practice.slug} />
         {near && (near.previous || near.next) && (
           <nav className="pager" aria-label="More practices">
             {near.previous ? (
