@@ -1,6 +1,6 @@
-# Keeps the GitHub Actions in .github/workflows up to date. Every action is pinned
-# to a full commit SHA with its version in a trailing comment; Dependabot moves
-# both together and opens one grouped pull request.
+# Keeps the GitHub Actions in .github/workflows and the npm (pnpm) dependencies
+# up to date. Every action is pinned to a full commit SHA with its version in a
+# trailing comment; Dependabot moves both together.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -17,3 +17,36 @@ updates:
           - "*"
     commit-message:
       prefix: ci
+
+  # pnpm (pnpm-lock.yaml) uses the npm ecosystem. Security updates are not held
+  # by the cooldown and come as their own pull requests.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      # Pinned to the same exact version; must move together.
+      next:
+        patterns:
+          - next
+          - eslint-config-next
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Types follow the Node runtime line in .nvmrc (22.x).
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      prefix: chore
+      include: scope
