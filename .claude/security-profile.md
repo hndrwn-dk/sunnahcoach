@@ -1,7 +1,7 @@
 # Security profile
 
 - **Project type:** web-frontend (statically generated Next.js site on Vercel), cli (Node data pipeline)
-- **Repo visibility:** private
+- **Repo visibility:** public
 - **One-line purpose:** Sunnah Coach — a static site of curated sunnah practices, each backed by hadith copied unaltered from the official sunnah.com snapshot.
 - **Trust boundaries / attackers:**
   - Public visitors of a fully static site (no server code at request time, no accounts, no forms, no user input stored).
@@ -21,6 +21,5 @@
 - **Exclude paths:** .next/, node_modules/, .data/, data/ (generated), .superpowers/, .omc/
 - **Test command:** pnpm test
 - **Recent commits window:** 7 days
-- **Memory repo:** hndrwn-dk/security-memory
 - **Reporting:** memory-repo
 - **Timezone:** Asia/Singapore
