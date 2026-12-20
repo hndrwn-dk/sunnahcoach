@@ -59,3 +59,10 @@ The site is deployed on Vercel (team "Tursina Lab Projects", project `sunnahcoac
 - **Build:** framework Next.js, Node 22.x, `pnpm install` then `next build`. The build reads only `content/` and `data/`; it never calls sunnah.com.
 
 No secrets are needed to build or run the site. The sunnah.com API key is used only by the scheduled `Hadith refresh check` workflow, as the GitHub Actions secret `SUNNAH_API_KEY`. It must never be added to the repository or to any Vercel environment variable.
+
+## Licences
+
+- **Code** (everything outside `content/`, `data/` and `src/app/fonts/`): [MIT](LICENSE), © 2026 Tursina Labs. Copy, change and distribute it freely; keep the copyright notice.
+- **Practice write-ups** (`content/`): [CC BY 4.0](content/LICENSE.md), © 2026 Tursina Labs. Reuse with credit to Tursina Labs.
+- **Hadith text** (`data/hadith.json`, `data/meta.json`): taken unaltered from [sunnah.com](https://sunnah.com) and subject to sunnah.com's terms. It is not covered by this repository's licences; credit sunnah.com and check their terms before reusing it.
+- **Quran font** (`src/app/fonts/kfgqpc-uthmanic-hafs.otf`): KFGQPC Uthmanic Script HAFS by the King Fahd Glorious Qur'an Printing Complex, distributed under its own terms of use. It is not covered by this repository's licences.
