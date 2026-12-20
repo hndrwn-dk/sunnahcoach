@@ -1,0 +1,19 @@
+# Keeps the GitHub Actions in .github/workflows up to date. Every action is pinned
+# to a full commit SHA with its version in a trailing comment; Dependabot moves
+# both together and opens one grouped pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week after a release before proposing it, so a hijacked or broken
+    # release has time to be pulled first.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
