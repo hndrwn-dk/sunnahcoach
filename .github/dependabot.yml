@@ -6,11 +6,13 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 3
     # Wait a week after a release before proposing it, so a hijacked or broken
-    # release has time to be pulled first.
+    # release has time to be pulled first; a new major version waits a month.
     cooldown:
       default-days: 7
+      semver-major-days: 30
     groups:
       github-actions:
         patterns:
@@ -23,9 +25,12 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 3
+    # A week for minor and patch releases, a month for a new major version.
     cooldown:
       default-days: 7
+      semver-major-days: 30
     groups:
       # Pinned to the same exact version; must move together.
       next:
@@ -45,6 +50,25 @@ updates:
     ignore:
       # Types follow the Node runtime line in .nvmrc (22.x).
       - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
+      # Framework majors are migrations, done by hand on their own branch.
+      - dependency-name: next
+        update-types:
+          - version-update:semver-major
+      - dependency-name: eslint-config-next
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react-dom
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/react"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/react-dom"
         update-types:
           - version-update:semver-major
     commit-message:
