@@ -1,64 +1,61 @@
 # Sunnah Coach
 
-Sunnah Coach (sunnahcoach.com) is an English-language website that shows how a Muslim lives by the sunnah at each stage of life. A visitor picks who they are (child, spouse or parent) and follows curated practices through the day, their relationships and life's situations. Every practice is backed by hadith taken unaltered from the official sunnah.com data snapshot, served from our own copy and linked back to sunnah.com, as sunnah.com's terms require. The site is independent of sunnah.com and does not issue religious rulings. See the [design spec](docs/superpowers/specs/2026-12-02-sunnah-coach-design.md).
+**Live the sunnah, one small practice at a time.**
 
-## Commands
+[sunnahcoach.com](https://sunnahcoach.com) is a free website that shows how the Prophet ﷺ lived, as small practices you can try today. Choose who you are (a child, a husband or wife, or a parent) and you get practices for your day, your relationships and life's moments. Each practice links to the hadith behind it.
+
+![Sunnah Coach home page: choose child, husband or wife, or parent](docs/screenshots/home-desktop.webp)
+
+## How it works
+
+![The four steps: pick who you are, follow your day, read the hadith, mark it done](docs/screenshots/workflow.webp)
+
+1. **Pick who you are.** Child, husband or wife, or parent. Each has its own set of practices, written for that stage of life.
+2. **Follow your day.** Practices are laid out from waking up to going to sleep, with tabs for relationships and situations. The part of the day you are in is marked *Now*.
+3. **Read the hadith.** Each practice shows the hadith it comes from, in Arabic and English, with its grade and a link to the original on sunnah.com.
+4. **Mark it done.** Tick off what you did today and build a daily streak. Your progress stays on your device: no account, no sign-up.
+
+## What makes it trustworthy
+
+- **Unaltered sources.** Hadith text comes word for word from the official sunnah.com data, and every practice links back to it.
+- **Authentic narrations only.** Practices cite hadith graded sahih or hasan.
+- **Kept up to date.** A scheduled check compares the cited hadith with sunnah.com twice a month, so corrections there are picked up here.
+- **No rulings.** Sunnah Coach is an independent educational project. It is not affiliated with sunnah.com and does not issue fatwas; for a ruling, ask a qualified scholar.
+
+## Run it yourself
+
+You need Node 22 and pnpm.
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+Then open <http://localhost:3000>.
 
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Run the site locally |
+| `pnpm build` | Build the static site |
 | `pnpm test` | Run the tests (Vitest) |
-| `pnpm build` | Build the static site (`next build`) |
 | `pnpm lint` | Lint |
 | `pnpm typecheck` | Generate route types and type-check |
-| `pnpm pipeline <command>` | Run the data pipeline (`tsx pipeline/cli.ts`) |
+| `pnpm pipeline <command>` | Run the hadith data pipeline |
 
-Requires Node 22 and pnpm.
+The site is fully static. It reads only `content/` (the practice write-ups, one Markdown file each) and `data/` (the cited hadith), and needs no secrets or network access to build.
 
-## Refreshing the hadith data
+## Updating the hadith data
 
-The site serves only `data/hadith.json` (the hadith that practices cite) and `data/meta.json`. These are generated from the official sunnah.com snapshot and must be refreshed at least once a month to pick up corrections.
+`data/` is generated from the sunnah.com data snapshot. When the scheduled check finds a change, it opens an issue. To refresh:
 
-sunnah.com currently blocks automated downloads of the snapshot, so a person runs the refresh. A scheduled check tells them when it is needed.
+1. Download <https://sunnah.com/HadithTable.sql.gz> in a browser.
+2. On a new branch, run `pnpm refresh <path to HadithTable.sql.gz>`. It rebuilds a local database, re-checks every hadith that a practice cites, rewrites `data/` and runs the tests.
+3. If `data/` changed, commit it and open a pull request.
 
-### Scheduled check against the sunnah.com API
-
-On the 1st and 15th of each month the `Hadith refresh check` workflow runs `pnpm pipeline check-api`. It fetches every cited hadith from the sunnah.com API (one request to `/v1/hadiths/urns`, well under the key's 5 requests per second and 5,000 per day) and compares it with `data/hadith.json`: whether it still exists, its `collection:hadithNumber`, its English URN, its grade, its Arabic and English text and its chapter title.
-
-The API is used only to detect changes, never as a data source, because it does not return the snapshot text unchanged. Its own code (`text_transform.py` in [sunnah-com/api](https://github.com/sunnah-com/api)) removes the `[matn]` and `[narrator]` markers that separate the chain from the saying, re-serialises the HTML, and rewrites English terms ("Allah's Apostle" becomes "Allah's Messenger (ﷺ)", "the Prophet" becomes "the Prophet (ﷺ)"). The check compares letters, diacritics and digits only and folds exactly those term rewrites on both sides, so they never count as a change.
-
-- **No change:** nothing happens.
-- **A change:** the workflow opens the "Hadith refresh due" issue (or comments on the open one) listing each difference and the practices it affects. Run the refresh below.
-- **The check fails** (API unreachable, key missing or rejected): the workflow opens or comments on the "Hadith refresh failed" issue with a link to the run.
-
-The check needs the repository secret `SUNNAH_API_KEY` (Settings → Secrets and variables → Actions). The key is used only by this workflow; it is never in the repository, the build or the site, and the site never calls sunnah.com. To run the check locally, set `SUNNAH_API_KEY` in your shell; exit code 0 means no change, 2 means changes were found (written to `--report <file>` if given), and 1 means the check failed.
-
-### Running the refresh
-
-1. Download <https://sunnah.com/HadithTable.sql.gz> in a browser (about 20 MB).
-2. On a new branch, run `pnpm refresh <path to HadithTable.sql.gz>`.
-   This checks the file (at least 10 MB, valid gzip), rebuilds the local database in `.data/` (at least 40,000 rows), re-validates every curated hadith reference, rewrites `data/`, and runs the tests.
-3. If `data/` changed, commit it (`chore(data): refresh hadith snapshot <snapshotDate>`) and open a pull request.
-
-If a referenced hadith was removed, renumbered or regraded, the sync fails, names each practice affected, and writes nothing. Fix those practice files and run it again.
-
-The snapshot and the SQLite database stay in `.data/`, which is never committed. Other pipeline commands:
-
-- `pnpm pipeline build-db <snapshot>`: build `.data/hadith.sqlite`
-- `pnpm pipeline find "<words>" [--collection x] [--limit n] [--all]`: search hadith (sahih and hasan only unless `--all`)
-- `pnpm pipeline sync`: validate content and write `data/`
-- `pnpm pipeline check-api [--report <file>]`: compare the cited hadith with the sunnah.com API (needs `SUNNAH_API_KEY`)
-
-## Deployment
-
-The site is deployed on Vercel (team "Tursina Lab Projects", project `sunnahcoach`), linked to this repository. The production branch is `main`.
-
-- **Production** (`main`): <https://sunnahcoach.com>. Shows published practices only. `SHOW_DRAFTS` is not set.
-- **Preview** (every other branch and pull request): `SHOW_DRAFTS=1` is set for the Preview environment only. Previews show every practice, a "Draft preview — not reviewed. Do not share." banner, `noindex`, an empty sitemap, and a robots file that disallows everything. Previews are behind Vercel Authentication.
-- **Domains:** `sunnahcoach.com` is primary; `www.sunnahcoach.com` redirects to it (308). DNS is at Cloudflare with the Vercel records set to "DNS only".
-- **Build:** framework Next.js, Node 22.x, `pnpm install` then `next build`. The build reads only `content/` and `data/`; it never calls sunnah.com.
-
-No secrets are needed to build or run the site. The sunnah.com API key is used only by the scheduled `Hadith refresh check` workflow, as the GitHub Actions secret `SUNNAH_API_KEY`. It must never be added to the repository or to any Vercel environment variable.
+If a cited hadith was removed, renumbered or regraded, the refresh stops, names each practice affected, and writes nothing. Fix those practices and run it again.
 
 ## Licences
 
