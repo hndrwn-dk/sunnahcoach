@@ -47,15 +47,9 @@ Then open <http://localhost:3000>.
 
 The site is fully static. It reads only `content/` (the practice write-ups, one Markdown file each) and `data/` (the cited hadith), and needs no secrets or network access to build.
 
-## Updating the hadith data
+## Hadith data
 
-`data/` is generated from the sunnah.com data snapshot. When the scheduled check finds a change, it opens an issue. To refresh:
-
-1. Download <https://sunnah.com/HadithTable.sql.gz> in a browser.
-2. On a new branch, run `pnpm refresh <path to HadithTable.sql.gz>`. It rebuilds a local database, re-checks every hadith that a practice cites, rewrites `data/` and runs the tests.
-3. If `data/` changed, commit it and open a pull request.
-
-If a cited hadith was removed, renumbered or regraded, the refresh stops, names each practice affected, and writes nothing. Fix those practices and run it again.
+The hadith text in `data/` comes from [sunnah.com](https://sunnah.com) and is shown unchanged. For anything about the hadith data itself, such as access, corrections or reuse, please contact sunnah.com directly.
 
 ## Licences
 
